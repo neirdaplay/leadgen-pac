@@ -83,6 +83,7 @@ const badges = [
     </div>
 
     <ul class="badges">{badges.map((b) => <li><span class="badges__coche" aria-hidden="true"><Icon name="check" size={12} /></span>{b}</li>)}</ul>
+    {!o.reprise_ancienne_chaudiere && site.promo.note && <p class="hero__note">{site.promo.note}</p>}
   </div>
 </section>
 
@@ -94,8 +95,10 @@ const badges = [
   .hero__in { position: relative; z-index: 1; padding-bottom: 40px; }
   .entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
   .entete__droite { display: flex; align-items: center; gap: 12px; }
-  .entete__tel { display: inline-flex; align-items: center; gap: 8px; color: var(--encre); text-decoration: none; font-family: var(--police-titre); font-weight: 700; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; white-space: nowrap; font-size: 0.92rem; }
+  .entete__tel { display: inline-flex; align-items: center; gap: 6px; color: var(--encre); text-decoration: none; font-family: var(--police-titre); font-weight: 700; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; white-space: nowrap; font-size: 0.9rem; }
+  .entete__tel :global(svg) { flex: none; width: 16px; height: 16px; }
   .entete__cta { display: none; }
+  .hero__note { margin: 14px 0 0; font-size: 0.78rem; color: var(--gris); }
   @media (max-width: 374px) { .entete__num { display: none; } .entete__tel { width: 44px; padding: 0; justify-content: center; } }
   .entete__cta { min-height: 44px; padding: 8px 16px; font-size: 0.9rem; white-space: nowrap; }
   .entete :global(.logo__txt) { font-size: 1.05rem; }

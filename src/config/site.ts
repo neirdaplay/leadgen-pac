@@ -196,6 +196,7 @@ export const site = {
   promo: {
     label: 'TVA réduite',
     valeur: '5,5 % au lieu de 20 %*',
+    note: "* TVA à 5,5 % sur l'équipement et la pose par un professionnel, pour une résidence achevée depuis plus de 2 ans, sous conditions.",
   },
 
   /** Photo d'ambiance du haut de page (remplaçable par une vraie photo de chantier). */
