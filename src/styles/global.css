@@ -1,9 +1,20 @@
+/* Polices auto-hébergées (licence OFL) : Bricolage Grotesque pour les titres, Inter pour le texte. */
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 200 800;
   font-display: swap;
-  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+  src: url('/fonts/bricolage-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -41,7 +52,8 @@
   --ombre-forte: 0 24px 60px rgb(15 30 46 / 0.22);
   --max: 1160px;
   --gutter: 20px;
-  --police: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --police: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --police-titre: 'Bricolage Grotesque', 'Inter', 'Segoe UI', system-ui, sans-serif;
 
   /* Alias utilisés par l'admin et les pages simples. */
   --c-primary: var(--vert-fonce);
@@ -94,12 +106,21 @@ svg {
 
 h1,
 h2,
+h3,
+.btn,
+.pastille,
+.titre {
+  font-family: var(--police-titre);
+}
+
+h1,
+h2,
 h3 {
   color: var(--encre);
   line-height: 1.12;
   letter-spacing: -0.03em;
   margin: 0 0 0.5em;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 h1 {
@@ -465,4 +486,17 @@ a {
   background: var(--vert-fonce)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.5 3.5L15 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 15px no-repeat;
+}
+
+/* Chiffres, libellés et titres de composants dans la police des titres */
+.lf__q,
+.lf__label,
+.logo__txt,
+.aide__chiffre,
+.et__n,
+.sticker strong,
+.prod__c strong,
+.devis__titre,
+.flottant a {
+  font-family: var(--police-titre);
 }

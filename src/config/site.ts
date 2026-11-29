@@ -59,7 +59,7 @@ export const site = {
   partenaires_destinataires: [] as Partenaire[],
 
   /** Numéro suivi (renvoi d'appel), au format affiché : « 03 20 00 00 00 ». */
-  telephone_affiche: null as string | null,
+  telephone_affiche: '07 86 50 55 80' as string | null,
   /** Valeur donnée dans le brief, marquée « à ajuster ». */
   horaires_rappel: 'lun-ven 9h-19h, sam 9h-12h',
   /** ex. « sous 24 h ouvrées » */
@@ -187,6 +187,15 @@ export const site = {
     ] as { valeur: string; libelle: string }[],
     /** Photo d'illustration (Unsplash) : à remplacer par la photo du modèle réellement posé. */
     photo: '/img/pac-produit.webp',
+  },
+
+  /**
+   * Pastille promotionnelle sur la photo du haut de page. Uniquement une information vraie.
+   * La TVA à 5,5 % s'applique sous conditions (logement de plus de 2 ans, pose par un professionnel).
+   */
+  promo: {
+    label: 'TVA réduite',
+    valeur: '5,5 % au lieu de 20 %*',
   },
 
   /** Photo d'ambiance du haut de page (remplaçable par une vraie photo de chantier). */

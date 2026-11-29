@@ -1,23 +1,46 @@
 ---
-/** Bloc France Rénov' obligatoire : phrase exacte + lien, en carte « information utile ». Pas de logo de l'État. */
+/**
+ * Bandeau obligatoire France Rénov', avant le pied de page (à la manière d'Oméo).
+ * Phrase exacte du brief + lien. Pas de logo de l'État ni de France Rénov' (marques réservées).
+ */
 ---
 <aside class="fr" aria-label="Information du service public">
   <div class="container">
     <div class="fr__carte">
-      <svg class="fr__ico" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#e8f2ff"/><circle cx="24" cy="24" r="13" fill="none" stroke="#2f6fd6" stroke-width="2.4"/><path d="M24 22v9" stroke="#2f6fd6" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="17.5" r="1.8" fill="#2f6fd6"/></svg>
+      <svg class="fr__illus" width="140" height="104" viewBox="0 0 140 104" aria-hidden="true">
+        <ellipse cx="78" cy="52" rx="58" ry="46" fill="#e8f7ef"/>
+        <path d="M30 96V64" stroke="#0b7a4b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 40c-12 8-14 22-6 30 4 4 8 4 12 0 8-8 6-22-6-30z" fill="#22c55e"/>
+        <path d="M30 70V52M30 60l6-6M30 64l-5-5" stroke="#0b7a4b" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50 52 82 26l32 26" fill="none" stroke="#0d1a16" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M58 48v48h48V48" fill="none" stroke="#0d1a16" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="75" y="72" width="14" height="24" rx="2" fill="#0d1a16"/>
+        <g fill="#0d1a16"><rect x="74" y="52" width="6" height="6"/><rect x="84" y="52" width="6" height="6"/><rect x="74" y="60" width="6" height="6"/><rect x="84" y="60" width="6" height="6"/></g>
+        <rect x="96" y="22" width="8" height="16" fill="#0d1a16"/>
+        <path d="M40 96h84" stroke="#0d1a16" stroke-width="5" stroke-linecap="round"/>
+      </svg>
       <div class="fr__txt">
         <p class="fr__label">Information utile</p>
+        <h2 class="fr__titre">Avant de vous engager, informez-vous avec France Rénov'</h2>
+        <p class="fr__desc">Un service public gratuit, indépendant et neutre pour vous conseiller dans votre projet de rénovation énergétique et connaître les aides financières disponibles, dont MaPrimeRénov'.</p>
         <p class="fr__phrase">Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet : <a href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">www.france-renov.gouv.fr</a></p>
+        <a class="fr__btn" href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">Découvrir France Rénov' <span aria-hidden="true">→</span></a>
       </div>
-      <a class="fr__btn" href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">Découvrir France Rénov' →</a>
     </div>
   </div>
 </aside>
 <style>
-  .fr { background: var(--fond); padding: 28px 0; }
-  .fr__carte { display: grid; gap: 14px; align-items: center; max-width: 920px; margin: 0 auto; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); }
-  .fr__label { margin: 0 0 2px; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: #2f6fd6; }
-  .fr__phrase { margin: 0; font-size: 0.95rem; color: var(--encre); }
-  .fr__btn { justify-self: start; padding: 10px 16px; border-radius: 999px; border: 1.5px solid #2f6fd6; color: #1e4d9b; font-weight: 650; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
-  @media (min-width: 760px) { .fr__carte { grid-template-columns: auto 1fr auto; gap: 20px; } }
+  .fr { background: #fff; padding: 40px 0; }
+  .fr__carte { display: grid; gap: 20px; max-width: 980px; margin: 0 auto; padding: 26px 22px; border-radius: 26px; background: linear-gradient(180deg, #fbfefc 0%, #f3faf6 100%); border: 1px solid #e3efe8; box-shadow: var(--ombre-douce); }
+  .fr__illus { display: block; }
+  .fr__label { margin: 0 0 8px; font-family: var(--police-titre); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vert-fonce); }
+  .fr__titre { margin: 0 0 10px; font-size: clamp(1.4rem, 4.5vw, 1.8rem); color: #1b2a4a; letter-spacing: -0.02em; }
+  .fr__desc { margin: 0 0 10px; color: var(--gris); }
+  .fr__phrase { margin: 0 0 18px; font-size: 0.9rem; color: var(--encre); }
+  .fr__btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid #3156d3; color: #2546b8; font-family: var(--police-titre); font-weight: 700; text-decoration: none; }
+  .fr__btn:hover { background: #eef2ff; }
+  @media (min-width: 760px) {
+    .fr__carte { grid-template-columns: auto 1fr; align-items: center; gap: 32px; padding: 30px 34px; }
+    .fr__btn { display: inline-flex; }
+  }
 </style>
