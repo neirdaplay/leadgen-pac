@@ -1,0 +1,86 @@
+---
+/** Connexion à l'admin (Netlify Identity). Inscriptions fermées : accès sur invitation uniquement. */
+import AdminLayout from '../../layouts/Admin.astro';
+import '../../styles/form.css';
+---
+<AdminLayout title="Connexion" user={null}>
+  <div class="login card">
+    <h1 id="login-title">Connexion</h1>
+    <form id="login-form" novalidate>
+      <div class="lf__field">
+        <label for="email">Email</label>
+        <input id="email" class="lf__input" type="email" autocomplete="username" required />
+      </div>
+      <div class="lf__field">
+        <label for="password">Mot de passe</label>
+        <input id="password" class="lf__input" type="password" autocomplete="current-password" required />
+      </div>
+      <p id="login-error" class="lf__err" role="alert"></p>
+      <button class="btn btn--primary lf__next" type="submit" id="login-submit">Se connecter</button>
+    </form>
+    <p class="small muted">Accès réservé, sur invitation. <button type="button" class="linklike" id="forgot">Mot de passe oublié ?</button></p>
+  </div>
+</AdminLayout>
+<script>
+  import { acceptInvite, handleAuthCallback, login, requestPasswordRecovery, updateUser } from '@netlify/identity';
+
+  const form = document.getElementById('login-form') as HTMLFormElement;
+  const title = document.getElementById('login-title')!;
+  const err = document.getElementById('login-error')!;
+  const email = document.getElementById('email') as HTMLInputElement;
+  const pwd = document.getElementById('password') as HTMLInputElement;
+  const submit = document.getElementById('login-submit') as HTMLButtonElement;
+  let mode: 'login' | 'invite' | 'recovery' = 'login';
+  let token = '';
+
+  // Liens reçus par email : invitation (choisir un mot de passe) ou récupération du mot de passe.
+  try {
+    const result = await handleAuthCallback();
+    if (result?.type === 'invite' && result.token) {
+      mode = 'invite';
+      token = result.token;
+    } else if (result?.type === 'recovery') {
+      mode = 'recovery';
+    }
+  } catch (e) {
+    err.textContent = (e as Error).message;
+  }
+  if (mode !== 'login') {
+    title.textContent = mode === 'invite' ? 'Choisissez votre mot de passe' : 'Nouveau mot de passe';
+    email.closest('.lf__field')?.remove();
+    pwd.autocomplete = 'new-password';
+    submit.textContent = 'Enregistrer';
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    err.textContent = '';
+    submit.disabled = true;
+    try {
+      if (mode === 'invite') await acceptInvite(token, pwd.value);
+      else if (mode === 'recovery') await updateUser({ password: pwd.value });
+      else await login(email.value.trim(), pwd.value);
+      location.assign('/admin');
+    } catch (e) {
+      err.textContent = mode === 'login' ? 'Email ou mot de passe incorrect.' : (e as Error).message;
+      submit.disabled = false;
+    }
+  });
+
+  document.getElementById('forgot')?.addEventListener('click', async () => {
+    if (!email?.value) {
+      err.textContent = 'Indiquez votre email, puis cliquez sur « Mot de passe oublié ».';
+      return;
+    }
+    try {
+      await requestPasswordRecovery(email.value.trim());
+      err.textContent = 'Si ce compte existe, un email de récupération vient de partir.';
+    } catch {
+      err.textContent = 'Envoi impossible pour le moment.';
+    }
+  });
+</script>
+<style>
+  .login { max-width: 420px; margin: 32px auto; }
+  .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--c-primary); text-decoration: underline; cursor: pointer; }
+</style>

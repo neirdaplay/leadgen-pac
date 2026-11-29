@@ -1,0 +1,113 @@
+{
+  "id": "pac-v1",
+  "niche": "pac",
+  "projet": "pompe à chaleur",
+  "steps": [
+    {
+      "id": "statut",
+      "type": "choice",
+      "question": "Vous êtes :",
+      "options": [
+        { "value": "proprietaire", "label": "Propriétaire" },
+        { "value": "locataire", "label": "Locataire", "exit": "locataire" }
+      ]
+    },
+    {
+      "id": "logement",
+      "type": "choice",
+      "question": "Votre logement :",
+      "options": [
+        { "value": "maison", "label": "Maison" },
+        { "value": "appartement", "label": "Appartement" }
+      ]
+    },
+    {
+      "id": "chauffage",
+      "type": "choice",
+      "question": "Votre chauffage actuel :",
+      "options": [
+        { "value": "fioul", "label": "Fioul" },
+        { "value": "gaz", "label": "Gaz" },
+        { "value": "electrique", "label": "Électrique" },
+        { "value": "bois", "label": "Bois" },
+        { "value": "autre", "label": "Autre" }
+      ]
+    },
+    {
+      "id": "emetteurs",
+      "type": "choice",
+      "question": "Vous chauffez avec :",
+      "options": [
+        { "value": "radiateurs_eau", "label": "Des radiateurs à eau" },
+        { "value": "plancher", "label": "Un plancher chauffant" },
+        { "value": "radiateurs_electriques", "label": "Des radiateurs électriques" },
+        { "value": "ne_sait_pas", "label": "Je ne sais pas" }
+      ]
+    },
+    {
+      "id": "surface",
+      "type": "choice",
+      "question": "Surface chauffée :",
+      "options": [
+        { "value": "lt80", "label": "Moins de 80 m²" },
+        { "value": "80_120", "label": "80 à 120 m²" },
+        { "value": "120_160", "label": "120 à 160 m²" },
+        { "value": "gt160", "label": "Plus de 160 m²" }
+      ]
+    },
+    {
+      "id": "code_postal",
+      "type": "postal",
+      "question": "Le code postal du logement :"
+    },
+    {
+      "id": "foyer",
+      "type": "optional",
+      "question": "Pour estimer vos aides (facultatif)",
+      "aide": "Les aides dépendent du nombre de personnes et des revenus du foyer. Vous pouvez passer cette question.",
+      "fields": [
+        {
+          "id": "personnes",
+          "label": "Personnes dans le foyer",
+          "options": [
+            { "value": "1", "label": "1" },
+            { "value": "2", "label": "2" },
+            { "value": "3", "label": "3" },
+            { "value": "4", "label": "4" },
+            { "value": "5+", "label": "5 ou plus" },
+            { "value": "nr", "label": "Je préfère ne pas répondre" }
+          ]
+        },
+        {
+          "id": "revenus",
+          "label": "Revenu fiscal de référence du foyer",
+          "options": [
+            { "value": "lt20k", "label": "Moins de 20 000 €" },
+            { "value": "20_30k", "label": "20 000 à 30 000 €" },
+            { "value": "30_45k", "label": "30 000 à 45 000 €" },
+            { "value": "gt45k", "label": "Plus de 45 000 €" },
+            { "value": "nr", "label": "Je préfère ne pas répondre" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "question": "Où vous rappeler ?",
+      "creneaux": [
+        { "value": "matin", "label": "Le matin" },
+        { "value": "midi", "label": "Entre midi et 14 h" },
+        { "value": "apres_midi", "label": "L'après-midi" },
+        { "value": "soir", "label": "En fin de journée" },
+        { "value": "indifferent", "label": "Peu importe" }
+      ]
+    }
+  ],
+  "exits": {
+    "locataire": {
+      "titre": "Merci, mais ce projet concerne le propriétaire",
+      "texte": "Les travaux de chauffage et les aides associées sont demandés par le propriétaire du logement. Vous pouvez lui transmettre l'information, ou vous renseigner gratuitement auprès du service public France Rénov'."
+    }
+  }
+}

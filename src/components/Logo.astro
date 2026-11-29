@@ -1,0 +1,11 @@
+---
+import { site } from '../config/site.ts';
+import Todo from './Todo.astro';
+---
+<a href="/" class="logo" aria-label={site.marque ? `${site.marque}, accueil` : 'Accueil'}>
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f4e4a"/><path d="M16 6 6 14v12h7v-7h6v7h7V14z" fill="#fbf8f3"/><circle cx="16" cy="15" r="2.5" fill="#c8602a"/></svg>
+  {site.marque ? <span>{site.marque}</span> : <Todo label="marque" />}
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; color: var(--c-primary); text-decoration: none; font-size: 1.05rem; }
+</style>

@@ -1,0 +1,24 @@
+---
+/** FAQ en accordéon natif (<details>) : accessible au clavier, sans JavaScript. */
+interface Props { items: { q: string; r: string }[] }
+const { items } = Astro.props;
+---
+<section class="section">
+  <div class="container prose">
+    <h2>Questions fréquentes</h2>
+    {items.map((f) => (
+      <details class="faq">
+        <summary>{f.q}</summary>
+        <p>{f.r}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .faq { border-bottom: 1px solid var(--c-border); }
+  .faq summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-weight: 650; position: relative; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font-size: 1.5rem; color: var(--c-primary); }
+  .faq[open] summary::after { content: '−'; }
+  .faq p { color: var(--c-muted); }
+</style>

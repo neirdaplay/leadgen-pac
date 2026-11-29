@@ -1,0 +1,99 @@
+---
+/**
+ * Preuve de consentement d'un lead : affichage imprimable (→ PDF via « Imprimer ») et export JSON (?format=json).
+ */
+import { asc, eq } from 'drizzle-orm';
+import AdminLayout from '../../../../layouts/Admin.astro';
+import { getAdmin } from '../../../../lib/auth.ts';
+import { db } from '../../../../lib/db/client.ts';
+import { consents, leadEvents, leads } from '../../../../lib/db/schema.ts';
+import { formatPhoneFR } from '../../../../lib/phone.ts';
+import { marque } from '../../../../lib/config.ts';
+
+export const prerender = false;
+
+const user = await getAdmin();
+if (!user) return Astro.redirect('/admin/connexion');
+const id = Astro.params.id ?? '';
+if (!/^[0-9a-f-]{36}$/.test(id)) return new Response('Introuvable', { status: 404 });
+
+const [lead] = await db()
+  .select({ id: leads.id, createdAt: leads.createdAt, prenom: leads.prenom, nom: leads.nom, telephone: leads.telephone, email: leads.email, codePostal: leads.codePostal, statut: leads.statut, landingSlug: leads.landingSlug })
+  .from(leads)
+  .where(eq(leads.id, id))
+  .limit(1);
+if (!lead) return new Response('Introuvable', { status: 404 });
+const proofs = await db().select().from(consents).where(eq(consents.leadId, id)).orderBy(asc(consents.ts));
+const retraits = await db().select().from(leadEvents).where(eq(leadEvents.leadId, id)).orderBy(asc(leadEvents.ts));
+
+const exportData = {
+  editeur: marque,
+  exporte_le: new Date().toISOString(),
+  exporte_par: user.email,
+  lead,
+  consentements: proofs.map((p) => ({
+    texte: p.texte,
+    version: p.version,
+    horodatage: p.ts,
+    url_page: p.pageUrl,
+    version_landing: p.landingVersion,
+    empreinte_ip: p.ipHash,
+    user_agent: p.userAgent,
+    etapes: p.steps,
+    retire_le: p.retireLe,
+  })),
+  historique: retraits.filter((r) => r.type === 'retrait' || r.type === 'creation' || r.type === 'relance'),
+};
+
+if (Astro.url.searchParams.get('format') === 'json') {
+  return new Response(JSON.stringify(exportData, null, 2), {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'content-disposition': `attachment; filename="preuve-consentement-${id}.json"`,
+      'cache-control': 'no-store',
+    },
+  });
+}
+const date = (s: string) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'medium', timeZone: 'Europe/Paris' });
+---
+<AdminLayout title="Preuve de consentement" user={user}>
+  <p class="noprint"><a href={`/admin/leads/${id}`}>← Fiche</a> · <button type="button" class="btn btn--ghost" id="print">Imprimer / PDF</button> · <a href={`?format=json`}>Exporter en JSON</a></p>
+  <h1>Preuve de consentement</h1>
+  <p>
+    Lead <code>{lead.id}</code> · {lead.prenom} {lead.nom} · {lead.telephone && formatPhoneFR(lead.telephone)}{lead.email && ` · ${lead.email}`} · CP {lead.codePostal}<br />
+    Statut actuel : <strong>{lead.statut}</strong> · Export du {date(exportData.exporte_le)} par {user.email}
+  </p>
+  {proofs.map((p, i) => (
+    <section class="card proof">
+      <h2>Demande n° {i + 1} · {date(p.ts)}</h2>
+      <p><strong>Texte exact affiché et coché :</strong></p>
+      <blockquote>{p.texte}</blockquote>
+      <dl class="dl">
+        <dt>Version du texte</dt><dd><code>{p.version}</code></dd>
+        <dt>Horodatage (UTC)</dt><dd><code>{p.ts}</code></dd>
+        <dt>Page</dt><dd>{p.pageUrl}</dd>
+        <dt>Version de la landing</dt><dd><code>{p.landingVersion}</code></dd>
+        <dt>Empreinte IP (HMAC-SHA256)</dt><dd><code class="wrap">{p.ipHash}</code></dd>
+        <dt>Navigateur</dt><dd class="wrap">{p.userAgent}</dd>
+        <dt>Retrait</dt><dd>{p.retireLe ? date(p.retireLe) : 'non'}</dd>
+      </dl>
+      <h3>Étapes du formulaire</h3>
+      <table class="atable">
+        <thead><tr><th>#</th><th>Question</th><th>Réponse</th><th>Heure</th></tr></thead>
+        <tbody>{p.steps.map((s) => <tr><td data-label="#">{s.step}</td><td data-label="Question">{s.id}</td><td data-label="Réponse">{s.value}</td><td data-label="Heure">{s.at}</td></tr>)}</tbody>
+      </table>
+    </section>
+  ))}
+</AdminLayout>
+<script>
+  document.getElementById('print')?.addEventListener('click', () => window.print());
+</script>
+<style>
+  .proof { margin-bottom: 20px; }
+  blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--c-soft); border-left: 4px solid var(--c-primary); }
+  .dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0 0 16px; }
+  .dl dt { color: var(--c-muted); }
+  .dl dd { margin: 0; }
+  .wrap { word-break: break-all; }
+  @media print { .noprint, :global(.ahdr), :global(.skip-link) { display: none !important; } :global(body) { background: #fff; } }
+</style>

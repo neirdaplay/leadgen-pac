@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import Text from '../components/Text.astro';
+import { site } from '../config/site.ts';
+import { marque } from '../lib/config.ts';
+const e = site.editeur;
+---
+<Page title="Mentions légales">
+  <h1>Mentions légales</h1>
+  <h2>Éditeur du site</h2>
+  <p>
+    <Text value={e.raison_sociale} label="raison sociale" /><br />
+    <Text value={e.forme_capital} label="forme et capital" /><br />
+    SIRET : <Text value={e.siret} label="SIRET" /><br />
+    Adresse : <Text value={e.adresse} label="adresse" /><br />
+    Contact : <Text value={e.email_contact} label="email de contact" />
+  </p>
+  <p>Directeur de la publication : <Text value={e.directeur_publication} label="directeur de la publication" /></p>
+  <h2>Hébergement</h2>
+  <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. <a href="https://www.netlify.com" rel="noopener">netlify.com</a></p>
+  <h2>Nature du service</h2>
+  <p>
+    {marque} est une entreprise privée, sans lien avec l'administration. Ce site permet de demander à être rappelé(e) au sujet
+    d'un projet de rénovation énergétique. Les travaux sont réalisés par des entreprises partenaires nommées sur la page
+    <a href="/partenaires">Partenaires</a>.
+  </p>
+  <p>
+    Le service public France Rénov' vous informe gratuitement :
+    <a href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">www.france-renov.gouv.fr</a>.
+  </p>
+  <h2>Données personnelles</h2>
+  <p>Voir la <a href="/confidentialite">politique de confidentialité</a> et la page <a href="/cookies">cookies et mesure d'audience</a>.</p>
+</Page>

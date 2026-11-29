@@ -1,0 +1,25 @@
+---
+/** Fourchettes de prix indicatifs (CONFIG prix_indicatifs_pac_pose). */
+import { site } from '../../config/site.ts';
+import Todo from '../Todo.astro';
+const labels = { lt80: 'Moins de 80 m²', '80_120': '80 à 120 m²', '120_160': '120 à 160 m²', gt160: 'Plus de 160 m²' } as const;
+const rows = (Object.keys(labels) as (keyof typeof labels)[]).map((k) => ({ label: labels[k], prix: site.prix_indicatifs_pac_pose[k] }));
+---
+<section class="section">
+  <div class="container">
+    <h2>Prix indicatifs d'une pompe à chaleur air/eau posée</h2>
+    <table class="prix">
+      <thead><tr><th scope="col">Surface chauffée</th><th scope="col">Fourchette TTC, avant aides</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.prix ?? <Todo label="fourchette" />}</td></tr>)}
+      </tbody>
+    </table>
+    <p class="small muted">Fourchettes indicatives, pose comprise. Le prix exact dépend de l'isolation, des radiateurs et des travaux : il est fixé après l'étude.</p>
+  </div>
+</section>
+<style>
+  .prix { width: 100%; max-width: 640px; border-collapse: collapse; background: var(--c-surface); border: 1px solid var(--c-border); margin-bottom: 12px; }
+  .prix th, .prix td { padding: 14px 16px; border-bottom: 1px solid var(--c-border); text-align: left; }
+  .prix thead th { background: var(--c-soft); }
+  .prix td { font-variant-numeric: tabular-nums; }
+</style>

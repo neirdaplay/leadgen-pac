@@ -1,0 +1,50 @@
+---
+/** Retrait de la demande de rappel, depuis le lien de l'email de confirmation. */
+import Page from '../layouts/Page.astro';
+import { db } from '../lib/db/client.ts';
+import { checkRetraitToken, withdrawConsent } from '../lib/withdraw.ts';
+
+export const prerender = false;
+
+let leadId = Astro.url.searchParams.get('l') ?? '';
+let token = Astro.url.searchParams.get('t') ?? '';
+let etat: 'confirmer' | 'fait' | 'invalide' = 'confirmer';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  leadId = String(form.get('l') ?? '');
+  token = String(form.get('t') ?? '');
+  if (await checkRetraitToken(db(), leadId, token)) {
+    await withdrawConsent(db(), leadId, 'prospect');
+    etat = 'fait';
+  } else etat = 'invalide';
+} else if (!(await checkRetraitToken(db(), leadId, token))) {
+  etat = 'invalide';
+}
+Astro.response.headers.set('cache-control', 'no-store');
+---
+<Page title="Retirer ma demande" noindex>
+  {etat === 'confirmer' && (
+    <>
+      <h1>Retirer ma demande de rappel</h1>
+      <p>Si vous confirmez, nous ne vous rappellerons pas et votre demande est clôturée.</p>
+      <form method="post">
+        <input type="hidden" name="l" value={leadId} />
+        <input type="hidden" name="t" value={token} />
+        <button class="btn btn--primary" type="submit">Je retire ma demande</button>
+      </form>
+    </>
+  )}
+  {etat === 'fait' && (
+    <>
+      <h1>C'est fait</h1>
+      <p>Votre demande est retirée : vous ne serez pas rappelé(e). Pour faire effacer vos données, écrivez-nous (voir la <a href="/confidentialite">politique de confidentialité</a>).</p>
+    </>
+  )}
+  {etat === 'invalide' && (
+    <>
+      <h1>Lien invalide ou expiré</h1>
+      <p>Ce lien ne fonctionne pas. Pour retirer votre demande, écrivez-nous (voir la <a href="/confidentialite">politique de confidentialité</a>).</p>
+    </>
+  )}
+</Page>

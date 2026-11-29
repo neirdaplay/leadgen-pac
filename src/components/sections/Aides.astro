@@ -1,0 +1,29 @@
+---
+/** Les aides, sans promesse : chaque carte dit « sous conditions ». */
+const aides = [
+  { titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah, dont le montant dépend des revenus et de la composition du foyer.' },
+  { titre: 'Prime CEE', texte: 'Prime « coup de pouce » versée par les fournisseurs d’énergie (certificats d’économies d’énergie).' },
+  { titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
+  { titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
+];
+---
+<section class="section">
+  <div class="container">
+    <h2>Les aides possibles</h2>
+    <p class="lead">Selon votre situation, une partie du projet peut être financée. Nous vérifions avec vous ce à quoi vous avez droit, sans rien promettre avant l'étude.</p>
+    <div class="grid grid--4">
+      {aides.map((a) => (
+        <div class="card">
+          <h3>{a.titre}</h3>
+          <p class="muted">{a.texte}</p>
+          <p class="aides__cond">Sous conditions</p>
+        </div>
+      ))}
+    </div>
+    <p class="small muted aides__foot">Les règles et montants des aides évoluent. Informations officielles : <a href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">france-renov.gouv.fr</a>.</p>
+  </div>
+</section>
+<style>
+  .aides__cond { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--c-accent-strong); text-transform: uppercase; letter-spacing: 0.04em; }
+  .aides__foot { margin-top: 16px; }
+</style>

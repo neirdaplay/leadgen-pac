@@ -1,0 +1,65 @@
+---
+import Page from '../layouts/Page.astro';
+import Text from '../components/Text.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../config/site.ts';
+import { marque, quiRappelle } from '../lib/config.ts';
+const e = site.editeur;
+const p = site.partenaires_destinataires;
+---
+<Page title="Politique de confidentialité">
+  <h1>Politique de confidentialité</h1>
+  <p>Cette page explique quelles données nous recueillons quand vous faites une demande sur ce site, pourquoi, qui les reçoit, combien de temps nous les gardons et comment exercer vos droits.</p>
+
+  <h2>Responsable du traitement</h2>
+  <p>
+    <Text value={e.raison_sociale} label="raison sociale" />, SIRET <Text value={e.siret} label="SIRET" />,
+    <Text value={e.adresse} label="adresse" />. Contact : <Text value={e.email_contact} label="email de contact" />.
+  </p>
+
+  <h2>Les données recueillies</h2>
+  <ul>
+    <li>Vos réponses sur le logement : statut, type de logement, chauffage, émetteurs, surface, code postal et commune ; si vous choisissez de répondre, la taille et la tranche de revenus du foyer.</li>
+    <li>Vos coordonnées : prénom, nom, téléphone, email (facultatif) et créneau de rappel.</li>
+    <li>La preuve de votre demande : le texte exact de la case cochée, sa version, la date et l'heure, la page utilisée, une empreinte chiffrée de votre adresse IP (jamais l'adresse en clair) et le type de navigateur.</li>
+    <li>L'origine de votre visite : paramètres de la campagne publicitaire (dont l'identifiant de clic Google, « gclid »).</li>
+  </ul>
+
+  <h2>Pourquoi</h2>
+  <ul>
+    <li><strong>Vous rappeler au sujet de votre projet</strong>, comme vous l'avez demandé, et organiser si vous le souhaitez l'étude de votre logement. Base légale : votre consentement, donné en cochant la case du formulaire. Vous pouvez le retirer à tout moment.</li>
+    <li><strong>Garder la preuve de votre demande</strong>. Base légale : notre obligation de pouvoir démontrer que vous avez demandé ce rappel.</li>
+    <li><strong>Mesurer l'efficacité de nos annonces</strong> (savoir quelle annonce a mené à une demande). Base légale : notre intérêt légitime ; l'envoi d'informations à Google Ads n'a lieu que si vous l'acceptez dans le bandeau cookies.</li>
+  </ul>
+  <p>Nous ne faisons pas de démarchage téléphonique : vous êtes appelé(e) uniquement parce que vous l'avez demandé, au sujet de votre projet. Vos données ne sont ni vendues ni louées à des entreprises non nommées sur cette page.</p>
+
+  <h2>Qui reçoit vos données</h2>
+  <p>{marque}, et la ou les entreprises qui vous rappellent : {quiRappelle}.</p>
+  {p.length === 0 ? <p><Todo label="partenaires destinataires" /></p> : (
+    <ul>{p.map((x) => <li>{x.nom} (SIRET {x.siret})</li>)}</ul>
+  )}
+  <p>Prestataires techniques, qui traitent les données pour notre compte uniquement :</p>
+  <ul>
+    <li>Netlify (hébergement du site et de la base de données) ;</li>
+    <li>Telegram (notification interne de votre demande, numéro masqué) ;</li>
+    <li>notre fournisseur d'emails transactionnels (email de confirmation, si vous avez indiqué une adresse) ;</li>
+    <li>Google Ads (mesure des conversions, seulement avec votre accord).</li>
+  </ul>
+  <p>Certains de ces prestataires sont situés hors de l'Union européenne ; les transferts sont encadrés par les clauses contractuelles types de la Commission européenne ou par le cadre de protection des données UE–États-Unis.</p>
+
+  <h2>Combien de temps</h2>
+  <p>
+    Vos données et la preuve de votre demande sont conservées {site.conservation_annees} ans après notre dernier contact avec vous,
+    puis supprimées ou rendues anonymes. Les empreintes d'adresse IP utilisées contre les envois abusifs sont effacées au bout de 24 heures.
+    Les statistiques de visite, qui ne contiennent aucune donnée permettant de vous identifier, sont conservées au plus 25 mois.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez accéder à vos données, les faire corriger ou effacer, vous opposer à leur traitement, en demander la limitation
+    ou la portabilité, et retirer votre demande de rappel à tout moment : par le lien présent dans l'email de confirmation,
+    ou en écrivant à <Text value={e.email_contact} label="email de contact" />.
+  </p>
+  <p>Vous pouvez aussi adresser une réclamation à la CNIL : <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>.</p>
+  <p>Vous pouvez vous inscrire gratuitement sur la liste d'opposition au démarchage téléphonique Bloctel : <a href="https://www.bloctel.gouv.fr" rel="noopener">bloctel.gouv.fr</a>.</p>
+</Page>

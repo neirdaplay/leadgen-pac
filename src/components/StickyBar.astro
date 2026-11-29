@@ -1,0 +1,15 @@
+---
+/** Barre fixe en bas sur mobile : « Appeler » + « Faire ma demande ». */
+import { telHref } from '../lib/config.ts';
+const href = telHref();
+---
+<div class="sticky" role="region" aria-label="Actions rapides">
+  {href && <a class="btn btn--ghost" href={href} data-track="click_call">Appeler</a>}
+  <a class="btn btn--primary" href="#demande" data-track="click_cta">Faire ma demande</a>
+</div>
+<style>
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--c-border); box-shadow: 0 -4px 16px rgb(0 0 0 / 0.06); }
+  .sticky .btn { flex: 1; }
+  .sticky .btn--ghost { background: #fff; }
+  @media (min-width: 720px) { .sticky { display: none; } }
+</style>

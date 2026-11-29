@@ -1,0 +1,94 @@
+{
+  "slug": "pac/radiateurs",
+  "niche": "pac",
+  "nom": "PAC radiateurs",
+  "enabled": true,
+  "noindex": true,
+  "title": "Pompe à chaleur sur radiateurs existants dans le Nord",
+  "metaDescription": "Gardez vos radiateurs à eau et remplacez votre chaudière par une pompe à chaleur air/eau. Étude de votre maison, aides possibles sous conditions. Demande gratuite et sans engagement.",
+  "h1": "Une pompe à chaleur sur vos radiateurs existants {ville}",
+  "sousTitre": "Vous gardez vos radiateurs à eau et votre circuit : seule la chaudière est remplacée par une pompe à chaleur air/eau, dimensionnée pour votre maison.",
+  "puces": [
+    "Pompe à chaleur sur radiateurs existants, sans refaire le circuit",
+    "Adaptée aux maisons anciennes du Nord, après étude des besoins",
+    "Aides possibles selon vos revenus, sous conditions"
+  ],
+  "formFlow": "pac-v1",
+  "sections": ["preuves", "avantApres", "solutions", "aides", "exempleDevis", "etapes", "realisations", "avis", "faq", "ctaFinal"],
+  "avantApres": {
+    "titre": "Mêmes radiateurs, même circuit : on change seulement ce qui produit la chaleur",
+    "avant": {
+      "titre": "Votre chaudière aujourd'hui",
+      "points": [
+        "Une chaudière fioul ou gaz chauffe l'eau du circuit",
+        "L'eau chaude circule dans vos radiateurs",
+        "Vous dépendez du prix du fioul ou du gaz, et de l'entretien de la chaudière"
+      ]
+    },
+    "apres": {
+      "titre": "La pompe à chaleur demain",
+      "points": [
+        "Une pompe à chaleur air/eau, avec une unité extérieure, chauffe l'eau du même circuit",
+        "Vos radiateurs restent en place, à condition qu'ils soient bien dimensionnés",
+        "Elle peut aussi produire l'eau chaude sanitaire, selon le modèle choisi"
+      ]
+    },
+    "note": "Lors de l'étude à domicile, le technicien vérifie la taille de vos radiateurs, l'isolation et la température d'eau nécessaire. C'est ce qui détermine le modèle de pompe à chaleur adapté (moyenne ou haute température)."
+  },
+  "solutions": {
+    "titre": "Quelle solution chez vous ?",
+    "cartes": [
+      {
+        "titre": "Remplacement de la chaudière",
+        "texte": "La pompe à chaleur air/eau prend la place de la chaudière et chauffe vos radiateurs existants."
+      },
+      {
+        "titre": "Chauffage + eau chaude",
+        "texte": "Un modèle avec ballon intégré ou séparé produit aussi l'eau chaude de la maison."
+      },
+      {
+        "titre": "Hybride",
+        "texte": "Une pompe à chaleur associée à une chaudière d'appoint, qui prend le relais par grand froid si votre maison le demande."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Peut-on garder ses radiateurs avec une pompe à chaleur ?",
+      "r": "Oui, dans la plupart des maisons équipées de radiateurs à eau. La pompe à chaleur air/eau se raccorde au circuit existant. Les radiateurs en fonte ou anciens peuvent demander une eau plus chaude : le technicien le vérifie lors de l'étude et choisit un modèle adapté (moyenne ou haute température). Il peut aussi conseiller de changer un ou deux radiateurs trop petits. Avec des radiateurs électriques, il n'y a pas de circuit d'eau : une pompe à chaleur air/eau demande alors d'en installer un."
+    },
+    {
+      "q": "Combien coûte une pompe à chaleur et son installation ?",
+      "r": "Le prix dépend de la puissance nécessaire (surface, isolation, région), du modèle et des travaux de raccordement. Le devis détaillé est établi après l'étude de votre maison, avec les aides auxquelles vous pouvez prétendre déduites ou indiquées."
+    },
+    {
+      "q": "Est-ce que la pompe à chaleur est économique ? Combien consomme-t-elle ?",
+      "r": "Une pompe à chaleur air/eau utilise de l'électricité pour capter la chaleur de l'air extérieur : elle restitue plus d'énergie qu'elle n'en consomme. Les économies réelles dépendent de votre chauffage actuel, de l'isolation, de la température de l'eau dans vos radiateurs et du prix de l'énergie. Méfiez-vous des pourcentages promis sans étude : seule une évaluation de votre logement permet une estimation sérieuse."
+    },
+    {
+      "q": "Faut-il une autorisation pour installer une pompe à chaleur ?",
+      "r": "Selon votre commune et l'emplacement de l'unité extérieure, une déclaration préalable de travaux peut être demandée en mairie, notamment si l'unité est visible depuis la rue ou en secteur protégé. Le règlement de copropriété ou de lotissement peut aussi s'appliquer. L'unité extérieure doit être placée de façon à limiter le bruit pour le voisinage. Renseignez-vous auprès de votre mairie ; l'installateur vous aide à vérifier."
+    },
+    {
+      "q": "Faut-il éteindre la pompe à chaleur l'été ?",
+      "r": "Non. Le chauffage se met simplement en veille quand il fait doux, souvent avec un mode été. Si votre pompe à chaleur produit aussi l'eau chaude, elle continue de fonctionner pour cela toute l'année."
+    },
+    {
+      "q": "Fonctionne-t-elle quand il fait très froid ?",
+      "r": "Oui. Une pompe à chaleur air/eau fonctionne à des températures négatives, avec un rendement qui baisse quand il fait plus froid. La limite dépend du modèle (indiquée par le fabricant). Le dimensionnement, et si besoin un appoint, sont prévus lors de l'étude pour que la maison reste chauffée pendant les jours les plus froids du Nord."
+    },
+    {
+      "q": "Quelles aides, et sous quelles conditions ?",
+      "r": "Selon votre situation : MaPrimeRénov' (selon les revenus du foyer), la prime CEE (certificats d'économies d'énergie), la TVA à 5,5 % sur l'équipement et la pose, et l'éco-prêt à taux zéro. Ces aides sont soumises à conditions (ancienneté du logement, résidence principale, installateur RGE, plafonds de revenus…) et leurs règles évoluent. France Rénov', le service public, vous informe gratuitement : www.france-renov.gouv.fr."
+    },
+    {
+      "q": "Qui va me rappeler ?",
+      "r": "{qui_rappelle}. Vous êtes rappelé(e) uniquement parce que vous en avez fait la demande, au sujet de votre projet, sur le créneau que vous avez choisi."
+    }
+  ],
+  "ctaFinal": {
+    "titre": "Votre maison peut-elle garder ses radiateurs ?",
+    "texte": "Répondez à quelques questions : on vous rappelle pour en parler et, si c'est pertinent, organiser l'étude de votre maison."
+  },
+  "variantes": []
+}

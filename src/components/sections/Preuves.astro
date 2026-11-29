@@ -1,0 +1,29 @@
+---
+/** Bandeau de preuves : uniquement les preuves vraies de la CONFIG. Vide → non affiché. */
+import { site } from '../../config/site.ts';
+const { certifications, note_globale } = site.preuves;
+const o = site.offres_vraies;
+const offres = [
+  o.etude_gratuite_domicile && 'Étude gratuite à domicile',
+  o.visite_technique_offerte && 'Visite technique offerte',
+  o.prime_cee_deduite_du_devis && 'Prime CEE déduite du devis',
+  o.reprise_ancienne_chaudiere,
+].filter((x): x is string => typeof x === 'string' && x.length > 0);
+const items = [...certifications, ...offres];
+const show = items.length > 0 || note_globale !== null;
+---
+{show && (
+  <section class="preuves" aria-label="Nos garanties">
+    <ul class="container preuves__list">
+      {note_globale && (
+        <li><strong>{note_globale.note.toLocaleString('fr-FR')}/5</strong> sur {note_globale.nombre} avis {note_globale.source}</li>
+      )}
+      {items.map((i) => <li>{i}</li>)}
+    </ul>
+  </section>
+)}
+<style>
+  .preuves { background: var(--c-primary); color: #fff; }
+  .preuves__list { list-style: none; margin: 0 auto; padding: 14px var(--gutter); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; font-weight: 600; font-size: 0.95rem; }
+  .preuves__list li::before { content: '✓ '; color: #f3c9a8; }
+</style>

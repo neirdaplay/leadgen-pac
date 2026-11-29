@@ -1,0 +1,25 @@
+---
+import { quiRappelle } from '../../lib/config.ts';
+import { site } from '../../config/site.ts';
+const etudeGratuite = site.offres_vraies.etude_gratuite_domicile === true;
+const etapes = [
+  { t: 'Votre demande', d: 'Vous répondez à quelques questions sur votre maison : 45 secondes.' },
+  { t: 'On vous rappelle', d: `${quiRappelle} vous rappelle sur le créneau choisi pour faire le point.` },
+  { t: etudeGratuite ? 'Étude gratuite à domicile' : 'Étude à domicile', d: 'Un technicien vérifie vos radiateurs, l’isolation et la puissance nécessaire, puis établit le devis.' },
+  { t: 'Installation et mise en service', d: 'Pose par un installateur RGE, raccordement à vos radiateurs, réglages et explications.' },
+];
+---
+<section class="section section--soft">
+  <div class="container">
+    <h2>Comment ça se passe</h2>
+    <ol class="grid grid--4 etapes">
+      {etapes.map((e, i) => (
+        <li class="card"><span class="etapes__n" aria-hidden="true">{i + 1}</span><h3>{e.t}</h3><p class="muted">{e.d}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .etapes { list-style: none; padding: 0; margin: 0; }
+  .etapes__n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-primary); color: #fff; font-weight: 750; margin-bottom: 10px; }
+</style>

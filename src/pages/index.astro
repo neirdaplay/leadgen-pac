@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Text from '../components/Text.astro';
+import { site } from '../config/site.ts';
+import { marque, quiRappelle, telHref } from '../lib/config.ts';
+const tel = telHref();
+---
+<Page title="Pompe à chaleur et rénovation énergétique dans le Nord" description={`${marque} : pompe à chaleur air/eau dans le Nord. Demande de rappel gratuite et sans engagement, étude de votre maison, aides possibles sous conditions.`}>
+  <h1>Pompe à chaleur air/eau dans le Nord</h1>
+  <p class="lead">
+    {marque} vous aide à remplacer votre chaudière par une pompe à chaleur air/eau, en gardant vos radiateurs quand c'est possible.
+    Vous faites une demande, {quiRappelle} vous rappelle, puis un technicien étudie votre maison.
+  </p>
+  <p><a class="btn btn--primary" href="/pac/radiateurs">Faire ma demande</a></p>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li>Vous répondez à quelques questions sur votre maison.</li>
+    <li>On vous rappelle, sur le créneau de votre choix.</li>
+    <li>Un technicien étudie votre logement et établit un devis, avec les aides possibles.</li>
+  </ol>
+  <h2>Nous contacter</h2>
+  <p>
+    Téléphone : {tel ? <a href={tel}>{site.telephone_affiche}</a> : <Text value={null} label="téléphone" />}<br />
+    Horaires : {site.horaires_rappel}
+  </p>
+</Page>

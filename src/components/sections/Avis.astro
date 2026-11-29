@@ -1,0 +1,25 @@
+---
+/** Avis réels avec leur source (CONFIG). Aucun avis → section masquée. */
+import { site } from '../../config/site.ts';
+const avis = site.preuves.avis;
+---
+{avis.length > 0 && (
+  <section class="section section--soft">
+    <div class="container">
+      <h2>Ils nous ont fait confiance</h2>
+      <div class="grid grid--3">
+        {avis.map((a) => (
+          <blockquote class="card avis">
+            <p class="avis__note" aria-label={`Note : ${a.note} sur 5`}>{'★'.repeat(Math.round(a.note))}</p>
+            <p>« {a.texte} »</p>
+            <footer class="small muted">{a.auteur} · {a.source}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .avis { margin: 0; }
+  .avis__note { color: var(--c-accent); letter-spacing: 2px; margin-bottom: 6px; }
+</style>

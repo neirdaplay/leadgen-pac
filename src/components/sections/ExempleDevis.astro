@@ -1,0 +1,33 @@
+---
+/** Exemple de devis transparent. Montants issus de la CONFIG (exemple_devis), sinon « ⚠ À COMPLÉTER ». */
+import { site } from '../../config/site.ts';
+import Todo from '../Todo.astro';
+const d = site.exemple_devis;
+const eur = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const complet = d.fourniture_pose !== null && d.prime_cee !== null && d.maprimerenov !== null;
+const reste = complet ? d.fourniture_pose! - d.prime_cee! - d.maprimerenov! : null;
+---
+<section class="section section--soft">
+  <div class="container">
+    <h2>Exemple de devis, ligne par ligne</h2>
+    <p class="lead">{d.libelle}</p>
+    <table class="devis">
+      <caption class="visually-hidden">Exemple de devis de pompe à chaleur</caption>
+      <tbody>
+        <tr><th scope="row">Fourniture et pose de la pompe à chaleur</th><td>{d.fourniture_pose !== null ? eur(d.fourniture_pose) : <Todo label="montant" />}</td></tr>
+        <tr><th scope="row">Prime CEE</th><td>{d.prime_cee !== null ? `− ${eur(d.prime_cee)}` : <Todo label="montant" />}</td></tr>
+        <tr><th scope="row">MaPrimeRénov' (selon revenus)</th><td>{d.maprimerenov !== null ? `− ${eur(d.maprimerenov)}` : <Todo label="montant" />}</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Reste à charge</th><td>{reste !== null ? eur(reste) : <Todo label="calculé" />}</td></tr>
+      </tfoot>
+    </table>
+    <p class="small muted">Exemple indicatif, toutes taxes comprises. Votre montant est calculé lors de l'étude, selon votre maison et les aides auxquelles vous avez droit.</p>
+  </div>
+</section>
+<style>
+  .devis { width: 100%; max-width: 640px; border-collapse: collapse; background: var(--c-surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--c-border); margin-bottom: 12px; }
+  .devis th, .devis td { padding: 14px 16px; border-bottom: 1px solid var(--c-border); text-align: left; font-weight: 500; }
+  .devis td { text-align: right; font-variant-numeric: tabular-nums; }
+  .devis tfoot th, .devis tfoot td { font-weight: 750; background: #fff6ef; border-bottom: 0; }
+</style>

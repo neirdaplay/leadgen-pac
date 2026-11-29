@@ -1,0 +1,49 @@
+---
+import Base from './Base.astro';
+import type { AdminUser } from '../lib/auth.ts';
+interface Props { title: string; user: AdminUser | null }
+const { title, user } = Astro.props;
+const path = Astro.url.pathname;
+---
+<Base title={`${title} · Admin`} noindex>
+  <header class="ahdr">
+    <div class="container ahdr__in">
+      <a href="/admin" class="ahdr__brand">Admin</a>
+      {user && (
+        <nav aria-label="Administration" class="ahdr__nav">
+          <a href="/admin" aria-current={path === '/admin' ? 'page' : undefined}>Leads</a>
+          <button type="button" class="ahdr__out" id="logout">Déconnexion</button>
+        </nav>
+      )}
+    </div>
+  </header>
+  <main id="contenu" class="container amain"><slot /></main>
+</Base>
+<script>
+  import { logout } from '@netlify/identity';
+  document.getElementById('logout')?.addEventListener('click', async () => {
+    try { await logout(); } finally { location.assign('/admin/connexion'); }
+  });
+</script>
+<style>
+  .ahdr { background: var(--c-primary-strong); color: #fff; }
+  .ahdr__in { display: flex; justify-content: space-between; align-items: center; min-height: 56px; gap: 12px; }
+  .ahdr__brand { color: #fff; font-weight: 750; text-decoration: none; }
+  .ahdr__nav { display: flex; gap: 16px; align-items: center; }
+  .ahdr__nav a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+  .ahdr__out { background: none; border: 1px solid rgb(255 255 255 / 0.5); color: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9rem; cursor: pointer; min-height: 40px; }
+  .amain { padding-top: 20px; padding-bottom: 60px; }
+  :global(.atable) { width: 100%; border-collapse: collapse; background: var(--c-surface); font-size: 0.95rem; }
+  :global(.atable th), :global(.atable td) { padding: 10px 12px; border-bottom: 1px solid var(--c-border); text-align: left; vertical-align: top; }
+  :global(.atable thead th) { background: var(--c-soft); font-size: 0.85rem; }
+  :global(.badge) { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 8px; font-weight: 800; color: #fff; }
+  :global(.badge--A) { background: #2e6b3a; }
+  :global(.badge--B) { background: #8a6d1a; }
+  :global(.badge--C) { background: #6b6f6e; }
+  @media (max-width: 719px) {
+    :global(.atable thead) { display: none; }
+    :global(.atable tr) { display: block; border: 1px solid var(--c-border); border-radius: var(--radius-sm); margin-bottom: 10px; background: var(--c-surface); }
+    :global(.atable td) { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--c-soft); }
+    :global(.atable td::before) { content: attr(data-label); font-weight: 600; color: var(--c-muted); }
+  }
+</style>

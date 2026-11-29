@@ -1,0 +1,119 @@
+---
+/**
+ * Gabarit commun des landings. Une page par fichier de src/content/landings/ dont `enabled` est vrai.
+ * Les pages sont statiques (prerender) : rapides, sans serveur.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { createHash } from 'node:crypto';
+import Base from '../layouts/Base.astro';
+import HeaderMinimal from '../components/HeaderMinimal.astro';
+import Footer from '../components/Footer.astro';
+import FranceRenov from '../components/FranceRenov.astro';
+import StickyBar from '../components/StickyBar.astro';
+import Preuves from '../components/sections/Preuves.astro';
+import AvantApres from '../components/sections/AvantApres.astro';
+import Solutions from '../components/sections/Solutions.astro';
+import Aides from '../components/sections/Aides.astro';
+import ExempleDevis from '../components/sections/ExempleDevis.astro';
+import Prix from '../components/sections/Prix.astro';
+import Etapes from '../components/sections/Etapes.astro';
+import Realisations from '../components/sections/Realisations.astro';
+import Avis from '../components/sections/Avis.astro';
+import Faq from '../components/sections/Faq.astro';
+import CtaFinal from '../components/sections/CtaFinal.astro';
+import LeadForm from '../islands/LeadForm.tsx';
+import { getFlow } from '../forms/index.ts';
+import { consentText } from '../lib/consent.ts';
+import { quiRappelle, marque } from '../lib/config.ts';
+import { zonePatterns } from '../lib/zone.ts';
+import { site } from '../config/site.ts';
+import '../styles/form.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('landings', (e) => e.data.enabled);
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'landings'>;
+}
+
+const { data } = Astro.props.entry;
+const flow = getFlow(data.formFlow);
+if (!flow) throw new Error(`Formulaire inconnu « ${data.formFlow} » dans la landing ${data.slug}`);
+
+const consent = consentText(flow);
+const landingVersion = createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 10);
+
+// {ville} : texte par défaut « dans le Nord », remplacé côté navigateur par une commune de la liste blanche (étape 2).
+const VILLE_DEFAUT = 'dans le Nord';
+const [h1Avant, h1Apres] = data.h1.includes('{ville}') ? data.h1.split('{ville}') : [data.h1, null];
+const title = `${data.title} | ${marque}`;
+const tokens = (s: string) => s.replaceAll('{qui_rappelle}', quiRappelle).replaceAll('{marque}', marque);
+const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
+---
+<Base title={title} description={data.metaDescription} noindex={data.noindex}>
+  <HeaderMinimal />
+  <main id="contenu" data-landing={data.slug} data-version={landingVersion}>
+    <section class="hero">
+      <div class="container hero__grid">
+        <h1 class="hero__h1">
+          {h1Avant}{h1Apres !== null && <><span data-ville>{VILLE_DEFAUT}</span>{h1Apres}</>}
+        </h1>
+        <div class="hero__form">
+          <LeadForm
+            client:load
+            flow={flow}
+            consent={consent}
+            landingSlug={data.slug}
+            landingVersion={landingVersion}
+            variant={null}
+            emailObligatoire={site.formulaire.email_obligatoire}
+            zonePatterns={zonePatterns()}
+          />
+        </div>
+        <div class="hero__intro">
+          <p class="lead">{data.sousTitre}</p>
+          <ul class="hero__puces">
+            {data.puces.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {data.sections.map((s) => {
+      switch (s) {
+        case 'preuves': return <Preuves />;
+        case 'avantApres': return data.avantApres && <AvantApres data={data.avantApres} />;
+        case 'solutions': return data.solutions && <Solutions data={data.solutions} />;
+        case 'aides': return <Aides />;
+        case 'exempleDevis': return <ExempleDevis />;
+        case 'prix': return <Prix />;
+        case 'etapes': return <Etapes />;
+        case 'realisations': return <Realisations />;
+        case 'avis': return <Avis />;
+        case 'faq': return faq.length > 0 && <Faq items={faq} />;
+        case 'ctaFinal': return data.ctaFinal && <CtaFinal titre={data.ctaFinal.titre} texte={data.ctaFinal.texte} />;
+      }
+    })}
+  </main>
+  <FranceRenov />
+  <Footer />
+  <StickyBar />
+</Base>
+
+<style>
+  .hero { padding: 16px 0 32px; background: linear-gradient(180deg, var(--c-surface) 0%, var(--c-bg) 100%); }
+  .hero__grid { display: grid; gap: 12px; grid-template-areas: 'h1' 'form' 'intro'; }
+  .hero__h1 { grid-area: h1; margin: 4px 0 0; font-size: clamp(1.45rem, 5.6vw, 2.5rem); }
+  .hero__form { grid-area: form; }
+  .hero__intro { grid-area: intro; }
+  .hero__puces { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .hero__puces li { padding-left: 30px; position: relative; font-weight: 550; }
+  .hero__puces li::before { content: ''; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--c-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.5 3.5L15 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  @media (min-width: 900px) {
+    .hero { padding: 48px 0 64px; }
+    .hero__grid { grid-template-columns: 1.1fr 1fr; grid-template-areas: 'h1 form' 'intro form'; gap: 16px 48px; align-items: start; }
+    .hero__form { position: sticky; top: 16px; }
+  }
+</style>

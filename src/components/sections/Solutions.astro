@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['solutions']> }
+const { data } = Astro.props;
+---
+<section class="section section--soft">
+  <div class="container">
+    <h2>{data.titre}</h2>
+    <div class="grid grid--3">
+      {data.cartes.map((c) => (
+        <div class="card"><h3>{c.titre}</h3><p class="muted">{c.texte}</p></div>
+      ))}
+    </div>
+  </div>
+</section>

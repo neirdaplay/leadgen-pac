@@ -1,0 +1,7 @@
+---
+/** Affiche un texte de la CONFIG, ou « ⚠ À COMPLÉTER » s'il manque. */
+import Todo from './Todo.astro';
+interface Props { value: string | null | undefined; label: string }
+const { value, label } = Astro.props;
+---
+{value ? value : <Todo label={label} />}

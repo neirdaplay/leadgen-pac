@@ -1,0 +1,53 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Cookies et mesure d'audience">
+  <h1>Cookies et mesure d'audience</h1>
+
+  <h2>Mesure d'audience, sans cookie</h2>
+  <p>
+    Pour savoir quelles pages et quelles annonces fonctionnent, nous comptons les visites avec un outil interne, hébergé chez nous.
+    Il ne dépose aucun cookie et ne garde aucun identifiant d'un jour à l'autre :
+  </p>
+  <ul>
+    <li>un numéro de visite aléatoire est gardé dans votre onglet le temps de la visite (il disparaît quand vous fermez l'onglet) ;</li>
+    <li>pour compter les visiteurs uniques d'une journée, nous calculons une empreinte de votre adresse IP et de votre navigateur avec une clé qui change chaque jour ; votre adresse IP n'est jamais enregistrée ;</li>
+    <li>nous enregistrons les pages vues, l'avancement dans le formulaire (sans vos réponses personnelles), l'appareil, la page d'origine et la campagne publicitaire.</li>
+  </ul>
+  <p>
+    Ces données servent uniquement à produire les statistiques de ce site. Elles ne sont ni croisées avec d'autres données, ni
+    transmises à des tiers, et sont conservées au plus 25 mois. Ce fonctionnement correspond à l'exemption de consentement prévue par la CNIL
+    pour la mesure d'audience.
+  </p>
+  <p>Vous pouvez vous y opposer : ce choix est retenu dans ce navigateur.</p>
+  <p>
+    <button type="button" class="btn btn--ghost" id="optout">Ne plus mesurer mes visites</button>
+    <span id="optout-status" class="muted" role="status"></span>
+  </p>
+
+  <h2>Google Ads</h2>
+  <p>
+    Si vous l'acceptez dans le bandeau cookies, nous chargeons la balise Google Ads pour mesurer quelles annonces amènent des demandes.
+    Sans votre accord, aucune balise Google n'est chargée. Vous pouvez changer d'avis à tout moment.
+  </p>
+</Page>
+<script>
+  const btn = document.getElementById('optout');
+  const status = document.getElementById('optout-status');
+  const isOut = () => {
+    try { return localStorage.getItem('lf:optout') === '1'; } catch { return false; }
+  };
+  const render = () => {
+    if (!btn || !status) return;
+    btn.textContent = isOut() ? 'Réactiver la mesure de mes visites' : 'Ne plus mesurer mes visites';
+    status.textContent = isOut() ? ' Vos visites ne sont plus mesurées.' : '';
+  };
+  btn?.addEventListener('click', () => {
+    try {
+      if (isOut()) localStorage.removeItem('lf:optout');
+      else localStorage.setItem('lf:optout', '1');
+    } catch { /* stockage indisponible */ }
+    render();
+  });
+  render();
+</script>

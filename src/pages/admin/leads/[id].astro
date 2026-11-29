@@ -1,0 +1,128 @@
+---
+import { asc, eq } from 'drizzle-orm';
+import AdminLayout from '../../../layouts/Admin.astro';
+import '../../../styles/form.css';
+import { getAdmin } from '../../../lib/auth.ts';
+import { db } from '../../../lib/db/client.ts';
+import { consents, leadEvents, leads, LEAD_STATUTS, type LeadStatut } from '../../../lib/db/schema.ts';
+import { formatPhoneFR } from '../../../lib/phone.ts';
+import { answerLabel } from '../../../lib/leads.ts';
+import { withdrawConsent } from '../../../lib/withdraw.ts';
+import { getFlow } from '../../../forms/index.ts';
+
+export const prerender = false;
+
+const user = await getAdmin();
+if (!user) return Astro.redirect('/admin/connexion');
+const id = Astro.params.id ?? '';
+if (!/^[0-9a-f-]{36}$/.test(id)) return new Response('Introuvable', { status: 404 });
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  const action = String(f.get('action'));
+  const now = new Date().toISOString();
+  if (action === 'retrait') {
+    await withdrawConsent(db(), id, 'admin', user.email);
+  } else if (action === 'statut') {
+    const statut = String(f.get('statut')) as LeadStatut;
+    if (LEAD_STATUTS.includes(statut)) {
+      await db().update(leads).set({ statut, updatedAt: now, dernierContactAt: now }).where(eq(leads.id, id));
+      await db().insert(leadEvents).values({ leadId: id, ts: now, type: 'statut', detail: { statut, par: user.email } });
+    }
+  } else if (action === 'notes') {
+    await db().update(leads).set({ notes: String(f.get('notes') ?? '').slice(0, 5000), updatedAt: now }).where(eq(leads.id, id));
+  }
+  return Astro.redirect(`/admin/leads/${id}`, 303);
+}
+
+const [lead] = await db().select().from(leads).where(eq(leads.id, id)).limit(1);
+if (!lead) return new Response('Introuvable', { status: 404 });
+const history = await db().select().from(leadEvents).where(eq(leadEvents.leadId, id)).orderBy(asc(leadEvents.ts));
+const proofs = await db().select({ id: consents.id, ts: consents.ts, version: consents.version, retireLe: consents.retireLe }).from(consents).where(eq(consents.leadId, id)).orderBy(asc(consents.ts));
+const flow = getFlow(lead.formFlow);
+const date = (s: string) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' });
+const answerIds = flow ? flow.steps.flatMap((s) => (s.type === 'choice' || s.type === 'postal' ? [s.id] : s.type === 'optional' ? s.fields.map((x) => x.id) : [])) : Object.keys(lead.answers);
+const wa = lead.telephone ? `https://wa.me/${lead.telephone.replace('+', '')}` : null;
+---
+<AdminLayout title={`${lead.prenom ?? ''} ${lead.nom ?? ''}`} user={user}>
+  <p><a href="/admin">← Leads</a></p>
+  <h1><span class={`badge badge--${lead.score}`}>{lead.score}</span> {lead.prenom} {lead.nom}</h1>
+  <p class="actions">
+    {lead.telephone && <a class="btn btn--primary" href={`tel:${lead.telephone}`}>Appeler {formatPhoneFR(lead.telephone)}</a>}
+    {wa && <a class="btn btn--ghost" href={wa} rel="noopener" target="_blank">WhatsApp</a>}
+  </p>
+  <div class="grid grid--2">
+    <section class="card">
+      <h2>Projet</h2>
+      <dl class="dl">
+        {answerIds.map((k) => <><dt>{k}</dt><dd>{flow ? answerLabel(flow, k, lead.answers[k]) || '—' : lead.answers[k]}</dd></>)}
+        <dt>commune</dt><dd>{lead.commune ?? '—'}{lead.horsZone && ' (hors zone)'}</dd>
+        <dt>créneau</dt><dd>{flow ? answerLabel(flow, 'creneau', lead.creneau ?? '') : lead.creneau}</dd>
+        <dt>email</dt><dd>{lead.email ?? '—'}</dd>
+      </dl>
+    </section>
+    <section class="card">
+      <h2>Source</h2>
+      <dl class="dl">
+        <dt>page</dt><dd>{lead.landingSlug}{lead.variant && ` (${lead.variant})`}</dd>
+        <dt>campagne</dt><dd>{lead.utmCampaign ?? '—'}</dd>
+        <dt>groupe</dt><dd>{lead.utmContent ?? '—'}</dd>
+        <dt>mot-clé</dt><dd>{lead.utmTerm ?? '—'} {lead.mt && `(${lead.mt})`}</dd>
+        <dt>appareil</dt><dd>{lead.dev ?? '—'}</dd>
+        <dt>gclid</dt><dd>{lead.gclid ? 'oui' : lead.gbraid || lead.wbraid ? 'gbraid/wbraid' : 'non'}</dd>
+        <dt>demandes</dt><dd>{lead.nbDemandes}</dd>
+      </dl>
+    </section>
+    <section class="card">
+      <h2>Suivi</h2>
+      <form method="post" class="inline">
+        <input type="hidden" name="action" value="statut" />
+        <label for="statut">Statut</label>
+        <select id="statut" name="statut" class="lf__input">
+          {LEAD_STATUTS.map((s) => <option value={s} selected={s === lead.statut}>{s}</option>)}
+        </select>
+        <button class="btn btn--ghost" type="submit">Enregistrer</button>
+      </form>
+      <form method="post">
+        <input type="hidden" name="action" value="notes" />
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" class="lf__input" rows="4">{lead.notes ?? ''}</textarea>
+        <button class="btn btn--ghost" type="submit">Enregistrer les notes</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Consentement</h2>
+      <ul>
+        {proofs.map((p) => (
+          <li>{date(p.ts)} · {p.version}{p.retireLe && <> · <strong>retiré le {date(p.retireLe)}</strong></>}</li>
+        ))}
+      </ul>
+      <p><a href={`/admin/leads/${lead.id}/preuve`}>Voir et exporter la preuve</a></p>
+      {lead.statut !== 'opposition' && (
+        <form method="post" id="retrait-form">
+          <input type="hidden" name="action" value="retrait" />
+          <button class="btn btn--ghost" type="submit">Enregistrer un retrait du consentement</button>
+        </form>
+      )}
+    </section>
+  </div>
+  <section class="card hist">
+    <h2>Historique</h2>
+    <ul>{history.map((h) => <li>{date(h.ts)} · <strong>{h.type}</strong> {h.detail && <code>{JSON.stringify(h.detail)}</code>}</li>)}</ul>
+  </section>
+</AdminLayout>
+<script>
+  document.getElementById('retrait-form')?.addEventListener('submit', (e) => {
+    if (!confirm('Le prospect retire sa demande : le lead passe en « opposition ». Confirmer ?')) e.preventDefault();
+  });
+</script>
+<style>
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  .dl dt { color: var(--c-muted); }
+  .dl dd { margin: 0; font-weight: 550; }
+  .inline { display: grid; gap: 8px; margin-bottom: 16px; }
+  form { display: grid; gap: 8px; }
+  .hist { margin-top: 16px; }
+  .hist code { font-size: 0.8rem; word-break: break-all; }
+</style>

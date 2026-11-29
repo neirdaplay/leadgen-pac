@@ -1,0 +1,33 @@
+---
+import { site } from '../config/site.ts';
+import { marque } from '../lib/config.ts';
+import Text from './Text.astro';
+const e = site.editeur;
+---
+<footer class="ftr">
+  <div class="container">
+    <p class="ftr__disclaimer"><strong>{marque}</strong> est une entreprise privée, sans lien avec l'administration.</p>
+    <p class="small">
+      Site édité par <Text value={e.raison_sociale} label="raison sociale" />,
+      <Text value={e.forme_capital} label="forme et capital" />, SIRET <Text value={e.siret} label="SIRET" />,
+      <Text value={e.adresse} label="adresse" />.
+    </p>
+    <nav aria-label="Liens légaux">
+      <ul class="ftr__links">
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/confidentialite">Confidentialité</a></li>
+        <li><a href="/cookies">Cookies et mesure d'audience</a></li>
+        <li><a href="/partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--c-primary-strong); color: #e9efe9; padding: 32px 0 110px; font-size: 0.95rem; }
+  .ftr a { color: #fff; }
+  .ftr__disclaimer { font-size: 1rem; }
+  .ftr__links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .ftr__links a { display: inline-block; padding: 10px 0; }
+  .ftr :global(.todo) { color: var(--c-warn-text); }
+  @media (min-width: 720px) { .ftr { padding-bottom: 32px; } }
+</style>

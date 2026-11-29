@@ -1,0 +1,138 @@
+/**
+ * CONFIG du site : la section 0 du brief (docs/BRIEF.md).
+ *
+ * Règle : une valeur à `null` (ou une liste vide) = pas encore fournie.
+ * Elle s'affiche alors « ⚠ À COMPLÉTER » sur le site : on n'invente rien.
+ * `npm run config:check` liste tout ce qui manque.
+ *
+ * Aucun secret ici : les jetons passent par les variables d'environnement
+ * Netlify (voir .env.example).
+ */
+
+export interface Partenaire {
+  nom: string;
+  siret: string;
+  /** N° de qualification RGE, ou null si le partenaire n'en a pas. */
+  rge: string | null;
+}
+
+export interface Avis {
+  auteur: string;
+  note: number;
+  texte: string;
+  /** Source vérifiable, ex. « Google, avril 2026 ». */
+  source: string;
+}
+
+export interface Photo {
+  /** Chemin sous /public/photos. Uniquement des photos réelles, avec autorisation. */
+  src: string;
+  alt: string;
+  legende: string;
+}
+
+export type TrancheSurface = 'lt80' | '80_120' | '120_160' | 'gt160';
+
+export const site = {
+  /** Nom neutre et régional. Pas de Marianne, de bleu-blanc-rouge, de « .gouv », rien qui imite l'État ou EDF. */
+  marque: null as string | null,
+  /** ex. chauffage-nord-conseil.fr */
+  domaine: null as string | null,
+
+  /** Mentions légales obligatoires. */
+  editeur: {
+    raison_sociale: null as string | null,
+    forme_capital: null as string | null,
+    siret: null as string | null,
+    adresse: null as string | null,
+    directeur_publication: null as string | null,
+    email_contact: null as string | null,
+  },
+
+  /**
+   * Qui rappelle le prospect. Repris mot pour mot dans la case de consentement.
+   * ex. « Chauffage Nord Conseil et l'installateur RGE partenaire de votre secteur : Technitoit (SIRET …) »
+   */
+  qui_rappelle_le_prospect: null as string | null,
+
+  /** Affichés sur /partenaires et cités dans la politique de confidentialité. */
+  partenaires_destinataires: [] as Partenaire[],
+
+  /** Numéro suivi (renvoi d'appel), au format affiché : « 03 20 00 00 00 ». */
+  telephone_affiche: null as string | null,
+  /** Valeur donnée dans le brief, marquée « à ajuster ». */
+  horaires_rappel: 'lun-ven 9h-19h, sam 9h-12h',
+  /** ex. « sous 24 h ouvrées » */
+  delai_rappel_promis: null as string | null,
+
+  zone: {
+    departement: '59',
+    /**
+     * Liste de codes postaux, ou motifs se terminant par « * » (ex. « 59* »).
+     * null = pas encore fourni : on contrôle alors sur le département (59*).
+     */
+    codes_postaux_couverts: null as string[] | null,
+  },
+
+  /** N'affiche QUE ce qui est vrai. null = pas encore confirmé, donc non affiché. */
+  offres_vraies: {
+    etude_gratuite_domicile: null as boolean | null,
+    visite_technique_offerte: null as boolean | null,
+    prime_cee_deduite_du_devis: null as boolean | null,
+    reprise_ancienne_chaudiere: null as string | null,
+  },
+
+  /** Fourchettes TTC avant aides, pose comprise. ex. « 11 000 € – 14 000 € ». */
+  prix_indicatifs_pac_pose: {
+    lt80: null,
+    '80_120': null,
+    '120_160': null,
+    gt160: null,
+  } as Record<TrancheSurface, string | null>,
+
+  /**
+   * Exemple de devis affiché sur les landings (montants TTC en euros).
+   * Champ ajouté au brief : il faut de vrais chiffres, marqués « exemple ».
+   */
+  exemple_devis: {
+    libelle: 'Maison de 110 m², radiateurs à eau, ancienne chaudière fioul',
+    fourniture_pose: null as number | null,
+    prime_cee: null as number | null,
+    maprimerenov: null as number | null,
+  },
+
+  preuves: {
+    photos_chantiers: [] as Photo[],
+    avis: [] as Avis[],
+    /** Note moyenne réelle et sa source, ex. { note: 4.8, nombre: 63, source: 'Google' }. */
+    note_globale: null as { note: number; nombre: number; source: string } | null,
+    /** Seulement celles du partenaire réel, avec son accord. ex. « RGE QualiPAC ». */
+    certifications: [] as string[],
+  },
+
+  notifications: {
+    /** Adresse qui reçoit l'alerte « nouveau lead ». Peut aussi venir de l'env ALERT_EMAIL. */
+    email_alerte: null as string | null,
+  },
+
+  google_ads: {
+    conversion_id: null as string | null,
+    conversion_label_lead: null as string | null,
+  },
+
+  formulaire: {
+    /** Brief : « email optionnel ou obligatoire selon la CONFIG ». */
+    email_obligatoire: false,
+  },
+
+  /** Durée de conservation des leads après le dernier contact (brief : 3 ans par défaut). */
+  conservation_annees: 3,
+
+  /** Identité visuelle proposée (le brief laisse le choix : sobre, chaleureuse, rassurante). */
+  couleurs: {
+    primaire: '#1f4e4a',
+    accent: '#c8602a',
+  },
+};
+
+export type SiteConfig = typeof site;

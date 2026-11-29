@@ -1,0 +1,69 @@
+---
+/** Admin, étape 1 : liste des derniers leads + champs de CONFIG encore manquants. Le tableau de bord complet arrive à l'étape 3. */
+import { desc } from 'drizzle-orm';
+import AdminLayout from '../../layouts/Admin.astro';
+import { getAdmin } from '../../lib/auth.ts';
+import { db } from '../../lib/db/client.ts';
+import { leads } from '../../lib/db/schema.ts';
+import { manques } from '../../lib/config.ts';
+import { formatPhoneFR } from '../../lib/phone.ts';
+
+export const prerender = false;
+
+const user = await getAdmin();
+if (!user) return Astro.redirect('/admin/connexion');
+
+const rows = await db()
+  .select({
+    id: leads.id,
+    createdAt: leads.createdAt,
+    score: leads.score,
+    prenom: leads.prenom,
+    nom: leads.nom,
+    telephone: leads.telephone,
+    commune: leads.commune,
+    codePostal: leads.codePostal,
+    landingSlug: leads.landingSlug,
+    statut: leads.statut,
+    horsZone: leads.horsZone,
+    nbDemandes: leads.nbDemandes,
+  })
+  .from(leads)
+  .orderBy(desc(leads.derniereDemandeAt))
+  .limit(100);
+
+const m = manques();
+const date = (s: string) => new Date(s).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' });
+---
+<AdminLayout title="Leads" user={user}>
+  {m.length > 0 && (
+    <details class="card manques">
+      <summary><strong>⚠ {m.length} champ(s) de CONFIG à compléter</strong> ({m.filter((x) => x.legal).length} obligatoires légalement)</summary>
+      <ul>{m.map((x) => <li>{x.legal && <strong>[LÉGAL] </strong>}{x.champ}</li>)}</ul>
+      <p class="small muted">À remplir dans src/config/site.ts.</p>
+    </details>
+  )}
+  <h1>Leads</h1>
+  {rows.length === 0 ? <p class="muted">Aucun lead pour l'instant.</p> : (
+    <table class="atable">
+      <thead><tr><th>Score</th><th>Date</th><th>Nom</th><th>Téléphone</th><th>Commune</th><th>Page</th><th>Statut</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td data-label="Score"><span class={`badge badge--${r.score}`}>{r.score}</span></td>
+            <td data-label="Date">{date(r.createdAt)}{r.nbDemandes > 1 && <> · 🔁 {r.nbDemandes}</>}</td>
+            <td data-label="Nom"><a href={`/admin/leads/${r.id}`}>{r.prenom} {r.nom}</a></td>
+            <td data-label="Téléphone">{r.telephone && <a href={`tel:${r.telephone}`}>{formatPhoneFR(r.telephone)}</a>}</td>
+            <td data-label="Commune">{r.commune ?? r.codePostal}{r.horsZone && ' · hors zone'}</td>
+            <td data-label="Page">{r.landingSlug}</td>
+            <td data-label="Statut">{r.statut}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</AdminLayout>
+<style>
+  .manques { margin-bottom: 20px; background: var(--c-warn-bg); border-color: #e6c66a; }
+  .manques ul { margin: 10px 0 0; font-size: 0.9rem; }
+</style>

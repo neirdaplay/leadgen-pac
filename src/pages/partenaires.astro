@@ -1,0 +1,24 @@
+---
+import Page from '../layouts/Page.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../config/site.ts';
+import { quiRappelle } from '../lib/config.ts';
+const p = site.partenaires_destinataires;
+---
+<Page title="Partenaires">
+  <h1>Nos partenaires</h1>
+  <p>
+    Quand vous faites une demande sur ce site, elle est transmise uniquement aux entreprises nommées ci-dessous.
+    Vous êtes rappelé(e) par : {quiRappelle}.
+  </p>
+  {p.length === 0 ? (
+    <p><Todo label="liste des partenaires destinataires (nom, SIRET, qualification RGE)" /></p>
+  ) : (
+    <ul>
+      {p.map((x) => (
+        <li><strong>{x.nom}</strong> · SIRET {x.siret}{x.rge && <> · Qualification RGE n° {x.rge}</>}</li>
+      ))}
+    </ul>
+  )}
+  <p>Vos données ne sont jamais transmises à une entreprise qui ne figure pas sur cette page.</p>
+</Page>

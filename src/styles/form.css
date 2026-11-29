@@ -1,0 +1,266 @@
+.lf {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  scroll-margin-top: 12px;
+}
+
+.lf__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  min-height: 32px;
+}
+
+.lf__back {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--c-primary);
+  font-weight: 600;
+  padding: 6px 4px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.lf__bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--c-soft);
+  overflow: hidden;
+}
+
+.lf__bar span {
+  display: block;
+  width: 4%;
+  height: 100%;
+  background: var(--c-accent);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.lf__count {
+  font-size: 0.8rem;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf__step {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.lf__legend {
+  padding: 0;
+  width: 100%;
+}
+
+.lf__q {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.lf__q:focus {
+  outline: none;
+}
+
+.lf__choices {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 420px) {
+  .lf__choices {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.lf__choice {
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--c-border);
+  background: #fff;
+  font: inherit;
+  font-weight: 650;
+  color: var(--c-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+
+.lf__choice:hover,
+.lf__choice.is-selected {
+  border-color: var(--c-primary);
+  background: #f0f6f5;
+}
+
+.lf__rassure {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  text-align: center;
+}
+
+.lf__field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.lf__field > label,
+.lf__field > legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0;
+}
+
+.lf__opt {
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+.lf__row {
+  display: grid;
+  gap: 0 12px;
+}
+
+@media (min-width: 420px) {
+  .lf__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lf__input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 1.0625rem;
+  background: #fff;
+  color: var(--c-text);
+}
+
+.lf__input:focus {
+  border-color: var(--c-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(31 78 74 / 0.18);
+}
+
+.lf__input[aria-invalid='true'] {
+  border-color: var(--c-error);
+}
+
+.lf__input--cp {
+  max-width: 180px;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.lf__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lf__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--c-border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+
+.lf__pill input {
+  accent-color: var(--c-primary);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.lf__pill.is-selected {
+  border-color: var(--c-primary);
+  background: #f0f6f5;
+}
+
+.lf__pill:focus-within {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.lf__consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  margin: 6px 0 8px;
+}
+
+.lf__consent input {
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--c-primary);
+}
+
+.lf__hint {
+  font-size: 0.9rem;
+  color: var(--c-muted);
+  margin: 0 0 10px;
+}
+
+.lf__err {
+  color: var(--c-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.lf__next {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.lf__skip {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--c-primary);
+  text-decoration: underline;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.lf__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.lf__exit p {
+  color: var(--c-muted);
+}
