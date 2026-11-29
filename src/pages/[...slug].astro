@@ -21,6 +21,9 @@ import Avis from '../components/landing/Avis.astro';
 import Identite from '../components/landing/Identite.astro';
 import Faq from '../components/landing/Faq.astro';
 import CtaFinal from '../components/landing/CtaFinal.astro';
+import Produit from '../components/landing/Produit.astro';
+import Certifs from '../components/landing/Certifs.astro';
+import Ticker from '../components/landing/Ticker.astro';
 import Footer from '../components/Footer.astro';
 import FranceRenov from '../components/FranceRenov.astro';
 import StickyBar from '../components/StickyBar.astro';
@@ -66,6 +69,7 @@ const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
         zonePatterns={zonePatterns()}
       />
     </Hero>
+    <Ticker />
 
     {data.sections.map((s) => {
       switch (s) {
@@ -80,7 +84,9 @@ const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
         case 'etapes': return <Etapes />;
         case 'realisations': return <Realisations />;
         case 'avis': return <Avis />;
+        case 'produit': return <Produit />;
         case 'identite': return <Identite />;
+        case 'certifications': return <Certifs />;
         case 'faq': return faq.length > 0 && <Faq items={faq} />;
         case 'ctaFinal': return data.ctaFinal && <CtaFinal titre={data.ctaFinal.titre} texte={data.ctaFinal.texte} />;
       }

@@ -1,50 +1,49 @@
 ---
-/** Les 4 étapes, en frise verticale (alternée sur grand écran). */
+/** Les 4 étapes, avec photo (à la manière de Mon Chauffagiste Privé). */
 import Icon from '../Icon.astro';
 import Tete from './Tete.astro';
 import { site } from '../../config/site.ts';
 import { quiRappelle } from '../../lib/config.ts';
-const etude = site.offres_vraies.etude_gratuite_domicile === true;
+const o = site.offres_vraies;
 const etapes = [
-  { icone: 'phone', t: 'Votre demande, puis le rappel', d: `Vous répondez à quelques questions. ${quiRappelle} vous rappelle sur le créneau choisi pour faire le point.` },
-  { icone: 'calendar', t: etude ? 'Étude gratuite chez vous' : 'Étude chez vous', d: 'Un technicien vérifie vos radiateurs, l’isolation et la puissance nécessaire.' },
-  { icone: 'file', t: 'Devis détaillé, aides vérifiées', d: 'Vous recevez un devis clair, avec les aides auxquelles vous avez droit. Vous décidez ensuite.' },
-  { icone: 'wrench', t: 'Installation et mise en service', d: 'Pose par un installateur RGE, raccordement à vos radiateurs, réglages et explications.' },
+  { icone: 'phone', t: 'Un conseiller vous rappelle', d: `${quiRappelle} vérifie votre logement, votre chauffage actuel et vos attentes, puis vous propose un créneau de visite.`, tag: site.horaires_rappel },
+  { icone: 'calendar', t: o.etude_gratuite_domicile ? 'Étude gratuite chez vous' : 'Étude chez vous', d: 'Un technicien vérifie vos radiateurs, l’isolation, la puissance nécessaire et l’emplacement de l’unité extérieure.', tag: o.visite_technique_offerte ? 'Visite offerte' : 'Sur rendez-vous' },
+  { icone: 'file', t: 'Devis détaillé, aides vérifiées', d: 'Vous recevez un devis clair, avec les aides auxquelles vous avez droit. Vous décidez ensuite, sans pression.', tag: 'Avant toute signature' },
+  { icone: 'wrench', t: 'Installation et mise en service', d: 'Pose par un installateur RGE, raccordement à vos radiateurs, réglages et explications.', tag: 'Installateur RGE' },
 ] as const;
 ---
 <section class="section section--soft">
   <div class="container">
-    <Tete pastille="Comment ça se passe" titre="4 étapes, *de la demande à la chaleur*" texte="Vous savez à chaque étape ce qui se passe et ce que vous allez payer." />
-    <ol class="frise">
-      {etapes.map((e, i) => (
-        <li class="frise__item">
-          <span class="frise__n">{i + 1}</span>
-          <div class="frise__carte">
-            <span class="frise__etape">Étape {i + 1}</span>
-            <h3><Icon name={e.icone} size={20} /> {e.t}</h3>
+    <Tete pastille="Comment ça se passe" titre="De votre demande à la mise en chauffe, *en quatre temps*" texte="Vous décidez après l'étude, avec le devis complet." />
+    <div class="et">
+      <figure class="et__photo">
+        <img src="/img/technicien.webp" alt="Un technicien intervient sur l'unité extérieure d'une pompe à chaleur" width="700" height="900" loading="lazy" decoding="async" />
+      </figure>
+      <ol class="et__cartes">
+        {etapes.map((e, i) => (
+          <li class="et__carte">
+            <span class="et__n">{i + 1}</span>
+            <h3><Icon name={e.icone} size={18} /> {e.t}</h3>
             <p>{e.d}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+            <span class="et__tag">{e.tag}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
     <p class="section__cta"><a class="btn btn--primary" href="#demande" data-track="click_cta">Commencer ma demande gratuite <Icon name="arrow" /></a></p>
   </div>
 </section>
 <style>
-  .frise { list-style: none; padding: 0; margin: 0 auto; max-width: 900px; position: relative; display: grid; gap: 20px; }
-  .frise::before { content: ''; position: absolute; left: 17px; top: 10px; bottom: 10px; width: 3px; background: var(--vert-trait); }
-  .frise__item { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 16px; align-items: start; }
-  .frise__n { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--vert-fonce); color: #fff; font-weight: 750; box-shadow: 0 0 0 5px var(--fond); }
-  .frise__carte { background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); padding: 18px 20px; }
-  .frise__etape { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 0.75rem; font-weight: 700; }
-  .frise__carte h3 { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; }
-  .frise__carte h3 :global(svg) { color: var(--vert-fonce); flex: none; }
-  .frise__carte p { margin: 0; color: var(--gris); }
-  @media (min-width: 860px) {
-    .frise::before { left: 50%; transform: translateX(-50%); }
-    .frise__item { grid-template-columns: 1fr 36px 1fr; gap: 28px; }
-    .frise__n { grid-column: 2; grid-row: 1; margin-top: 18px; }
-    .frise__item:nth-child(odd) .frise__carte { grid-column: 1; grid-row: 1; }
-    .frise__item:nth-child(even) .frise__carte { grid-column: 3; grid-row: 1; }
-  }
+  .et { display: grid; gap: 22px; align-items: stretch; }
+  .et__photo { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--ombre-forte); }
+  .et__photo img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; }
+  .et__cartes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .et__carte { position: relative; background: #fff; border: 1px solid var(--bord); border-radius: 18px; padding: 18px 18px 16px; box-shadow: var(--ombre); }
+  .et__n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--vert-fonce); color: #fff; font-weight: 750; font-size: 0.9rem; }
+  .et__carte h3 { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; font-size: 1.05rem; }
+  .et__carte h3 :global(svg) { color: var(--vert-fonce); flex: none; }
+  .et__carte p { margin: 0 0 12px; color: var(--gris); font-size: 0.93rem; }
+  .et__tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 0.75rem; font-weight: 700; }
+  @media (min-width: 640px) { .et__cartes { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .et { grid-template-columns: 0.8fr 1.2fr; gap: 28px; } .et__photo img { max-height: none; } }
 </style>

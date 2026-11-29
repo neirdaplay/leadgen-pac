@@ -2,24 +2,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ContactStep, FormFlow, OptionalStep, PostalStep, Step } from '../forms/types.ts';
 import { track, trackingParams } from '../lib/client/track.ts';
-import { ICONS, OPTION_ICONS } from '../lib/icons.ts';
+import { COLOR_ICONS } from '../lib/color-icons.ts';
 
-function Ico({ name, size = 26 }: { name: keyof typeof ICONS; size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: ICONS[name] }}
-    />
-  );
-}
 
 interface Props {
   flow: FormFlow;
@@ -186,7 +170,7 @@ export default function LeadForm(props: Props) {
           </legend>
           <div class={`lf__choices lf__choices--${step.options.length}`}>
             {step.options.map((o) => {
-              const icon = OPTION_ICONS[o.value];
+              const icon = COLOR_ICONS[o.value];
               return (
                 <button
                   type="button"
@@ -195,9 +179,7 @@ export default function LeadForm(props: Props) {
                   onClick={() => choose(step.id, o.value, o.exit)}
                 >
                   {icon && (
-                    <span class="lf__ico">
-                      <Ico name={icon} />
-                    </span>
+                    <svg class="lf__ico" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
                   )}
                   <span class="lf__label">{o.label}</span>
                   <span class="lf__radio" aria-hidden="true" />

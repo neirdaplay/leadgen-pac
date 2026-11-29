@@ -1,0 +1,27 @@
+---
+/** Bandeau défilant (à la manière d'Oméo) : uniquement des affirmations vraies. */
+import { site } from '../../config/site.ts';
+const items = [
+  ...site.preuves.certifications,
+  'Demande gratuite et sans engagement',
+  "MaPrimeRénov' · CEE · TVA 5,5 % · Éco-PTZ, sous conditions",
+  'Rappel sur le créneau de votre choix',
+  'Pompe à chaleur sur radiateurs existants',
+  'Tout le Nord (59)',
+  ...(site.offres_vraies.etude_gratuite_domicile ? ['Étude gratuite à domicile'] : []),
+];
+const loop = [...items, ...items];
+---
+<div class="ticker" aria-label="Nos points forts">
+  <ul class="ticker__piste">
+    {loop.map((t, i) => <li aria-hidden={i >= items.length ? 'true' : undefined}>{t}<span aria-hidden="true">●</span></li>)}
+  </ul>
+</div>
+<style>
+  .ticker { background: var(--nuit); color: #fff; overflow: hidden; border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .ticker__piste { list-style: none; margin: 0; padding: 14px 0; display: flex; width: max-content; animation: defile 40s linear infinite; }
+  .ticker li { display: flex; align-items: center; gap: 18px; padding: 0 18px; white-space: nowrap; font-weight: 650; font-size: 0.92rem; }
+  .ticker li span { color: var(--vert-vif); font-size: 0.6rem; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker__piste { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .ticker li[aria-hidden] { display: none; } }
+</style>

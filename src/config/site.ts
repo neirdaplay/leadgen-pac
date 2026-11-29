@@ -116,11 +116,42 @@ export const site = {
     chiffres: [] as { valeur: string; libelle: string; source: string }[],
   },
 
+  /**
+   * Logos affichés sur le site (fichiers à déposer dans /public/logos).
+   * UNIQUEMENT des logos dont vous avez le droit d'usage, et notez qui l'a donné dans `autorisation` :
+   * - certification : RGE QualiPAC, Qualibat… du partenaire réel, avec son accord (et son n° de qualification) ;
+   * - marque : fabricants que le partenaire installe réellement ;
+   * - partenaire : programme dont vous êtes vraiment partenaire (ex. « Partenaire économies d'énergie » d'un fournisseur) ;
+   * - aide : logo officiel d'une aide (MaPrimeRénov', Coup de pouce…), seulement avec l'autorisation écrite de son titulaire.
+   * ex. { type: 'certification', nom: 'RGE QualiPAC', src: '/logos/qualipac.png', largeur: 120, hauteur: 60, autorisation: 'Technitoit, mail du 12/12/2026' }
+   */
+  logos: [] as {
+    type: 'certification' | 'marque' | 'partenaire' | 'aide';
+    nom: string;
+    src: string;
+    largeur: number;
+    hauteur: number;
+    autorisation: string;
+  }[],
+
+  /**
+   * « Un exemple de pompe à chaleur que nous installons » (section produit).
+   * Caractéristiques à recopier de la fiche technique du fabricant, jamais estimées.
+   * ex. { valeur: '35 dB(A)', libelle: 'à 5 mètres, selon la fiche technique' }
+   */
+  produit_exemple: {
+    nom: null as string | null,
+    description: null as string | null,
+    caracteristiques: [] as { valeur: string; libelle: string }[],
+    /** Photo d'illustration (Unsplash) : à remplacer par la photo du modèle réellement posé. */
+    photo: '/img/pac-produit.webp',
+  },
+
   /** Photo d'ambiance du haut de page (remplaçable par une vraie photo de chantier). */
   photo_hero: {
     mobile: '/img/hero-pac-800.webp',
     desktop: '/img/hero-pac-1600.webp',
-    credit: 'Photo : alpha innotec, Unsplash',
+    credit: "Photos d'illustration : Unsplash (alpha innotec, Immo Wegmann, Julian Hochgesang, Vitaly Gariev, Joel Muniz)",
   },
 
   notifications: {

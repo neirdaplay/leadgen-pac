@@ -51,6 +51,10 @@ export function manques(): Manque[] {
   add('preuves.photos_chantiers (section masquée)', site.preuves.photos_chantiers.length === 0);
   add('preuves.avis (section masquée)', site.preuves.avis.length === 0);
   add('preuves.certifications (bandeau masqué)', site.preuves.certifications.length === 0);
+  add('logos (certifications du partenaire, avec autorisation)', !site.logos.some((l) => l.type === 'certification'));
+  add('logos (marques posées)', !site.logos.some((l) => l.type === 'marque'));
+  add('produit_exemple.nom / description', !site.produit_exemple.nom || !site.produit_exemple.description);
+  add('produit_exemple.caracteristiques (fiche technique)', site.produit_exemple.caracteristiques.length === 0);
   add('notifications.email_alerte', !site.notifications.email_alerte);
   add('google_ads.conversion_id', !site.google_ads.conversion_id);
   add('google_ads.conversion_label_lead', !site.google_ads.conversion_label_lead);

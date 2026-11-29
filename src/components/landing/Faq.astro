@@ -1,22 +1,30 @@
 ---
-/** FAQ en cartes dépliables (<details> natif : accessible au clavier, sans JavaScript). */
-import Tete from './Tete.astro';
+/** FAQ en deux colonnes (à la manière de Mon Chauffagiste Privé), cartes dépliables sans JavaScript. */
 interface Props { items: { q: string; r: string }[] }
 const { items } = Astro.props;
 ---
 <section class="section section--soft">
   <div class="container faq">
-    <Tete pastille="FAQ" titre="Vos questions *fréquentes*" />
-    {items.map((f) => (
-      <details class="faq__item">
-        <summary>{f.q}<span class="faq__plus" aria-hidden="true"></span></summary>
-        <p>{f.r}</p>
-      </details>
-    ))}
+    <div class="faq__tete">
+      <span class="pastille">FAQ</span>
+      <h2>Vos <span class="accent">questions</span></h2>
+      <p class="muted">Pour toute autre question, le conseiller vous répond lors du rappel.</p>
+      <a class="btn btn--primary" href="#demande" data-track="click_cta">Faire ma demande</a>
+    </div>
+    <div>
+      {items.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q}<span class="faq__plus" aria-hidden="true"></span></summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 <style>
-  .faq { max-width: 800px; }
+  .faq { display: grid; gap: 24px; }
+  .faq__tete h2 { margin: 14px 0 10px; }
+  .faq__tete .btn { margin-top: 8px; }
   .faq__item { background: #fff; border: 1px solid var(--bord); border-radius: 14px; margin-bottom: 10px; }
   .faq__item summary { cursor: pointer; list-style: none; padding: 16px 56px 16px 20px; font-weight: 650; color: var(--encre); position: relative; min-height: 44px; }
   .faq__item summary::-webkit-details-marker { display: none; }
@@ -25,4 +33,5 @@ const { items } = Astro.props;
   .faq__plus::after { transform: rotate(90deg); transition: transform 0.15s; }
   .faq__item[open] .faq__plus::after { transform: rotate(0); }
   .faq__item p { margin: 0; padding: 0 20px 18px; color: var(--gris); }
+  @media (min-width: 900px) { .faq { grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; } .faq__tete { position: sticky; top: 24px; } }
 </style>

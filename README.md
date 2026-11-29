@@ -21,7 +21,9 @@ Tout ce qui décrit l'entreprise est dans **`src/config/site.ts`** : marque, éd
 
 Un champ vide s'affiche sur le site en **« ⚠ À COMPLÉTER »** : rien n'est inventé. Les blocs de preuves (note d'avis, chiffres clés, avis, photos de chantiers, certifications) restent masqués ou remplacés par des repères vrais par construction tant qu'ils ne sont pas remplis avec des données réelles et sourcées.
 
-La photo du haut de page (`public/img/hero-pac-*.webp`) est une photo libre d'Unsplash : remplacez-la de préférence par une vraie photo de chantier (champ `photo_hero`). Pour lister ce qui manque :
+Les photos de `public/img/` sont des photos libres d'Unsplash (crédit en pied de page), présentées comme illustrations : remplacez-les dès que possible par de vraies photos de chantier (champs `photo_hero`, `produit_exemple.photo`, ou les fichiers eux-mêmes).
+
+**Logos** (champ `logos`, fichiers dans `public/logos/`) : uniquement des logos dont vous avez le droit d'usage, en notant qui l'a donné. Certifications RGE / QualiPAC / Qualibat du partenaire réel avec son accord ; marques que le partenaire installe vraiment ; programme dont vous êtes réellement partenaire ; logos officiels d'aides (MaPrimeRénov', Coup de pouce) seulement avec l'autorisation écrite de leur titulaire. Sans logo, l'emplacement affiche « ⚠ À COMPLÉTER ». Pour lister ce qui manque :
 
 ```bash
 npm run config:check

@@ -1,13 +1,22 @@
 ---
-/** Les aides, sans promesse : chaque carte dit « sous conditions ». */
-import Icon from '../Icon.astro';
+/**
+ * Les aides, sans promesse : chaque carte dit « sous conditions ».
+ * Visuel : pictogramme coloré, ou le logo officiel s'il est déclaré dans la CONFIG (type « aide », avec autorisation).
+ */
 import Tete from './Tete.astro';
+import { site } from '../../config/site.ts';
+const PICTOS: Record<string, string> = {
+  mpr: '<rect width="56" height="56" rx="16" fill="#e8f7ef"/><path d="M28 12 11 26h5v16h24V26h5z" fill="#10b96a"/><circle cx="36" cy="38" r="10" fill="#f5b700"/><path d="M39.5 34.5a5 5 0 1 0 0 7M31 37h6M31 40h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  cee: '<rect width="56" height="56" rx="16" fill="#fff1e6"/><path d="M31 9 16 31h10l-3 16 17-24H30z" fill="#ff9f1c" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M38 40c0-6 5-9 10-9 0 6-4 10-10 9z" fill="#10b96a"/>',
+  tva: '<rect width="56" height="56" rx="16" fill="#e8f2ff"/><circle cx="28" cy="28" r="17" fill="#2f80ed"/><text x="28" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="inherit">5,5%</text>',
+  ptz: '<rect width="56" height="56" rx="16" fill="#fdecf3"/><ellipse cx="27" cy="31" rx="15" ry="12" fill="#f472b6"/><circle cx="40" cy="29" r="5" fill="#f472b6"/><rect x="19" y="40" width="4" height="6" rx="1" fill="#db2777"/><rect x="31" y="40" width="4" height="6" rx="1" fill="#db2777"/><rect x="23" y="17" width="8" height="3" rx="1.5" fill="#db2777"/><text x="25" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="inherit">0 %</text>',
+};
 const aides = [
-  { icone: 'house', titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah. Son montant dépend des revenus et de la composition du foyer.' },
-  { icone: 'bolt', titre: 'Prime CEE « Coup de pouce »', texte: 'Versée par les fournisseurs d’énergie (certificats d’économies d’énergie), notamment pour remplacer une chaudière fioul ou gaz.' },
-  { icone: 'euro', titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
-  { icone: 'file', titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
-] as const;
+  { cle: 'mpr', titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah. Son montant dépend des revenus et de la composition du foyer.' },
+  { cle: 'cee', titre: 'Prime CEE « Coup de pouce »', texte: 'Versée par les fournisseurs d’énergie (certificats d’économies d’énergie), notamment pour remplacer une chaudière fioul ou gaz.' },
+  { cle: 'tva', titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
+  { cle: 'ptz', titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
+].map((a) => ({ ...a, logo: site.logos.find((l) => l.type === 'aide' && l.nom.toLowerCase().startsWith(a.titre.slice(0, 6).toLowerCase())) }));
 ---
 <section class="section section--soft">
   <div class="container">
@@ -15,7 +24,9 @@ const aides = [
     <div class="grid grid--4">
       {aides.map((a) => (
         <article class="card aide">
-          <span class="icone"><Icon name={a.icone} /></span>
+          {a.logo
+            ? <img class="aide__logo" src={a.logo.src} alt={a.logo.nom} width={a.logo.largeur} height={a.logo.hauteur} loading="lazy" />
+            : <svg class="aide__picto" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" set:html={PICTOS[a.cle]} />}
           <h3>{a.titre}</h3>
           <p>{a.texte}</p>
           <p class="aide__cond">Sous conditions</p>
@@ -26,6 +37,8 @@ const aides = [
   </div>
 </section>
 <style>
+  .aide { border-top: 4px solid var(--vert); }
+  .aide__logo { display: block; max-height: 56px; width: auto; }
   .aide h3 { margin: 14px 0 8px; }
   .aide p { color: var(--gris); font-size: 0.95rem; }
   .aide__cond { margin: 0; font-size: 0.78rem !important; font-weight: 750; color: var(--vert-fonce) !important; text-transform: uppercase; letter-spacing: 0.05em; }

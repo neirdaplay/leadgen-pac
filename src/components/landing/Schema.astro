@@ -1,54 +1,44 @@
 ---
-/** Schéma « comment ça marche » : unité extérieure → module → vos radiateurs. */
+/** « Comment ça marche » : photo + les 3 temps (unité extérieure → module → vos radiateurs). */
 import Tete from './Tete.astro';
+const etapes = [
+  { t: "L'unité extérieure capte l'air", d: "Elle récupère les calories présentes dans l'air, même quand il fait froid.", c: '#2f80ed' },
+  { t: "Le module chauffe l'eau", d: "Cette énergie est transmise à l'eau de votre circuit de chauffage, à la place de la chaudière.", c: '#f08c00' },
+  { t: 'Vos radiateurs diffusent la chaleur', d: "L'eau circule dans les mêmes tuyaux et les mêmes radiateurs, puis revient se réchauffer.", c: '#e4572e' },
+];
 ---
 <section class="section">
   <div class="container">
     <Tete pastille="Comment ça marche" titre="La chaleur de l'air, *dans vos radiateurs*" texte="Une pompe à chaleur air/eau ne brûle rien : elle capte les calories de l'air extérieur et les transmet à l'eau de votre circuit de chauffage." />
-    <div class="schema">
-      <figure class="schema__fig">
-        <svg viewBox="0 0 520 300" role="img" aria-labelledby="schema-titre">
-          <title id="schema-titre">Schéma : l'unité extérieure capte l'air, le module chauffe l'eau, les radiateurs diffusent la chaleur</title>
-          <rect x="0" y="0" width="520" height="300" rx="18" fill="#e8f7ef"/>
-          <rect x="0" y="262" width="520" height="38" fill="#cfeadb"/>
-          <path d="M150 120 300 40l150 80" fill="#0f1e2e"/>
-          <rect x="170" y="118" width="260" height="144" fill="#fff" stroke="#0f1e2e" stroke-width="3"/>
-          <rect x="196" y="140" width="44" height="34" fill="#e2e8f0" stroke="#0f1e2e" stroke-width="2"/>
-          <g stroke="#e15d2b" stroke-width="3" fill="#fbe3d8">
-            <rect x="320" y="150" width="70" height="34" rx="4"/><rect x="320" y="206" width="70" height="34" rx="4"/>
-          </g>
-          <g stroke="#e15d2b" stroke-width="2"><path d="M332 150v34M344 150v34M356 150v34M368 150v34M380 150v34M332 206v34M344 206v34M356 206v34M368 206v34M380 206v34"/></g>
-          <rect x="230" y="200" width="40" height="56" rx="4" fill="#fff" stroke="#0f1e2e" stroke-width="2.5"/>
-          <rect x="240" y="212" width="20" height="10" rx="2" fill="#10b96a"/>
-          <rect x="40" y="196" width="80" height="60" rx="6" fill="#fff" stroke="#0f1e2e" stroke-width="2.5"/>
-          <circle cx="80" cy="226" r="20" fill="none" stroke="#0f1e2e" stroke-width="2.5"/>
-          <path d="M80 206v40M60 226h40" stroke="#0f1e2e" stroke-width="2"/>
-          <g stroke="#10b96a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M6 212h24M10 226h20M6 240h24"/></g>
-          <path d="M120 214h110" stroke="#e15d2b" stroke-width="4"/>
-          <path d="M120 238h110" stroke="#4a90c2" stroke-width="4" stroke-dasharray="7 6"/>
-          <path d="M270 214h30v-47h20M270 238h40v-15h10" stroke="#e15d2b" stroke-width="4" fill="none"/>
-          <g fill="#0b7a4b"><circle cx="80" cy="176" r="15"/><circle cx="250" cy="182" r="15"/><circle cx="410" cy="132" r="15"/></g>
-          <g fill="#fff" font-family="inherit" font-weight="700" font-size="16" text-anchor="middle"><text x="80" y="182">1</text><text x="250" y="188">2</text><text x="410" y="138">3</text></g>
-        </svg>
-        <figcaption class="small muted">Schéma simplifié. Trait plein : eau chaude ; pointillés : retour. L'installation réelle dépend de votre maison.</figcaption>
+    <div class="cm">
+      <figure class="cm__photos">
+        <img class="cm__p1" src="/img/hero-pac-800.webp" alt="Unité extérieure d’une pompe à chaleur air/eau devant une maison en briques" width="800" height="533" loading="lazy" decoding="async" />
+        <img class="cm__p2" src="/img/radiateur.webp" alt="Un radiateur en fonte sous une fenêtre" width="900" height="600" loading="lazy" decoding="async" />
+        <figcaption><span>1</span> dehors · <span>3</span> dedans</figcaption>
       </figure>
-      <ol class="schema__etapes">
-        <li><span class="schema__n">1</span><div><h3>L'unité extérieure capte l'air</h3><p>Elle récupère les calories présentes dans l'air, même quand il fait froid.</p></div></li>
-        <li><span class="schema__n">2</span><div><h3>Le module chauffe l'eau</h3><p>Cette énergie est transmise à l'eau de votre circuit de chauffage, à la place de la chaudière.</p></div></li>
-        <li><span class="schema__n">3</span><div><h3>Vos radiateurs diffusent la chaleur</h3><p>L'eau circule dans les mêmes tuyaux et les mêmes radiateurs, puis revient se réchauffer.</p></div></li>
+      <ol class="cm__etapes">
+        {etapes.map((e, i) => (
+          <li><span class="cm__n" data-i={i}>{i + 1}</span><div><h3>{e.t}</h3><p>{e.d}</p></div></li>
+        ))}
       </ol>
     </div>
   </div>
 </section>
 <style>
-  .schema { display: grid; gap: 28px; align-items: center; }
-  .schema__fig { margin: 0; }
-  .schema__fig svg { width: 100%; height: auto; display: block; }
-  .schema__fig figcaption { margin-top: 8px; text-align: center; }
-  .schema__etapes { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
-  .schema__etapes li { display: flex; gap: 14px; }
-  .schema__etapes h3 { margin: 4px 0 4px; }
-  .schema__etapes p { margin: 0; color: var(--gris); }
-  .schema__n { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--vert-fonce); color: #fff; font-weight: 750; }
-  @media (min-width: 900px) { .schema { grid-template-columns: 1.2fr 1fr; gap: 48px; } }
+  .cm { display: grid; gap: 28px; align-items: center; }
+  .cm__photos { position: relative; margin: 0; padding-bottom: 18%; }
+  .cm__photos img { display: block; border-radius: 20px; object-fit: cover; box-shadow: var(--ombre-forte); }
+  .cm__p1 { width: 78%; height: auto; aspect-ratio: 4 / 3; }
+  .cm__p2 { position: absolute; right: 0; bottom: 0; width: 52%; height: auto; aspect-ratio: 3 / 2; border: 6px solid #fff; }
+  .cm__photos figcaption { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: #fff; font-size: 0.82rem; font-weight: 700; color: var(--encre); box-shadow: var(--ombre); }
+  .cm__photos figcaption span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--vert-fonce); color: #fff; font-size: 0.72rem; }
+  .cm__etapes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .cm__etapes li { display: flex; gap: 14px; padding: 18px; border-radius: 16px; background: var(--fond); }
+  .cm__etapes h3 { margin: 4px 0 4px; }
+  .cm__etapes p { margin: 0; color: var(--gris); }
+  .cm__n { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: #fff; font-weight: 750; }
+  .cm__n[data-i='0'] { background: #2f6fd6; }
+  .cm__n[data-i='1'] { background: #c46a00; }
+  .cm__n[data-i='2'] { background: #c8431f; }
+  @media (min-width: 900px) { .cm { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
 </style>

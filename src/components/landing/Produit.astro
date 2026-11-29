@@ -1,0 +1,49 @@
+---
+/**
+ * « Un exemple de pompe à chaleur que nous installons » (à la manière de Mon Chauffagiste Privé) :
+ * caractéristiques de la fiche technique + logos des marques posées. Tout vient de la CONFIG.
+ */
+import { site } from '../../config/site.ts';
+import Todo from '../Todo.astro';
+import Logos from './Logos.astro';
+const p = site.produit_exemple;
+const caract = p.caracteristiques.length
+  ? p.caracteristiques
+  : [
+      { valeur: null, libelle: 'niveau sonore (dB(A)), selon la fiche technique' },
+      { valeur: null, libelle: 'température d’eau maximale, utile pour les radiateurs' },
+      { valeur: null, libelle: 'classe énergétique' },
+      { valeur: null, libelle: 'garantie fabricant' },
+    ];
+---
+<section class="section">
+  <div class="container prod">
+    <div class="prod__caract">
+      {caract.map((c) => (
+        <div class="prod__c"><strong>{c.valeur ?? <Todo label="valeur" />}</strong><span>{c.libelle}</span></div>
+      ))}
+    </div>
+    <div class="prod__texte">
+      <span class="pastille">Le matériel</span>
+      <h2>Un exemple de pompe à chaleur <span class="accent">que nous installons</span></h2>
+      <p class="muted">{p.nom && p.description ? <><strong>{p.nom}</strong> : {p.description}</> : <Todo label="modèle posé par le partenaire (nom + description)" />}</p>
+      <p class="prod__marques-titre">Nos marques de pompes à chaleur</p>
+      <Logos types={['marque']} attendus={['marque 1', 'marque 2', 'marque 3']} />
+      <figure class="prod__photo">
+        <img src={p.photo} alt={p.nom ? `Pompe à chaleur ${p.nom}` : 'Unité extérieure de pompe à chaleur air/eau (photo d’illustration)'} width="900" height="680" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </div>
+</section>
+<style>
+  .prod { display: grid; gap: 28px; align-items: center; }
+  .prod__caract { display: grid; gap: 12px; }
+  .prod__c { display: grid; gap: 2px; padding: 16px 18px; border: 2px solid var(--vert); border-radius: 14px; background: #fff; }
+  .prod__c strong { font-size: 1.45rem; color: var(--encre); letter-spacing: -0.02em; }
+  .prod__c span { font-size: 0.88rem; color: var(--gris); }
+  .prod__texte h2 { margin: 14px 0 10px; }
+  .prod__marques-titre { margin: 18px 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--encre); }
+  .prod__photo { margin: 20px 0 0; border-radius: 20px; overflow: hidden; box-shadow: var(--ombre-forte); }
+  .prod__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (min-width: 900px) { .prod { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }
+</style>

@@ -15,7 +15,9 @@ export const SECTIONS = [
   'etapes',
   'realisations',
   'avis',
+  'produit',
   'identite',
+  'certifications',
   'faq',
   'ctaFinal',
 ] as const;

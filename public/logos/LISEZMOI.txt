@@ -1,0 +1,2 @@
+Déposez ici les logos dont vous avez le droit d'usage (PNG ou SVG, fond transparent),
+puis déclarez-les dans src/config/site.ts, champ `logos`.

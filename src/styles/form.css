@@ -130,18 +130,14 @@
 }
 
 .lf__ico {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--vert-clair);
-  color: var(--vert-fonce);
+  width: 48px;
+  height: 48px;
+  flex: none;
+  transition: transform 0.15s;
 }
 
 .lf__choice.is-selected .lf__ico {
-  background: var(--vert-fonce);
-  color: #fff;
+  transform: scale(1.08);
 }
 
 .lf__radio {

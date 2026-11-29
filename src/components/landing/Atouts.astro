@@ -1,27 +1,45 @@
 ---
+/** « Un seul équipement » : 4 cartes à icônes colorées + photo de famille (à la manière d'Oméo). */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import Tete from './Tete.astro';
 interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['atouts']> }
 const { data } = Astro.props;
 ---
-<section class="section">
+<section class="section section--soft">
   <div class="container">
     <Tete pastille="Pourquoi une pompe à chaleur" titre={data.titre} texte={data.texte} />
-    <div class="grid grid--2 atouts">
-      {data.cartes.map((c) => (
-        <article class="card atout">
-          <div class="atout__tete"><span class="icone"><Icon name={c.icone} /></span><h3>{c.titre}</h3>{c.badge && <span class="atout__badge">{c.badge}</span>}</div>
-          <p>{c.texte}</p>
-        </article>
-      ))}
+    <div class="at">
+      <div class="at__cartes">
+        {data.cartes.map((c, i) => (
+          <article class="at__carte">
+            <span class="at__ico" data-t={i % 4}><Icon name={c.icone} size={24} /></span>
+            <h3>{c.titre}</h3>
+            {c.badge && <span class="at__badge">{c.badge}</span>}
+            <p>{c.texte}</p>
+          </article>
+        ))}
+      </div>
+      <figure class="at__photo">
+        <img src="/img/famille.webp" alt="Une famille détendue dans son salon" width="900" height="600" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </div>
 </section>
 <style>
-  .atouts { max-width: 960px; margin: 0 auto; }
-  .atout__tete { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-  .atout__tete h3 { margin: 0; flex: 1; min-width: 140px; }
-  .atout__badge { padding: 3px 10px; border-radius: 999px; background: var(--vert-fonce); color: #fff; font-size: 0.75rem; font-weight: 700; }
-  .atout p { margin: 0; color: var(--gris); }
+  .at { display: grid; gap: 22px; align-items: center; }
+  .at__cartes { display: grid; gap: 14px; }
+  .at__carte { background: #fff; border: 1px solid var(--bord); border-radius: 18px; padding: 20px; box-shadow: var(--ombre); text-align: center; }
+  .at__carte h3 { margin: 12px 0 6px; font-size: 1.05rem; }
+  .at__carte p { margin: 8px 0 0; color: var(--gris); font-size: 0.93rem; }
+  .at__ico { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; }
+  .at__ico[data-t='0'] { background: #fff1e6; color: #d0611f; }
+  .at__ico[data-t='1'] { background: #e8f2ff; color: #2f6fd6; }
+  .at__ico[data-t='2'] { background: #e8f7ef; color: #0b7a4b; }
+  .at__ico[data-t='3'] { background: #f1ecff; color: #6a4bc9; }
+  .at__badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 0.72rem; font-weight: 700; }
+  .at__photo { margin: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--ombre-forte); border: 8px solid #fff; }
+  .at__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  @media (min-width: 640px) { .at__cartes { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .at { grid-template-columns: 1.15fr 1fr; gap: 40px; } .at__photo img { aspect-ratio: 4 / 5; } }
 </style>
