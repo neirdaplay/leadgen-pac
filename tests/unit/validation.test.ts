@@ -57,3 +57,13 @@ describe('validateLead', () => {
     expect(validateLead(flow, b, { emailObligatoire: true }).ok).toBe(false);
   });
 });
+
+describe('sorties du parcours', () => {
+  it('refuse un appartement (pas de pompe à chaleur air/eau en appartement)', async () => {
+    const { validBody } = await import('../helpers/fixtures.ts');
+    const b = validBody();
+    b.answers.logement = 'appartement';
+    const r = validateLead(flow, b, { emailObligatoire: false });
+    expect(r.ok).toBe(false);
+  });
+});

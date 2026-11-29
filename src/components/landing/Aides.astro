@@ -12,10 +12,10 @@ const PICTOS: Record<string, string> = {
   ptz: '<rect width="56" height="56" rx="16" fill="#fdecf3"/><ellipse cx="27" cy="31" rx="15" ry="12" fill="#f472b6"/><circle cx="40" cy="29" r="5" fill="#f472b6"/><rect x="19" y="40" width="4" height="6" rx="1" fill="#db2777"/><rect x="31" y="40" width="4" height="6" rx="1" fill="#db2777"/><rect x="23" y="17" width="8" height="3" rx="1.5" fill="#db2777"/><text x="25" y="35" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="inherit">0 %</text>',
 };
 const aides = [
-  { cle: 'mpr', titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah. Son montant dépend des revenus et de la composition du foyer.' },
-  { cle: 'cee', titre: 'Prime CEE « Coup de pouce »', texte: 'Versée par les fournisseurs d’énergie (certificats d’économies d’énergie), notamment pour remplacer une chaudière fioul ou gaz.' },
-  { cle: 'tva', titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
-  { cle: 'ptz', titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
+  { cle: 'mpr', chiffre: 'Selon vos revenus', titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah. Son montant dépend des revenus et de la composition du foyer.' },
+  { cle: 'cee', chiffre: 'Coup de pouce', titre: 'Prime CEE « Coup de pouce »', texte: 'Versée par les fournisseurs d’énergie (certificats d’économies d’énergie), notamment pour remplacer une chaudière fioul ou gaz.' },
+  { cle: 'tva', chiffre: '5,5 %', titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
+  { cle: 'ptz', chiffre: '0 % d’intérêts', titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
 ].map((a) => ({ ...a, logo: site.logos.find((l) => l.type === 'aide' && l.nom.toLowerCase().startsWith(a.titre.slice(0, 6).toLowerCase())) }));
 ---
 <section class="section section--soft">
@@ -27,6 +27,7 @@ const aides = [
           {a.logo
             ? <img class="aide__logo" src={a.logo.src} alt={a.logo.nom} width={a.logo.largeur} height={a.logo.hauteur} loading="lazy" />
             : <svg class="aide__picto" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" set:html={PICTOS[a.cle]} />}
+          <p class="aide__chiffre">{a.chiffre}</p>
           <h3>{a.titre}</h3>
           <p>{a.texte}</p>
           <p class="aide__cond">Sous conditions</p>
@@ -39,7 +40,8 @@ const aides = [
 <style>
   .aide { border-top: 4px solid var(--vert); }
   .aide__logo { display: block; max-height: 56px; width: auto; }
-  .aide h3 { margin: 14px 0 8px; }
+  .aide__chiffre { margin: 14px 0 2px; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--vert-titre); line-height: 1.15; }
+  .aide h3 { margin: 0 0 8px; font-size: 1rem; }
   .aide p { color: var(--gris); font-size: 0.95rem; }
   .aide__cond { margin: 0; font-size: 0.78rem !important; font-weight: 750; color: var(--vert-fonce) !important; text-transform: uppercase; letter-spacing: 0.05em; }
   .aides__pied { text-align: center; margin: 24px 0 0; }

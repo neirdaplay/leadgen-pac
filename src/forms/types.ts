@@ -1,6 +1,8 @@
 export interface Option {
   value: string;
   label: string;
+  /** Précision affichée sous le libellé. */
+  description?: string;
   /** Si présent, choisir cette option termine le parcours sur l'écran de sortie indiqué. */
   exit?: string;
 }
@@ -9,6 +11,8 @@ export interface ChoiceStep {
   id: string;
   type: 'choice';
   question: string;
+  /** Phrase d'aide sous la question. */
+  aide?: string;
   options: Option[];
 }
 

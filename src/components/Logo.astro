@@ -1,17 +1,37 @@
 ---
+/**
+ * Logo : pictogramme (toit + lignes de devis cochées) et nom de marque.
+ * Premier mot en gras, dernier mot en vert. Sans marque dans la CONFIG : « ⚠ À COMPLÉTER ».
+ */
 import { site } from '../config/site.ts';
 import Todo from './Todo.astro';
 interface Props { tone?: 'clair' | 'sombre' }
 const { tone = 'clair' } = Astro.props;
+const mots = (site.marque ?? '').split(' ').filter(Boolean);
+const premier = mots[0] ?? '';
+const milieu = mots.slice(1, -1).join(' ');
+const dernier = mots.length > 1 ? mots[mots.length - 1] : '';
 ---
 <a href="/" class={`logo logo--${tone}`} aria-label={site.marque ? `${site.marque}, accueil` : 'Accueil'}>
-  <svg class="logo__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10b96a"/><path d="M16 7 7 14.5V25h6.5v-6h5v6H25V14.5z" fill="#0a1512"/></svg>
-  {site.marque ? <span>{site.marque}</span> : <Todo label="marque" />}
+  <svg class="logo__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#0b7a4b"/>
+    <path d="M7 17.5 18 8l11 9.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 19.5h12M12 23.5h12M12 27.5h5" stroke="#bfe8d3" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="m20 27.6 2 2 4.2-4.4" fill="none" stroke="#1fd27e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  {site.marque ? (
+    <span class="logo__txt"><b>{premier}</b>{milieu && <> {milieu}</>}{dernier && <> <span class="logo__acc">{dernier}</span></>}</span>
+  ) : <Todo label="marque" />}
 </a>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; font-size: 1.25rem; letter-spacing: -0.03em; text-decoration: none; min-height: 44px; }
-  .logo--clair { color: #fff; }
-  .logo--sombre { color: var(--encre); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
   .logo__mark { flex: none; }
+  .logo__txt { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+  .logo__txt b { font-weight: 800; }
+  .logo--clair .logo__txt { color: #fff; }
+  .logo--clair .logo__acc { color: var(--vert-vif); }
+  .logo--sombre .logo__txt { color: var(--encre); }
+  .logo--sombre .logo__acc { color: var(--vert-fonce); }
   .logo :global(.todo) { font-size: 0.75rem; letter-spacing: 0; }
+  @media (max-width: 380px) { .logo__txt { font-size: 1.02rem; } }
 </style>

@@ -55,7 +55,7 @@ const badges = [
     <div class="hero__grille">
       <div class="hero__texte">
         <p class="hero__badge">
-          {note ? <><span class="etoiles" aria-hidden="true">★★★★★</span> {note.note.toLocaleString('fr-FR')}/5 sur {note.nombre} avis {note.source}</> : <>Pompe à chaleur air/eau · Nord (59)</>}
+          {note ? <><span class="etoiles" aria-hidden="true">★★★★★</span> {note.note.toLocaleString('fr-FR')}/5 sur {note.nombre} avis {note.source}</> : <><span class="hero__point" aria-hidden="true"></span> Pompe à chaleur air/eau · Nord (59)</>}
         </p>
         <h1 id="hero-titre">
           {parts.map((p) => {
@@ -75,7 +75,7 @@ const badges = [
           {chiffres.map((c) => <li><strong>{c.valeur}</strong><span>{c.libelle}</span></li>)}
         </ul>
         <ul class="badges">{badges.map((b) => <li><Icon name="shield" size={16} /> {b}</li>)}</ul>
-        <div class="hero__logos"><Logos types={['certification', 'partenaire']} attendus={['RGE QualiPAC du partenaire', 'Qualibat du partenaire']} /></div>
+        <div class="hero__logos"><Logos types={['certification', 'partenaire']} attendus={['Qualibat', 'CEE']} /></div>
       </div>
     </div>
   </div>
@@ -83,8 +83,12 @@ const badges = [
 
 <style>
   .hero { position: relative; color: #fff; background: var(--nuit); overflow: hidden; }
-  .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 0.4; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 16 / 0.85) 0%, rgb(8 18 16 / 0.55) 60%, rgb(8 18 16 / 0.35) 100%), linear-gradient(0deg, rgb(8 18 16 / 0.6), transparent 45%); }
+  .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0.75; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 18 16 / 0.55) 0%, rgb(8 18 16 / 0.72) 30%, rgb(8 18 16 / 0.9) 60%, rgb(8 18 16 / 0.96) 100%); }
+  @media (min-width: 1000px) {
+    .hero__photo img { opacity: 0.45; object-position: center 40%; }
+    .hero::after { background: linear-gradient(90deg, rgb(8 18 16 / 0.85) 0%, rgb(8 18 16 / 0.55) 60%, rgb(8 18 16 / 0.35) 100%), linear-gradient(0deg, rgb(8 18 16 / 0.6), transparent 45%); }
+  }
   .hero__in { position: relative; z-index: 2; }
   .entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
   .entete__droite { display: flex; align-items: center; gap: 16px; }
@@ -96,6 +100,7 @@ const badges = [
   .hero__form { grid-area: form; }
   .hero__suite { grid-area: suite; }
   .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.18); font-size: 0.85rem; font-weight: 600; }
+  .hero__point { width: 8px; height: 8px; border-radius: 50%; background: var(--vert-vif); box-shadow: 0 0 0 4px rgb(31 210 126 / 0.25); }
   .etoiles { color: var(--jaune); letter-spacing: 1px; }
   h1 { color: #fff; font-size: clamp(1.75rem, 7vw, 3.1rem); margin: 0 0 10px; }
   .hero__accent { color: var(--vert-vif); }

@@ -35,7 +35,7 @@ export type TrancheSurface = 'lt80' | '80_120' | '120_160' | 'gt160';
 
 export const site = {
   /** Nom neutre et régional. Pas de Marianne, de bleu-blanc-rouge, de « .gouv », rien qui imite l'État ou EDF. */
-  marque: null as string | null,
+  marque: 'Nord Devis Énergie' as string | null,
   /** ex. chauffage-nord-conseil.fr */
   domaine: null as string | null,
 
@@ -125,7 +125,16 @@ export const site = {
    * - aide : logo officiel d'une aide (MaPrimeRénov', Coup de pouce…), seulement avec l'autorisation écrite de son titulaire.
    * ex. { type: 'certification', nom: 'RGE QualiPAC', src: '/logos/qualipac.png', largeur: 120, hauteur: 60, autorisation: 'Technitoit, mail du 12/12/2026' }
    */
-  logos: [] as {
+  logos: [
+    {
+      type: 'certification',
+      nom: 'RGE QualiPAC 2025',
+      src: '/logos/rge-qualipac-2025.webp',
+      largeur: 981,
+      hauteur: 585,
+      autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si l'installateur partenaire détient cette qualification (n° à indiquer dans partenaires_destinataires).",
+    },
+  ] as {
     type: 'certification' | 'marque' | 'partenaire' | 'aide';
     nom: string;
     src: string;

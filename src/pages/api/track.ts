@@ -34,7 +34,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const type = s(b['type'], 40);
   const t = (b['tracking'] && typeof b['tracking'] === 'object' ? b['tracking'] : {}) as Record<string, unknown>;
   const sessionId = s(t['session_id'], 64);
-  if (!type || !TYPES.has(type) || !sessionId || !/^[0-9a-f-]{36}$/.test(sessionId)) return ok;
+  if (!type || !(TYPES.has(type) || /^exit_[a-z_]{2,30}$/.test(type)) || !sessionId || !/^[0-9a-f-]{36}$/.test(sessionId)) return ok;
 
   const landing = s(b['landing'], 80);
   const variant = s(b['variant'], 10);

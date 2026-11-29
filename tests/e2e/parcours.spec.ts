@@ -47,7 +47,7 @@ test('la première question est visible sans faire défiler', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Une pompe à chaleur sur vos radiateurs existants dans le Nord');
   const btn = page.getByRole('button', { name: 'Propriétaire' });
   await expect(btn).toBeInViewport();
-  await expect(page.locator('#demande').getByText('Gratuit & sans engagement')).toBeVisible();
+  await expect(page.locator('#demande').getByText('Gratuit et sans engagement · environ 45 secondes')).toBeVisible();
   // Bloc France Rénov' obligatoire et mention « entreprise privée ».
   await expect(page.getByText('Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet')).toBeVisible();
   await expect(page.locator('.ftr').getByText("est une entreprise privée, sans lien avec l'administration")).toBeVisible();
@@ -130,20 +130,29 @@ test('locataire : écran de sortie poli, aucun lead', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Aller sur france-renov.gouv.fr' })).toBeVisible();
   await expect.poll(async () => (await query<{ n: string }>("select count(*) n from events where type = 'exit_locataire'"))[0]!.n).toBe('1');
   expect(await query('select id from leads')).toHaveLength(0);
-  await page.getByRole('button', { name: '← Retour' }).click();
+  await page.getByRole('button', { name: 'Retour', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Propriétaire' })).toBeVisible();
 });
 
 test('retour arrière et reprise après rechargement', async ({ page }) => {
   await open(page, '/pac/radiateurs');
   await page.getByRole('button', { name: 'Propriétaire' }).click();
-  await page.getByRole('button', { name: 'Appartement' }).click();
+  await page.getByRole('button', { name: 'Une maison' }).click();
   await expect(page.getByRole('heading', { name: 'Votre chauffage actuel :' })).toBeVisible();
   await page.reload();
   await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached' });
   await expect(page.getByRole('heading', { name: 'Votre chauffage actuel :' })).toBeVisible();
-  await page.getByRole('button', { name: '← Retour' }).click();
-  await expect(page.getByRole('button', { name: 'Appartement' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Retour', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Une maison' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('appartement : écran de sortie, aucun lead', async ({ page }) => {
+  await open(page, '/pac/radiateurs');
+  await page.getByRole('button', { name: 'Propriétaire' }).click();
+  await page.getByRole('button', { name: 'Un appartement' }).click();
+  await expect(page.getByRole('heading', { name: 'Merci, mais nous intervenons uniquement en maison' })).toBeVisible();
+  await expect.poll(async () => (await query<{ n: string }>("select count(*) n from events where type = 'exit_appartement'"))[0]!.n).toBe('1');
+  expect(await query('select id from leads')).toHaveLength(0);
 });
 
 test('admin : la fiche et la preuve de consentement du lead', async ({ page, request }) => {
@@ -184,4 +193,15 @@ test('admin : la fiche et la preuve de consentement du lead', async ({ page, req
   page.once('dialog', (d) => void d.accept());
   await page.getByRole('button', { name: 'Enregistrer un retrait du consentement' }).click();
   await expect(page.getByLabel('Statut')).toHaveValue('opposition');
+});
+
+test('mobile : la barre d’action n’apparaît qu’une fois le formulaire sorti de l’écran', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'barre réservée au mobile');
+  await open(page, '/pac/radiateurs');
+  const bar = page.locator('#sticky');
+  await expect(bar).toHaveClass(/is-cache/);
+  await page.locator('.ftr').scrollIntoViewIfNeeded();
+  await expect(bar).not.toHaveClass(/is-cache/);
+  await page.locator('#demande').scrollIntoViewIfNeeded();
+  await expect(bar).toHaveClass(/is-cache/);
 });

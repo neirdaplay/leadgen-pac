@@ -21,6 +21,7 @@ const engagements = [
   <div class="container">
     <div class="ident">
       <div>
+        <figure class="ident__photo"><img src="/img/technicien.webp" alt="Un technicien intervient sur une pompe à chaleur (photo d'illustration)" width="700" height="900" loading="lazy" decoding="async" /></figure>
         <span class="pastille">Qui sommes-nous</span>
         <h2>{marque}, <span class="accent">votre interlocuteur dans le Nord</span></h2>
         <p class="muted">{marque} est une entreprise privée, sans lien avec l'administration. Vous êtes rappelé(e) par {quiRappelle}.</p>
@@ -44,6 +45,8 @@ const engagements = [
 <style>
   .ident { display: grid; gap: 28px; align-items: center; margin-bottom: 40px; }
   .ident h2 { margin: 14px 0 12px; }
+  .ident__photo { margin: 0 0 20px; border-radius: 20px; overflow: hidden; box-shadow: var(--ombre-forte); }
+  .ident__photo img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: center 30%; }
   .carte-id { margin: 0; padding: 22px; border-radius: 20px; background: var(--nuit); color: #cfe3da; box-shadow: var(--ombre-forte); }
   .carte-id__titre { margin: 0 0 12px; color: #fff; font-weight: 750; font-size: 1.1rem; }
   .carte-id div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.92rem; }

@@ -8,52 +8,121 @@
       "type": "choice",
       "question": "Vous êtes :",
       "options": [
-        { "value": "proprietaire", "label": "Propriétaire" },
-        { "value": "locataire", "label": "Locataire", "exit": "locataire" }
-      ]
+        {
+          "value": "proprietaire",
+          "label": "Propriétaire",
+          "description": "de mon logement"
+        },
+        {
+          "value": "locataire",
+          "label": "Locataire",
+          "exit": "locataire"
+        }
+      ],
+      "aide": "Les aides et les travaux sont demandés par le propriétaire."
     },
     {
       "id": "logement",
       "type": "choice",
-      "question": "Votre logement :",
+      "question": "Vous habitez :",
       "options": [
-        { "value": "maison", "label": "Maison" },
-        { "value": "appartement", "label": "Appartement" }
-      ]
+        {
+          "value": "maison",
+          "label": "Une maison",
+          "description": "individuelle ou mitoyenne"
+        },
+        {
+          "value": "appartement",
+          "label": "Un appartement",
+          "exit": "appartement"
+        }
+      ],
+      "aide": "L'unité extérieure a besoin d'un emplacement dehors, au sol ou en façade."
     },
     {
       "id": "chauffage",
       "type": "choice",
       "question": "Votre chauffage actuel :",
       "options": [
-        { "value": "fioul", "label": "Fioul" },
-        { "value": "gaz", "label": "Gaz" },
-        { "value": "electrique", "label": "Électrique" },
-        { "value": "bois", "label": "Bois" },
-        { "value": "autre", "label": "Autre" }
-      ]
+        {
+          "value": "fioul",
+          "label": "Fioul",
+          "description": "chaudière au fioul"
+        },
+        {
+          "value": "gaz",
+          "label": "Gaz",
+          "description": "chaudière au gaz"
+        },
+        {
+          "value": "electrique",
+          "label": "Électrique",
+          "description": "radiateurs ou chaudière électrique"
+        },
+        {
+          "value": "bois",
+          "label": "Bois",
+          "description": "poêle ou chaudière à bois"
+        },
+        {
+          "value": "autre",
+          "label": "Autre",
+          "description": "pompe à chaleur, charbon, autre…"
+        }
+      ],
+      "aide": "Les primes ne sont pas les mêmes selon l'énergie remplacée."
     },
     {
       "id": "emetteurs",
       "type": "choice",
       "question": "Vous chauffez avec :",
       "options": [
-        { "value": "radiateurs_eau", "label": "Des radiateurs à eau" },
-        { "value": "plancher", "label": "Un plancher chauffant" },
-        { "value": "radiateurs_electriques", "label": "Des radiateurs électriques" },
-        { "value": "ne_sait_pas", "label": "Je ne sais pas" }
-      ]
+        {
+          "value": "radiateurs_eau",
+          "label": "Des radiateurs à eau",
+          "description": "en fonte, acier ou aluminium"
+        },
+        {
+          "value": "plancher",
+          "label": "Un plancher chauffant",
+          "description": "tuyaux d'eau chaude dans le sol"
+        },
+        {
+          "value": "radiateurs_electriques",
+          "label": "Des radiateurs électriques",
+          "description": "convecteurs, panneaux rayonnants"
+        },
+        {
+          "value": "ne_sait_pas",
+          "label": "Je ne sais pas",
+          "description": "le technicien vérifiera"
+        }
+      ],
+      "aide": "C'est ce qui permet de savoir si vos radiateurs peuvent être gardés."
     },
     {
       "id": "surface",
       "type": "choice",
       "question": "Surface chauffée :",
       "options": [
-        { "value": "lt80", "label": "Moins de 80 m²" },
-        { "value": "80_120", "label": "80 à 120 m²" },
-        { "value": "120_160", "label": "120 à 160 m²" },
-        { "value": "gt160", "label": "Plus de 160 m²" }
-      ]
+        {
+          "value": "lt80",
+          "label": "Moins de 80 m²"
+        },
+        {
+          "value": "80_120",
+          "label": "80 à 120 m²"
+        },
+        {
+          "value": "120_160",
+          "label": "120 à 160 m²"
+        },
+        {
+          "value": "gt160",
+          "label": "Plus de 160 m²"
+        }
+      ],
+      "aide": "Surface habitable chauffée, approximative."
     },
     {
       "id": "code_postal",
@@ -70,23 +139,56 @@
           "id": "personnes",
           "label": "Personnes dans le foyer",
           "options": [
-            { "value": "1", "label": "1" },
-            { "value": "2", "label": "2" },
-            { "value": "3", "label": "3" },
-            { "value": "4", "label": "4" },
-            { "value": "5+", "label": "5 ou plus" },
-            { "value": "nr", "label": "Je préfère ne pas répondre" }
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5+",
+              "label": "5 ou plus"
+            },
+            {
+              "value": "nr",
+              "label": "Je préfère ne pas répondre"
+            }
           ]
         },
         {
           "id": "revenus",
           "label": "Revenu fiscal de référence du foyer",
           "options": [
-            { "value": "lt20k", "label": "Moins de 20 000 €" },
-            { "value": "20_30k", "label": "20 000 à 30 000 €" },
-            { "value": "30_45k", "label": "30 000 à 45 000 €" },
-            { "value": "gt45k", "label": "Plus de 45 000 €" },
-            { "value": "nr", "label": "Je préfère ne pas répondre" }
+            {
+              "value": "lt20k",
+              "label": "Moins de 20 000 €"
+            },
+            {
+              "value": "20_30k",
+              "label": "20 000 à 30 000 €"
+            },
+            {
+              "value": "30_45k",
+              "label": "30 000 à 45 000 €"
+            },
+            {
+              "value": "gt45k",
+              "label": "Plus de 45 000 €"
+            },
+            {
+              "value": "nr",
+              "label": "Je préfère ne pas répondre"
+            }
           ]
         }
       ]
@@ -96,11 +198,26 @@
       "type": "contact",
       "question": "Où vous rappeler ?",
       "creneaux": [
-        { "value": "matin", "label": "Le matin" },
-        { "value": "midi", "label": "Entre midi et 14 h" },
-        { "value": "apres_midi", "label": "L'après-midi" },
-        { "value": "soir", "label": "En fin de journée" },
-        { "value": "indifferent", "label": "Peu importe" }
+        {
+          "value": "matin",
+          "label": "Le matin"
+        },
+        {
+          "value": "midi",
+          "label": "Entre midi et 14 h"
+        },
+        {
+          "value": "apres_midi",
+          "label": "L'après-midi"
+        },
+        {
+          "value": "soir",
+          "label": "En fin de journée"
+        },
+        {
+          "value": "indifferent",
+          "label": "Peu importe"
+        }
       ]
     }
   ],
@@ -108,6 +225,10 @@
     "locataire": {
       "titre": "Merci, mais ce projet concerne le propriétaire",
       "texte": "Les travaux de chauffage et les aides associées sont demandés par le propriétaire du logement. Vous pouvez lui transmettre l'information, ou vous renseigner gratuitement auprès du service public France Rénov'."
+    },
+    "appartement": {
+      "titre": "Merci, mais nous intervenons uniquement en maison",
+      "texte": "Les pompes à chaleur air/eau que nous installons concernent les maisons individuelles. Pour un projet en appartement ou en copropriété, le service public France Rénov' vous conseille gratuitement."
     }
   }
 }

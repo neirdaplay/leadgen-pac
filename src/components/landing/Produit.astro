@@ -28,7 +28,7 @@ const caract = p.caracteristiques.length
       <h2>Un exemple de pompe à chaleur <span class="accent">que nous installons</span></h2>
       <p class="muted">{p.nom && p.description ? <><strong>{p.nom}</strong> : {p.description}</> : <Todo label="modèle posé par le partenaire (nom + description)" />}</p>
       <p class="prod__marques-titre">Nos marques de pompes à chaleur</p>
-      <Logos types={['marque']} attendus={['marque 1', 'marque 2', 'marque 3']} />
+      <Logos types={['marque']} attendus={['marque 1', 'marque 2', 'marque 3']} correspondance={false} />
       <figure class="prod__photo">
         <img src={p.photo} alt={p.nom ? `Pompe à chaleur ${p.nom}` : 'Unité extérieure de pompe à chaleur air/eau (photo d’illustration)'} width="900" height="680" loading="lazy" decoding="async" />
       </figure>

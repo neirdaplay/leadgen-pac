@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ContactStep, FormFlow, OptionalStep, PostalStep, Step } from '../forms/types.ts';
 import { track, trackingParams } from '../lib/client/track.ts';
-import { COLOR_ICONS } from '../lib/color-icons.ts';
+import { ICONS, OPTION_ICONS } from '../lib/icons.ts';
 
 
 interface Props {
@@ -128,37 +128,42 @@ export default function LeadForm(props: Props) {
     next();
   }
 
-  const progress = Math.round(((index + (exit ? 1 : 0)) / steps.length) * 100);
-  // Largeur posée en JavaScript (CSSOM) et non en attribut style : la CSP stricte interdit les styles en ligne.
-  const barRef = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (barRef.current) barRef.current.style.width = `${Math.max(progress, 4)}%`;
-  }, [progress]);
+  const done = index + (exit ? 1 : 0);
+  const progress = Math.round((done / steps.length) * 100);
+  const restantes = Math.max(steps.length - done, 0);
 
   return (
     <div class="lf" id="demande">
-      <div class="lf__head">
-        <p class="lf__tag">Gratuit &amp; sans engagement</p>
+      <p class="lf__tag">
+        <span aria-hidden="true">✓</span> Gratuit et sans engagement · environ 45 secondes
+      </p>
+      <div class="lf__top">
+        {index > 0 || exit ? (
+          <button type="button" class="lf__back" onClick={back} aria-label="Retour">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+        ) : (
+          <span class="lf__back lf__back--vide" aria-hidden="true" />
+        )}
         <div
-          class="lf__bar"
+          class="lf__seg"
           role="progressbar"
           aria-label="Progression de la demande"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
         >
-          <span ref={barRef} />
+          {steps.map((_, i) => (
+            <span class={i < done ? 'is-done' : i === done ? 'is-current' : ''} />
+          ))}
         </div>
-        <p class="lf__count">
-          Étape {Math.min(index + 1, steps.length)} sur {steps.length}
-        </p>
+        <span class="lf__count">
+          {restantes > 1 ? `${restantes} étapes restantes` : restantes === 1 ? 'Dernière étape' : 'Terminé'}
+        </span>
       </div>
       <div class="lf__body">
-      {(index > 0 || exit) && (
-        <button type="button" class="lf__back" onClick={back}>
-          ← Retour
-        </button>
-      )}
       {exit ? (
         <ExitScreen flow={flow} exitId={exit} headingRef={headingRef} />
       ) : step.type === 'choice' ? (
@@ -168,26 +173,33 @@ export default function LeadForm(props: Props) {
               {step.question}
             </h2>
           </legend>
-          <div class={`lf__choices lf__choices--${step.options.length}`}>
+          {step.aide && <p class="lf__aide">{step.aide}</p>}
+          <div class="lf__choices">
             {step.options.map((o) => {
-              const icon = COLOR_ICONS[o.value];
+              const icon = OPTION_ICONS[o.value];
+              const selected = answers[step.id] === o.value;
               return (
                 <button
                   type="button"
-                  class={`lf__choice${answers[step.id] === o.value ? ' is-selected' : ''}`}
-                  aria-pressed={answers[step.id] === o.value}
+                  class={`lf__choice${selected ? ' is-selected' : ''}`}
+                  aria-pressed={selected}
                   onClick={() => choose(step.id, o.value, o.exit)}
                 >
                   {icon && (
-                    <svg class="lf__ico" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
+                    <span class="lf__ico">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[icon] }} />
+                    </span>
                   )}
-                  <span class="lf__label">{o.label}</span>
+                  <span class="lf__txt">
+                    <span class="lf__label">{o.label}</span>
+                    {o.description && <span class="lf__desc">{o.description}</span>}
+                  </span>
                   <span class="lf__radio" aria-hidden="true" />
                 </button>
               );
             })}
           </div>
-          {index === 0 && <p class="lf__rassure">45 secondes · Vos réponses servent uniquement à préparer le rappel</p>}
+          {index === 0 && <p class="lf__rassure">Vos réponses servent uniquement à préparer le rappel. Elles ne sont jamais revendues.</p>}
         </fieldset>
       ) : step.type === 'postal' ? (
         <PostalScreen

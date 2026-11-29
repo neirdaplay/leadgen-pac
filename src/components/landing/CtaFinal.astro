@@ -1,19 +1,34 @@
 ---
+/** Grand appel final en dégradé (à la manière d'Oméo). */
 import Icon from '../Icon.astro';
+import { site } from '../../config/site.ts';
+import { telHref } from '../../lib/config.ts';
 interface Props { titre: string; texte: string }
 const { titre, texte } = Astro.props;
+const tel = telHref();
+const parts = titre.split(/(\*[^*]+\*)/).filter(Boolean);
 ---
 <section class="cta">
   <div class="container">
-    <h2>{titre}</h2>
-    <p>{texte}</p>
-    <a class="btn btn--blanc" href="#demande" data-track="click_cta">Faire ma demande gratuite <Icon name="arrow" /></a>
+    <p class="cta__pastille">● Avant l'hiver · Nord (59)</p>
+    <h2>{parts.map((p) => (p.startsWith('*') ? <span class="cta__acc">{p.slice(1, -1)}</span> : p))}</h2>
+    <p class="cta__texte">{texte}</p>
+    <div class="cta__actions">
+      <a class="btn btn--blanc" href="#demande" data-track="click_cta">Je fais ma demande gratuite <Icon name="arrow" /></a>
+      {tel && <a class="cta__tel" href={tel} data-track="click_call">ou appelez le {site.telephone_affiche}</a>}
+    </div>
     <ul><li>✓ Gratuit</li><li>✓ 45 secondes</li><li>✓ Sans engagement</li></ul>
   </div>
 </section>
 <style>
-  .cta { background: linear-gradient(135deg, var(--vert-fonce) 0%, var(--vert-tres-fonce) 100%); color: #fff; text-align: center; padding: 72px 0; }
-  .cta h2 { color: #fff; }
-  .cta p { color: #dcefe6; max-width: 620px; margin: 0 auto 24px; font-size: 1.1rem; }
-  .cta ul { list-style: none; padding: 0; margin: 18px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; color: #dcefe6; font-size: 0.95rem; }
+  .cta { background: linear-gradient(120deg, #0a7a4b 0%, #075f3c 55%, #054a31 100%); color: #fff; text-align: center; padding: 76px 0; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: rgb(255 255 255 / 0.08); top: -180px; left: -120px; }
+  .cta .container { position: relative; }
+  .cta__pastille { display: inline-block; margin: 0 0 14px; padding: 4px 14px; border-radius: 999px; background: rgb(255 255 255 / 0.15); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .cta h2 { color: #fff; max-width: 720px; margin: 0 auto 14px; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  .cta__acc { color: #9ff0c6; }
+  .cta__texte { color: #e1f3ea; max-width: 620px; margin: 0 auto 26px; font-size: 1.1rem; }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; }
+  .cta__tel { color: #fff; font-weight: 700; }
+  .cta ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; color: #e1f3ea; font-size: 0.95rem; }
 </style>

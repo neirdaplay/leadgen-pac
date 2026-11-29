@@ -31,6 +31,7 @@ const reprise = site.offres_vraies.reprise_ancienne_chaudiere;
       </article>
     </div>
     <p class="aa__credit">Photos d'illustration.</p>
+    <p class="aa__info"><span aria-hidden="true">💡</span> <span><strong>Bonne nouvelle :</strong> la pompe à chaleur air/eau fait partie des équipements aidés. Elle peut bénéficier de MaPrimeRénov', de la prime CEE, de l'éco-PTZ et de la TVA à 5,5 %, sous conditions. On vérifie votre éligibilité avec vous, sans engagement.</span></p>
     <p class="section__cta"><a class="btn btn--primary" href="#demande" data-track="click_cta">Je fais ma demande gratuite</a></p>
   </div>
 </section>
@@ -51,5 +52,7 @@ const reprise = site.offres_vraies.reprise_ancienne_chaudiere;
   .aa__carte li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #8a8f8c; }
   .aa__carte--apres li::before { background: var(--vert-vif); }
   .aa__credit { margin: 10px 0 0; font-size: 0.75rem; color: #7f978c; text-align: right; }
+  .aa__info { display: flex; gap: 12px; align-items: flex-start; margin: 18px auto 0; max-width: 900px; padding: 14px 18px; border-radius: 14px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(31 210 126 / 0.35); color: #d3e2db; font-size: 0.93rem; }
+  .aa__info strong { color: #fff; }
   @media (min-width: 760px) { .aa { grid-template-columns: 1fr 1fr; } }
 </style>

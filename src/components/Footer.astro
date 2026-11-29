@@ -1,37 +1,61 @@
 ---
+/** Pied de page sombre en colonnes (à la manière d'Oméo). */
 import Logo from './Logo.astro';
 import Text from './Text.astro';
 import { site } from '../config/site.ts';
-import { marque } from '../lib/config.ts';
+import { marque, telHref } from '../lib/config.ts';
 const e = site.editeur;
+const tel = telHref();
+const certifs = site.logos.filter((l) => l.type === 'certification' || l.type === 'partenaire');
 ---
 <footer class="ftr">
-  <div class="container ftr__in">
-    <Logo />
-    <p class="ftr__disclaimer"><strong>{marque}</strong> est une entreprise privée, sans lien avec l'administration.</p>
-    <p class="small">
-      Site édité par <Text value={e.raison_sociale} label="raison sociale" />,
-      <Text value={e.forme_capital} label="forme et capital" />, SIRET <Text value={e.siret} label="SIRET" />,
-      <Text value={e.adresse} label="adresse" />.
-    </p>
-    <p class="small ftr__notes">* Les aides sont soumises à conditions (revenus du foyer, ancienneté et usage du logement, installateur RGE, nature des travaux). Leurs règles et montants évoluent. {site.photo_hero.credit}.</p>
-    <nav aria-label="Liens légaux">
-      <ul class="ftr__links">
-        <li><a href="/mentions-legales">Mentions légales</a></li>
-        <li><a href="/confidentialite">Confidentialité</a></li>
-        <li><a href="/cookies">Cookies et mesure d'audience</a></li>
-        <li><a href="/partenaires">Partenaires</a></li>
-      </ul>
-    </nav>
+  <div class="container">
+    <div class="ftr__cols">
+      <div>
+        <Logo />
+        <p class="ftr__desc">Pompe à chaleur et isolation dans le Nord : demande de rappel gratuite, étude de votre maison et devis détaillé avec les aides possibles.</p>
+        {tel && <p><a href={tel}>{site.telephone_affiche}</a> · {site.horaires_rappel}</p>}
+      </div>
+      <div>
+        <p class="ftr__titre">Nos partenaires</p>
+        {certifs.length ? (
+          <ul class="ftr__logos">{certifs.map((l) => <li><img src={l.src} alt={l.nom} width={l.largeur} height={l.hauteur} loading="lazy" /></li>)}</ul>
+        ) : <p class="small">Voir la page <a href="/partenaires">Partenaires</a>.</p>}
+      </div>
+      <nav aria-label="Liens légaux">
+        <p class="ftr__titre">{marque}</p>
+        <ul class="ftr__links">
+          <li><a href="/partenaires">Partenaires</a></li>
+          <li><a href="/mentions-legales">Mentions légales</a></li>
+          <li><a href="/confidentialite">Confidentialité</a></li>
+          <li><a href="/cookies">Cookies et mesure d'audience</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ftr__legal">
+      <p class="ftr__disclaimer"><strong>{marque}</strong> est une entreprise privée, sans lien avec l'administration.</p>
+      <p>
+        Site édité par <Text value={e.raison_sociale} label="raison sociale" />,
+        <Text value={e.forme_capital} label="forme et capital" />, SIRET <Text value={e.siret} label="SIRET" />,
+        <Text value={e.adresse} label="adresse" />.
+      </p>
+      <p>* Les aides sont soumises à conditions (revenus du foyer, ancienneté et usage du logement, installateur RGE, nature des travaux). Leurs règles et montants évoluent. {site.photo_hero.credit}.</p>
+    </div>
   </div>
 </footer>
 <style>
-  .ftr { background: var(--nuit); color: #b7cdc3; padding: 40px 0 120px; font-size: 0.95rem; text-align: center; }
-  .ftr__in { display: grid; justify-items: center; gap: 4px; }
+  .ftr { background: #0d1210; color: #b7cdc3; padding: 48px 0 120px; font-size: 0.93rem; }
   .ftr a { color: #fff; }
-  .ftr__disclaimer { margin-top: 12px; font-size: 1rem; color: #e6f0eb; }
-  .ftr__notes { max-width: 760px; color: #8fb3a3; }
-  .ftr__links { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
-  .ftr__links a { display: inline-block; padding: 10px 0; }
-  @media (min-width: 720px) { .ftr { padding-bottom: 40px; } }
+  .ftr__cols { display: grid; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  .ftr__desc { margin: 12px 0 10px; max-width: 360px; }
+  .ftr__titre { margin: 0 0 10px; color: #fff; font-weight: 700; }
+  .ftr__logos { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ftr__logos li { background: #fff; border-radius: 12px; padding: 6px 10px; }
+  .ftr__logos img { height: 44px; width: auto; display: block; }
+  .ftr__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .ftr__links a { display: inline-block; padding: 8px 0; text-decoration: none; }
+  .ftr__links a:hover { text-decoration: underline; }
+  .ftr__legal { padding-top: 20px; font-size: 0.8rem; color: #8fa89c; }
+  .ftr__disclaimer { font-size: 0.95rem; color: #e6f0eb; }
+  @media (min-width: 760px) { .ftr { padding-bottom: 48px; } .ftr__cols { grid-template-columns: 1.4fr 1fr 1fr; } }
 </style>

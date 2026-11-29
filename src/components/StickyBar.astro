@@ -1,15 +1,36 @@
 ---
-/** Barre fixe en bas sur mobile : « Appeler » + « Faire ma demande ». */
+/**
+ * Barre fixe en bas sur mobile : « Appeler » + « Faire ma demande ».
+ * Elle n'apparaît qu'une fois le formulaire sorti de l'écran (inutile tant qu'on le voit).
+ */
 import Icon from './Icon.astro';
 import { telHref } from '../lib/config.ts';
 const href = telHref();
 ---
-<div class="sticky" role="region" aria-label="Actions rapides">
+<div class="sticky is-cache" id="sticky" role="region" aria-label="Actions rapides" inert>
   {href && <a class="btn btn--ghost" href={href} data-track="click_call"><Icon name="phone" size={18} /> Appeler</a>}
   <a class="btn btn--primary" href="#demande" data-track="click_cta">Faire ma demande</a>
 </div>
+<script>
+  const bar = document.getElementById('sticky');
+  const form = document.getElementById('demande');
+  if (bar && form && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      ([e]) => {
+        const visible = !!e?.isIntersecting;
+        bar.classList.toggle('is-cache', visible);
+        bar.toggleAttribute('inert', visible);
+      },
+      { threshold: 0.15 },
+    ).observe(form);
+  } else {
+    bar?.classList.remove('is-cache');
+  }
+</script>
 <style>
-  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--bord); box-shadow: 0 -6px 20px rgb(15 30 46 / 0.08); }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--bord); box-shadow: 0 -6px 20px rgb(15 30 46 / 0.08); transition: transform 0.25s ease, opacity 0.25s ease; }
+  .sticky.is-cache { transform: translateY(110%); opacity: 0; pointer-events: none; }
   .sticky .btn { flex: 1; min-height: 50px; padding: 10px 14px; }
   @media (min-width: 720px) { .sticky { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
 </style>
