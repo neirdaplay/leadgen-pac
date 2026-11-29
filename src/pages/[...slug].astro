@@ -24,7 +24,8 @@ import CtaFinal from '../components/landing/CtaFinal.astro';
 import Produit from '../components/landing/Produit.astro';
 import Certifs from '../components/landing/Certifs.astro';
 import Ticker from '../components/landing/Ticker.astro';
-import Visuel from '../components/landing/Visuel.astro';
+import FormSection from '../components/landing/FormSection.astro';
+import CaloCoucou from '../components/CaloCoucou.astro';
 import Footer from '../components/Footer.astro';
 import FranceRenov from '../components/FranceRenov.astro';
 import StickyBar from '../components/StickyBar.astro';
@@ -57,7 +58,8 @@ const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
 ---
 <Base title={title} description={data.metaDescription} noindex={data.noindex}>
   <main id="contenu" data-landing={data.slug} data-version={landingVersion}>
-    <Hero h1={data.h1} sousTitre={data.sousTitre} puces={data.puces}>
+    <Hero h1={data.h1} sousTitre={data.sousTitre} />
+    <FormSection puces={data.puces}>
       <LeadForm
         client:load
         flow={flow}
@@ -68,12 +70,11 @@ const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
         emailObligatoire={site.formulaire.email_obligatoire}
         zonePatterns={zonePatterns()}
       />
-    </Hero>
+    </FormSection>
     <Ticker />
 
     {data.sections.map((s) => {
       switch (s) {
-        case 'visuel': return <Visuel />;
         case 'schema': return <Schema />;
         case 'avantApres': return data.avantApres && <AvantApres data={data.avantApres} />;
         case 'atouts': return data.atouts && <Atouts data={data.atouts} />;
@@ -96,4 +97,5 @@ const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
   <FranceRenov />
   <Footer />
   <StickyBar />
+  <CaloCoucou />
 </Base>

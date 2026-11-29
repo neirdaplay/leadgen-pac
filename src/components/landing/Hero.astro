@@ -1,19 +1,18 @@
 ---
 /**
- * Haut de page « à la Oméo », en vert : fond clair avec halos flous, badge sombre,
- * titre avec mot en dégradé, formulaire à droite (juste sous le titre sur mobile),
- * Calo qui dépasse de la carte du formulaire.
+ * Haut de page « à la Oméo », en vert : badge sombre, gros titre avec mot en dégradé, texte,
+ * bouton vers le formulaire + bouton téléphone, carte photo avec pastilles et Calo qui dépasse,
+ * puis une rangée de pastilles. Le formulaire arrive dans la section suivante.
  */
 import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
 import Todo from '../Todo.astro';
 import Mascotte from '../Mascotte.astro';
-import Logos from './Logos.astro';
 import { site } from '../../config/site.ts';
 import { telHref } from '../../lib/config.ts';
 
-interface Props { h1: string; sousTitre: string; puces: string[] }
-const { h1, sousTitre, puces } = Astro.props;
+interface Props { h1: string; sousTitre: string }
+const { h1, sousTitre } = Astro.props;
 const tel = telHref();
 
 // « *texte* » dans le H1 = partie en dégradé ; « {ville} » = « dans le Nord », remplacé côté navigateur (étape 2).
@@ -21,6 +20,7 @@ const VILLE_DEFAUT = 'dans le Nord';
 const parts = h1.split(/(\*[^*]+\*)/).filter(Boolean).map((p) => ({ accent: p.startsWith('*'), text: p.replace(/^\*|\*$/g, '') }));
 const note = site.preuves.note_globale;
 const o = site.offres_vraies;
+const certif = site.logos.find((l) => l.type === 'certification');
 const badges = [
   ...(o.etude_gratuite_domicile ? ['Étude à domicile gratuite'] : []),
   'Sans engagement',
@@ -45,8 +45,7 @@ const badges = [
     <div class="hero__grille">
       <div class="hero__texte">
         <p class="hero__badge">
-          <span class="hero__point" aria-hidden="true"></span>
-          {note ? <>{note.note.toLocaleString('fr-FR')}/5 · {note.nombre} avis {note.source}</> : <>Avant l'hiver · Nord (59)</>}
+          <span class="hero__point" aria-hidden="true"></span> Avant l'hiver · Nord (59)
         </p>
         <h1 id="hero-titre">
           {parts.map((p) => {
@@ -56,66 +55,79 @@ const badges = [
           })}
         </h1>
         <p class="hero__sous">{sousTitre}</p>
-      </div>
-
-      <div class="hero__form">
-        <Mascotte taille={92} uid="calo-hero" class="hero__calo" />
-        <p class="hero__bulle" aria-hidden="true">45 secondes, promis !</p>
-        <slot />
-      </div>
-
-      <div class="hero__suite">
-        <ul class="hero__puces">{puces.map((p) => <li><span class="hero__coche" aria-hidden="true"><Icon name="check" size={14} /></span> {p}</li>)}</ul>
         <div class="hero__actions">
-          {tel && <a class="hero__tel" href={tel} data-track="click_call"><Icon name="phone" size={16} /> {site.telephone_affiche}</a>}
+          <a class="btn btn--primary hero__cta" href="#demande" data-track="click_cta">Je fais ma demande gratuite</a>
+          {tel && <a class="hero__tel" href={tel} data-track="click_call"><Icon name="phone" size={18} /> {site.telephone_affiche}</a>}
         </div>
-        <ul class="badges">{badges.map((b) => <li><span class="badges__point" aria-hidden="true"></span>{b}</li>)}</ul>
-        <div class="hero__logos"><Logos types={['certification', 'partenaire']} attendus={['Qualibat', 'CEE']} /></div>
       </div>
+
+      <figure class="hero__visuel">
+        <div class="hero__cadre">
+          <picture>
+            <source media="(min-width: 760px)" srcset={site.photo_hero.desktop} />
+            <img src={site.photo_hero.mobile} alt="Une pompe à chaleur air/eau devant une maison en briques (photo d'illustration)" width="800" height="533" fetchpriority="high" decoding="async" />
+          </picture>
+          <Mascotte taille={120} uid="calo-hero" class="hero__calo" />
+        </div>
+        {o.reprise_ancienne_chaudiere ? (
+          <figcaption class="sticker sticker--g"><span>Reprise ancienne chaudière</span><strong>{o.reprise_ancienne_chaudiere}</strong></figcaption>
+        ) : (
+          <figcaption class="sticker sticker--g"><span>Vos radiateurs</span><strong>restent en place</strong></figcaption>
+        )}
+        {note ? (
+          <p class="sticker sticker--d"><span class="etoiles" aria-hidden="true">★★★★★</span><strong>{note.note.toLocaleString('fr-FR')}/5</strong><small>{note.nombre} avis {note.source}</small></p>
+        ) : certif && (
+          <p class="sticker sticker--d sticker--logo"><img src={certif.src} alt={certif.nom} width={certif.largeur} height={certif.hauteur} /></p>
+        )}
+      </figure>
     </div>
+
+    <ul class="badges">{badges.map((b) => <li><span class="badges__coche" aria-hidden="true"><Icon name="check" size={12} /></span>{b}</li>)}</ul>
   </div>
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #f3faf6 0%, #ffffff 100%); }
-  .hero__halo { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
-  .hero__halo--1 { width: 520px; height: 520px; background: #bbf7d0; opacity: 0.7; top: -220px; right: -160px; }
-  .hero__halo--2 { width: 420px; height: 420px; background: #a7f3d0; opacity: 0.5; bottom: -200px; left: -180px; }
-  .hero__in { position: relative; z-index: 1; }
+  .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #f3faf6 0%, #f7fcf9 100%); }
+  .hero__halo { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+  .hero__halo--1 { width: 560px; height: 560px; background: #bbf7d0; opacity: 0.75; top: -200px; right: -200px; }
+  .hero__halo--2 { width: 460px; height: 460px; background: #a7f3d0; opacity: 0.55; bottom: -220px; left: -220px; }
+  .hero__in { position: relative; z-index: 1; padding-bottom: 40px; }
   .entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
   .entete__droite { display: flex; align-items: center; gap: 12px; }
   .entete__tel { display: none; align-items: center; gap: 8px; color: var(--encre); text-decoration: none; font-weight: 650; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; }
   .entete__cta { min-height: 44px; padding: 8px 16px; font-size: 0.9rem; white-space: nowrap; }
-  .hero__grille { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'texte' 'form' 'suite'; gap: 16px; padding: 4px 0 44px; }
-  .hero__texte { grid-area: texte; }
-  .hero__form { grid-area: form; position: relative; }
-  .hero__suite { grid-area: suite; }
-  .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: 0.8rem; font-weight: 650; }
+  .hero__grille { display: grid; gap: 30px; padding: 12px 0 26px; align-items: center; }
+  .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 8px 16px; border-radius: 999px; background: var(--nuit); color: #fff; font-size: 0.85rem; font-weight: 650; box-shadow: 0 8px 18px rgb(13 26 22 / 0.2); }
   .hero__point { width: 8px; height: 8px; border-radius: 50%; background: var(--vert-vif); box-shadow: 0 0 0 4px rgb(31 210 126 / 0.25); }
-  h1 { font-size: clamp(1.9rem, 7.4vw, 3.4rem); margin: 0 0 8px; }
-  .hero__sous { display: none; color: var(--gris); font-size: 1.12rem; max-width: 560px; }
-  .hero__form { padding-top: 22px; }
-  .hero__form :global(.hero__calo) { position: absolute; right: 14px; top: -34px; z-index: 2; width: 58px; height: 58px; }
-  .hero__bulle { display: none; }
-  .hero__puces { list-style: none; padding: 0; margin: 8px 0 18px; display: grid; gap: 10px; color: var(--texte); }
-  .hero__puces li { display: flex; gap: 10px; align-items: flex-start; }
-  .hero__coche { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--grad); color: #fff; margin-top: 2px; }
-  .hero__actions { display: none; }
-  .hero__tel { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; color: var(--encre); font-weight: 650; text-decoration: none; }
-  .badges { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badges li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid #dcefe4; font-size: 0.82rem; font-weight: 600; color: var(--encre); }
-  .badges__point { width: 7px; height: 7px; border-radius: 50%; background: var(--vert); }
-  .hero__logos :global(.logos__item) { border: 1px solid #e3efe8; }
+  h1 { font-size: clamp(2.1rem, 8vw, 4rem); line-height: 1.02; letter-spacing: -0.045em; margin: 0 0 16px; font-weight: 800; }
+  .hero__sous { color: var(--gris); font-size: 1.12rem; max-width: 560px; margin: 0 0 24px; }
+  .hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero__cta { min-height: 56px; padding: 14px 26px; }
+  .hero__tel { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; color: var(--encre); font-weight: 700; text-decoration: none; }
+  .hero__visuel { position: relative; margin: 0 8px; padding: 30px 0 10px; }
+  .hero__cadre { position: relative; border-radius: 28px; padding: 12px; background: #fff; box-shadow: 0 30px 70px rgb(11 122 75 / 0.16); border: 1px dashed #cde8d9; }
+  .hero__cadre img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+  .hero__cadre :global(.hero__calo) { position: absolute; right: -14px; bottom: -8px; width: 104px; height: 104px; }
+  .sticker { position: absolute; margin: 0; background: #fff; border-radius: 16px; box-shadow: var(--ombre-forte); }
+  .sticker--g { top: 0; left: -6px; transform: rotate(-4deg); padding: 10px 16px; border: 2px solid var(--vert-trait); display: grid; }
+  .sticker--g span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vert-fonce); }
+  .sticker--g strong { font-size: 1.3rem; letter-spacing: -0.02em; background: var(--grad-texte); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--vert-fonce); }
+  .sticker--d { top: 8px; right: -6px; transform: rotate(3deg); padding: 10px 14px; display: grid; text-align: center; }
+  .sticker--d .etoiles { color: var(--jaune); font-size: 0.75rem; }
+  .sticker--d small { font-size: 0.7rem; color: var(--gris); }
+  .sticker--logo img { display: block; height: 52px; width: auto; }
+  .badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badges li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #fff; border: 1px solid #dcefe4; font-size: 0.88rem; font-weight: 650; color: var(--encre); }
+  .badges__coche { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--grad); color: #fff; }
   @media (min-width: 760px) {
     .entete { padding: 22px 0; }
     .entete__tel { display: inline-flex; }
-    .hero__sous { display: block; }
-    .hero__actions { display: flex; margin-bottom: 18px; }
+    .hero__actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
   }
   @media (min-width: 1000px) {
-    .hero__grille { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: 'texte form' 'suite form'; gap: 6px 64px; padding: 36px 0 84px; align-items: start; }
-    .hero__form { align-self: center; padding-top: 40px; }
-    .hero__form :global(.hero__calo) { width: 100px; height: 100px; top: -34px; right: -28px; }
-    .hero__bulle { display: block; position: absolute; right: 74px; top: 4px; z-index: 2; margin: 0; padding: 6px 12px; border-radius: 14px 14px 4px 14px; background: var(--nuit); color: #fff; font-size: 0.8rem; font-weight: 650; }
+    .hero__grille { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; padding: 40px 0 56px; }
+    .hero__actions { flex-direction: column; align-items: flex-start; }
+    .hero__visuel { margin: 0 20px; }
+    .hero__cadre :global(.hero__calo) { width: 130px; height: 130px; right: -40px; bottom: 0; }
   }
 </style>

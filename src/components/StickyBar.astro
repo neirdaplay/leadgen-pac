@@ -1,36 +1,35 @@
 ---
 /**
- * Barre fixe en bas sur mobile : « Appeler » + « Faire ma demande ».
- * Elle n'apparaît qu'une fois le formulaire sorti de l'écran (inutile tant qu'on le voit).
+ * Bouton flottant sur mobile (à la manière d'Oméo) : capsule « Appeler » + « Demande gratuite ».
+ * Il n'apparaît qu'une fois le formulaire dépassé (pas avant de l'avoir atteint, ni quand on le voit).
  */
 import Icon from './Icon.astro';
 import { telHref } from '../lib/config.ts';
 const href = telHref();
 ---
-<div class="sticky is-cache" id="sticky" role="region" aria-label="Actions rapides" inert>
-  {href && <a class="btn btn--ghost" href={href} data-track="click_call"><Icon name="phone" size={18} /> Appeler</a>}
-  <a class="btn btn--primary" href="#demande" data-track="click_cta">Faire ma demande</a>
+<div class="flottant is-cache" id="sticky" role="region" aria-label="Actions rapides" inert>
+  {href && <a class="flottant__tel" href={href} data-track="click_call"><Icon name="phone" size={18} /> Appeler</a>}
+  <a class="flottant__cta" href="#demande" data-track="click_cta">Demande gratuite</a>
 </div>
 <script>
   const bar = document.getElementById('sticky');
   const form = document.getElementById('demande');
-  if (bar && form && 'IntersectionObserver' in window) {
-    new IntersectionObserver(
-      ([e]) => {
-        const visible = !!e?.isIntersecting;
-        bar.classList.toggle('is-cache', visible);
-        bar.toggleAttribute('inert', visible);
-      },
-      { threshold: 0.15 },
-    ).observe(form);
-  } else {
-    bar?.classList.remove('is-cache');
-  }
+  const maj = () => {
+    if (!bar || !form) return;
+    const r = form.getBoundingClientRect();
+    const depasse = r.bottom < 0;
+    bar.classList.toggle('is-cache', !depasse);
+    bar.toggleAttribute('inert', !depasse);
+  };
+  addEventListener('scroll', maj, { passive: true });
+  addEventListener('resize', maj);
+  maj();
 </script>
 <style>
-  .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; gap: 10px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--bord); box-shadow: 0 -6px 20px rgb(15 30 46 / 0.08); transition: transform 0.25s ease, opacity 0.25s ease; }
-  .sticky.is-cache { transform: translateY(110%); opacity: 0; pointer-events: none; }
-  .sticky .btn { flex: 1; min-height: 50px; padding: 10px 14px; }
-  @media (min-width: 720px) { .sticky { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
+  .flottant { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.96); border: 1px solid #e3efe8; box-shadow: 0 16px 40px rgb(11 30 22 / 0.18); backdrop-filter: blur(8px); transition: transform 0.3s ease, opacity 0.3s ease; }
+  .flottant.is-cache { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .flottant__tel { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--vert-clair); color: var(--vert-fonce); font-weight: 700; text-decoration: none; }
+  .flottant__cta { display: inline-flex; align-items: center; justify-content: center; flex: 1; min-height: 48px; padding: 0 18px; border-radius: 999px; background: var(--grad-fonce); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 18px rgb(11 122 75 / 0.3); }
+  @media (min-width: 720px) { .flottant { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .flottant { transition: none; } }
 </style>

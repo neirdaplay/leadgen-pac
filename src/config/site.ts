@@ -150,6 +150,14 @@ export const site = {
       hauteur: 208,
       autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si le partenaire est signataire d'une offre CEE (convention avec un fournisseur d'énergie).",
     },
+    {
+      type: 'marque',
+      nom: 'Panasonic',
+      src: '/logos/panasonic.webp',
+      largeur: 600,
+      hauteur: 101,
+      autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si le partenaire installe réellement des pompes à chaleur Panasonic.",
+    },
   ] as {
     type: 'certification' | 'marque' | 'partenaire' | 'aide';
     nom: string;
@@ -167,7 +175,16 @@ export const site = {
   produit_exemple: {
     nom: null as string | null,
     description: null as string | null,
-    caracteristiques: [] as { valeur: string; libelle: string }[],
+    /*
+     * ATTENTION : valeurs fournies par l'éditeur le 29/11/2026 (reprises d'une fiche de modèle concurrent).
+     * Elles doivent correspondre au modèle réellement posé (`nom`) : à vérifier sur sa fiche technique.
+     */
+    caracteristiques: [
+      { valeur: '34 dB(A)', libelle: 'à 5 mètres, pour les modèles 9 et 12 kW. Le niveau sonore d’une chambre à coucher.' },
+      { valeur: '65 °C', libelle: 'maintenus dans les radiateurs par −15 °C extérieur, avec l’appoint électrique.' },
+      { valeur: 'A+++', libelle: 'classe énergétique à 35 °C. Fluide R32.' },
+      { valeur: 'Jusqu’à 10 ans', libelle: 'de garantie sous conditions, avec 5 ans sur le compresseur, l’échangeur et le ballon.' },
+    ] as { valeur: string; libelle: string }[],
     /** Photo d'illustration (Unsplash) : à remplacer par la photo du modèle réellement posé. */
     photo: '/img/pac-produit.webp',
   },

@@ -31,6 +31,7 @@ const caract = p.caracteristiques.length
       <Logos types={['marque']} attendus={['marque 1', 'marque 2', 'marque 3']} correspondance={false} />
       <figure class="prod__photo">
         <img src={p.photo} alt={p.nom ? `Pompe à chaleur ${p.nom}` : 'Unité extérieure de pompe à chaleur air/eau (photo d’illustration)'} width="900" height="680" loading="lazy" decoding="async" />
+        {!p.nom && <figcaption class="prod__legende">Photo d'illustration</figcaption>}
       </figure>
     </div>
   </div>
@@ -44,6 +45,8 @@ const caract = p.caracteristiques.length
   .prod__texte h2 { margin: 14px 0 10px; }
   .prod__marques-titre { margin: 18px 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--encre); }
   .prod__photo { margin: 20px 0 0; border-radius: 20px; overflow: hidden; box-shadow: var(--ombre-forte); }
+  .prod__photo { position: relative; }
+  .prod__legende { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: rgb(255 255 255 / 0.9); font-size: 0.75rem; color: var(--gris); }
   .prod__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   @media (min-width: 900px) { .prod { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }
 </style>

@@ -26,6 +26,9 @@ const reste = complet ? eur(d.fourniture_pose! - d.prime_cee! - d.maprimerenov!)
         <li><strong>Un devis après l'étude de votre maison</strong> : puissance, radiateurs, isolation, eau chaude.</li>
         <li><strong>Aucun engagement avant signature</strong> : vous décidez une fois le devis en main.</li>
       </ul>
+      <figure class="devis__photo">
+        <img src="/img/couple.webp" alt="Un couple découvre un courrier avec le sourire dans sa cuisine (photo d'illustration)" width="900" height="600" loading="lazy" decoding="async" />
+      </figure>
     </div>
     <div class="devis__carte" role="table" aria-label="Exemple de devis de pompe à chaleur">
       <p class="devis__titre">{complet ? `Exemple : ${d.libelle}` : 'Comment se construit votre devis'}</p>
@@ -40,6 +43,8 @@ const reste = complet ? eur(d.fourniture_pose! - d.prime_cee! - d.maprimerenov!)
 <style>
   .devis { display: grid; gap: 32px; align-items: center; }
   .devis__texte :global(.section__tete) { text-align: left; margin: 0 0 20px; }
+  .devis__photo { margin: 22px 0 0; border-radius: 22px; overflow: hidden; box-shadow: var(--ombre-forte); }
+  .devis__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .devis__carte { background: #fff; border: 1px solid var(--bord); border-radius: 20px; box-shadow: var(--ombre-forte); padding: 22px; }
   .devis__titre { margin: 0 0 8px; font-weight: 750; color: var(--encre); }
   .devis__ligne { display: flex; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--bord); }

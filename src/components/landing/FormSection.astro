@@ -1,0 +1,62 @@
+---
+/**
+ * Section du formulaire (2e bloc, à la manière d'Oméo) : à gauche l'introduction et ce qui
+ * se passe ensuite, à droite le formulaire, avec Calo debout sur la carte.
+ * Sur mobile, le formulaire arrive juste après le titre de la section.
+ */
+import Icon from '../Icon.astro';
+import Mascotte from '../Mascotte.astro';
+import { site } from '../../config/site.ts';
+interface Props { puces?: string[] }
+const { puces = [] } = Astro.props;
+const points = [
+  ...puces.map((p) => ({ b: p, t: '' })),
+  { b: 'Installateur RGE partenaire', t: ', nommé sur la page Partenaires' },
+  { b: 'Vos données protégées', t: ' : jamais revendues, retrait de votre demande en un clic' },
+];
+---
+<section class="section fs" aria-labelledby="fs-titre">
+  <div class="container fs__grille">
+    <div class="fs__tete">
+      <span class="pastille">Avant l'hiver · Nord (59)</span>
+      <h2 id="fs-titre">Faites votre demande, <span class="accent">on vous rappelle</span></h2>
+      <p class="muted">Quelques questions sur votre maison pour préparer le rappel. Un conseiller vous recontacte sur le créneau choisi, sans engagement.</p>
+    </div>
+    <div class="fs__form">
+      <Mascotte taille={90} uid="calo-form" class="fs__calo" />
+      <p class="fs__bulle" aria-hidden="true">45 secondes, promis !</p>
+      <slot />
+    </div>
+    <div class="fs__suite">
+      <ul class="fs__liste">
+        {points.map((p) => <li><span class="fs__coche" aria-hidden="true"><Icon name="check" size={14} /></span><span><strong>{p.b}</strong>{p.t}</span></li>)}
+      </ul>
+      <div class="fs__citation">
+        <Mascotte taille={60} uid="calo-cit" salut={false} />
+        <p>« On vérifie tout avec vous, en toute transparence. »<span>Calo, la mascotte de {site.marque ?? 'la marque'}</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .fs { background: #fff; }
+  .fs__grille { display: grid; gap: 20px; grid-template-areas: 'tete' 'form' 'suite'; }
+  .fs__tete { grid-area: tete; }
+  .fs__form { grid-area: form; position: relative; padding-top: 30px; }
+  .fs__suite { grid-area: suite; }
+  .fs__tete h2 { margin: 14px 0 10px; }
+  .fs__form :global(.fs__calo) { position: absolute; right: 16px; top: -26px; z-index: 2; width: 62px; height: 62px; }
+  .fs__bulle { display: none; }
+  .fs__liste { list-style: none; padding: 0; margin: 10px 0 22px; display: grid; gap: 12px; }
+  .fs__liste li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.98rem; }
+  .fs__coche { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: #fff; margin-top: 1px; }
+  .fs__citation { display: flex; align-items: center; gap: 12px; }
+  .fs__citation p { margin: 0; font-weight: 700; color: var(--encre); }
+  .fs__citation span { display: block; font-weight: 500; font-size: 0.82rem; color: var(--gris); }
+  @media (min-width: 1000px) {
+    .fs__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'tete form' 'suite form'; gap: 6px 64px; align-items: start; }
+    .fs__form { padding-top: 46px; }
+    .fs__form :global(.fs__calo) { width: 100px; height: 100px; top: -24px; right: -26px; }
+    .fs__bulle { display: block; position: absolute; right: 74px; top: 14px; z-index: 2; margin: 0; padding: 6px 12px; border-radius: 14px 14px 4px 14px; background: var(--nuit); color: #fff; font-size: 0.8rem; font-weight: 650; }
+  }
+</style>

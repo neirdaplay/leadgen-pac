@@ -4,7 +4,6 @@ import { z } from 'astro/zod';
 import { ICONS, type IconName } from './lib/icons.ts';
 
 export const SECTIONS = [
-  'visuel',
   'schema',
   'avantApres',
   'atouts',

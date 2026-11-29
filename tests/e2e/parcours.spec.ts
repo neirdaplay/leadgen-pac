@@ -42,11 +42,13 @@ test.beforeEach(async () => {
   await resetDatabase(devDbUrl());
 });
 
-test('la première question est visible sans faire défiler', async ({ page }) => {
+test('le haut de page présente l’offre et le bouton mène au formulaire', async ({ page }) => {
   await open(page, '/pac/radiateurs');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Une pompe à chaleur sur vos radiateurs existants dans le Nord');
-  const btn = page.getByRole('button', { name: 'Propriétaire' });
-  await expect(btn).toBeInViewport();
+  const cta = page.locator('.hero__cta');
+  await expect(cta).toBeInViewport();
+  await cta.click();
+  await expect(page.getByRole('button', { name: 'Propriétaire' })).toBeInViewport();
   await expect(page.locator('#demande').getByText('Gratuit et sans engagement · environ 45 secondes')).toBeVisible();
   // Bloc France Rénov' obligatoire et mention « entreprise privée ».
   await expect(page.getByText('Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet')).toBeVisible();
@@ -195,13 +197,15 @@ test('admin : la fiche et la preuve de consentement du lead', async ({ page, req
   await expect(page.getByLabel('Statut')).toHaveValue('opposition');
 });
 
-test('mobile : la barre d’action n’apparaît qu’une fois le formulaire sorti de l’écran', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'barre réservée au mobile');
+test('mobile : le bouton flottant n’apparaît qu’une fois le formulaire dépassé', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'bouton réservé au mobile');
   await open(page, '/pac/radiateurs');
   const bar = page.locator('#sticky');
   await expect(bar).toHaveClass(/is-cache/);
+  await page.locator('#demande').scrollIntoViewIfNeeded();
+  await expect(bar).toHaveClass(/is-cache/);
   await page.locator('.ftr').scrollIntoViewIfNeeded();
   await expect(bar).not.toHaveClass(/is-cache/);
-  await page.locator('#demande').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 0));
   await expect(bar).toHaveClass(/is-cache/);
 });

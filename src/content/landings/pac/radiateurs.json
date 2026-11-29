@@ -15,7 +15,6 @@
   ],
   "formFlow": "pac-v1",
   "sections": [
-    "visuel",
     "avantApres",
     "atouts",
     "pourVous",
