@@ -6,7 +6,7 @@
   "noindex": true,
   "title": "Pompe à chaleur sur radiateurs existants dans le Nord",
   "metaDescription": "Gardez vos radiateurs à eau et remplacez votre chaudière par une pompe à chaleur air/eau. Étude de votre maison, aides possibles sous conditions. Demande gratuite et sans engagement.",
-  "h1": "Une pompe à chaleur sur vos radiateurs existants {ville}",
+  "h1": "Une pompe à chaleur *sur vos radiateurs existants* {ville}",
   "sousTitre": "Vous gardez vos radiateurs à eau et votre circuit : seule la chaudière est remplacée par une pompe à chaleur air/eau, dimensionnée pour votre maison.",
   "puces": [
     "Pompe à chaleur sur radiateurs existants, sans refaire le circuit",
@@ -14,9 +14,23 @@
     "Aides possibles selon vos revenus, sous conditions"
   ],
   "formFlow": "pac-v1",
-  "sections": ["preuves", "avantApres", "solutions", "aides", "exempleDevis", "etapes", "realisations", "avis", "faq", "ctaFinal"],
+  "sections": [
+    "schema",
+    "avantApres",
+    "atouts",
+    "pourVous",
+    "solutions",
+    "aides",
+    "exempleDevis",
+    "etapes",
+    "realisations",
+    "avis",
+    "identite",
+    "faq",
+    "ctaFinal"
+  ],
   "avantApres": {
-    "titre": "Mêmes radiateurs, même circuit : on change seulement ce qui produit la chaleur",
+    "titre": "Votre chaudière d'aujourd'hui *face à la pompe à chaleur*",
     "avant": {
       "titre": "Votre chaudière aujourd'hui",
       "points": [
@@ -36,19 +50,22 @@
     "note": "Lors de l'étude à domicile, le technicien vérifie la taille de vos radiateurs, l'isolation et la température d'eau nécessaire. C'est ce qui détermine le modèle de pompe à chaleur adapté (moyenne ou haute température)."
   },
   "solutions": {
-    "titre": "Quelle solution chez vous ?",
+    "titre": "Quelle installation *chez vous* ?",
     "cartes": [
       {
         "titre": "Remplacement de la chaudière",
-        "texte": "La pompe à chaleur air/eau prend la place de la chaudière et chauffe vos radiateurs existants."
+        "texte": "La pompe à chaleur air/eau prend la place de la chaudière et chauffe vos radiateurs existants.",
+        "tag": "Pompe à chaleur seule"
       },
       {
         "titre": "Chauffage + eau chaude",
-        "texte": "Un modèle avec ballon intégré ou séparé produit aussi l'eau chaude de la maison."
+        "texte": "Un modèle avec ballon intégré ou séparé produit aussi l'eau chaude de la maison.",
+        "tag": "Tout-en-un"
       },
       {
         "titre": "Hybride",
-        "texte": "Une pompe à chaleur associée à une chaudière d'appoint, qui prend le relais par grand froid si votre maison le demande."
+        "texte": "Une pompe à chaleur associée à une chaudière d'appoint, qui prend le relais par grand froid si votre maison le demande.",
+        "tag": "PAC + chaudière d'appoint"
       }
     ]
   },
@@ -87,8 +104,57 @@
     }
   ],
   "ctaFinal": {
-    "titre": "Votre maison peut-elle garder ses radiateurs ?",
+    "titre": "Prêt à changer de chauffage ?",
     "texte": "Répondez à quelques questions : on vous rappelle pour en parler et, si c'est pertinent, organiser l'étude de votre maison."
   },
-  "variantes": []
+  "variantes": [],
+  "atouts": {
+    "titre": "Un seul équipement, *toute la maison au chaud*",
+    "texte": "Ce qui change pour vous quand la pompe à chaleur remplace la chaudière.",
+    "cartes": [
+      {
+        "icone": "radiator",
+        "titre": "Vos radiateurs restent en place",
+        "texte": "La pompe à chaleur se raccorde à votre circuit d'eau chaude existant. Le technicien vérifie lors de l'étude que vos radiateurs sont bien dimensionnés.",
+        "badge": "Après étude"
+      },
+      {
+        "icone": "wind",
+        "titre": "L'énergie vient de l'air",
+        "texte": "Elle capte les calories de l'air extérieur. Fini les livraisons de fioul, la cuve et le ramonage de la chaudière."
+      },
+      {
+        "icone": "tap",
+        "titre": "Chauffage et eau chaude",
+        "texte": "En version double service, le même appareil produit aussi l'eau chaude sanitaire, toute l'année.",
+        "badge": "Selon modèle"
+      },
+      {
+        "icone": "snow",
+        "titre": "Pensée pour l'hiver du Nord",
+        "texte": "Elle fonctionne par températures négatives. La puissance et, si besoin, un appoint sont prévus lors de l'étude."
+      }
+    ]
+  },
+  "pourVous": {
+    "titre": "Trois conditions pour *ce projet*",
+    "texte": "Si vous cochez ces trois cases, une pompe à chaleur sur vos radiateurs est probablement envisageable. L'étude le confirme.",
+    "conditions": [
+      {
+        "icone": "key",
+        "titre": "Vous êtes propriétaire",
+        "texte": "D'une maison que vous occupez ou que vous louez. Les aides et les travaux sont demandés par le propriétaire."
+      },
+      {
+        "icone": "radiator",
+        "titre": "Radiateurs à eau ou plancher chauffant",
+        "texte": "Chauffés aujourd'hui par une chaudière fioul, gaz ou électrique : la pompe à chaleur prend sa place sur le même circuit."
+      },
+      {
+        "icone": "house",
+        "titre": "Logement de plus de 2 ans",
+        "texte": "Condition de la TVA à 5,5 %. D'autres conditions d'ancienneté s'appliquent selon les aides."
+      }
+    ]
+  }
 }

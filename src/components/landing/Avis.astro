@@ -1,18 +1,20 @@
 ---
 /** Avis réels avec leur source (CONFIG). Aucun avis → section masquée. */
 import { site } from '../../config/site.ts';
+import Tete from './Tete.astro';
 const avis = site.preuves.avis;
+const note = site.preuves.note_globale;
 ---
 {avis.length > 0 && (
   <section class="section section--soft">
     <div class="container">
-      <h2>Ils nous ont fait confiance</h2>
+      <Tete pastille={note ? `${note.note.toLocaleString('fr-FR')}/5 · ${note.nombre} avis ${note.source}` : 'Avis clients'} titre="Ce qu'en disent *nos clients*" />
       <div class="grid grid--3">
         {avis.map((a) => (
           <blockquote class="card avis">
             <p class="avis__note" aria-label={`Note : ${a.note} sur 5`}>{'★'.repeat(Math.round(a.note))}</p>
             <p>« {a.texte} »</p>
-            <footer class="small muted">{a.auteur} · {a.source}</footer>
+            <footer><strong>{a.auteur}</strong><span>{a.source}</span></footer>
           </blockquote>
         ))}
       </div>
@@ -21,5 +23,7 @@ const avis = site.preuves.avis;
 )}
 <style>
   .avis { margin: 0; }
-  .avis__note { color: var(--c-accent); letter-spacing: 2px; margin-bottom: 6px; }
+  .avis__note { color: var(--jaune); letter-spacing: 2px; margin-bottom: 8px; }
+  .avis footer { display: grid; font-size: 0.9rem; }
+  .avis footer span { color: var(--gris); }
 </style>

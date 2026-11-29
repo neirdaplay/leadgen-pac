@@ -1,10 +1,13 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ICONS, type IconName } from './lib/icons.ts';
 
 export const SECTIONS = [
-  'preuves',
+  'schema',
   'avantApres',
+  'atouts',
+  'pourVous',
   'solutions',
   'aides',
   'exempleDevis',
@@ -12,9 +15,13 @@ export const SECTIONS = [
   'etapes',
   'realisations',
   'avis',
+  'identite',
   'faq',
   'ctaFinal',
 ] as const;
+
+/** Noms d'icônes utilisables dans le contenu (voir src/lib/icons.ts). */
+const icone = z.enum(Object.keys(ICONS) as [IconName, ...IconName[]]);
 
 /**
  * Une landing = ce fichier de contenu + le gabarit commun (src/pages/[...slug].astro).
@@ -32,7 +39,7 @@ const landings = defineCollection({
     /** Balise <title> : reprend les mots de l'annonce du groupe. */
     title: z.string(),
     metaDescription: z.string(),
-    /** {ville} est remplacé par « à Lille » ou, à défaut, « dans le Nord ». */
+    /** {ville} est remplacé par « à Lille » ou, à défaut, « dans le Nord ». *texte* = partie en vert. */
     h1: z.string(),
     sousTitre: z.string(),
     puces: z.array(z.string()).min(1).max(4),
@@ -46,10 +53,24 @@ const landings = defineCollection({
         note: z.string().optional(),
       })
       .optional(),
+    atouts: z
+      .object({
+        titre: z.string(),
+        texte: z.string().optional(),
+        cartes: z.array(z.object({ icone, titre: z.string(), texte: z.string(), badge: z.string().optional() })),
+      })
+      .optional(),
+    pourVous: z
+      .object({
+        titre: z.string(),
+        texte: z.string().optional(),
+        conditions: z.array(z.object({ icone, titre: z.string(), texte: z.string() })),
+      })
+      .optional(),
     solutions: z
       .object({
         titre: z.string(),
-        cartes: z.array(z.object({ titre: z.string(), texte: z.string() })),
+        cartes: z.array(z.object({ titre: z.string(), texte: z.string(), tag: z.string().optional() })),
       })
       .optional(),
     faq: z.array(z.object({ q: z.string(), r: z.string() })).default([]),

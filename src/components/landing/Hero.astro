@@ -1,0 +1,147 @@
+---
+/**
+ * Haut de page : photo assombrie, en-tête (logo, téléphone, bouton), titre, formulaire, repères et badges.
+ * Sur mobile, la première question du formulaire arrive juste sous le titre.
+ */
+import Logo from '../Logo.astro';
+import Icon from '../Icon.astro';
+import Todo from '../Todo.astro';
+import { site } from '../../config/site.ts';
+import { telHref } from '../../lib/config.ts';
+
+interface Props { h1: string; sousTitre: string; puces: string[] }
+const { h1, sousTitre, puces } = Astro.props;
+const tel = telHref();
+
+// « *texte* » dans le H1 = partie en vert ; « {ville} » = « dans le Nord », remplacé côté navigateur (étape 2).
+const VILLE_DEFAUT = 'dans le Nord';
+const parts = h1.split(/(\*[^*]+\*)/).filter(Boolean).map((p) => ({ accent: p.startsWith('*'), text: p.replace(/^\*|\*$/g, '') }));
+
+const note = site.preuves.note_globale;
+const chiffres = site.preuves.chiffres.length
+  ? site.preuves.chiffres.map((c) => ({ valeur: c.valeur, libelle: c.libelle }))
+  : [
+      { valeur: '45 s', libelle: 'pour faire votre demande' },
+      { valeur: '0 €', libelle: 'la demande et le rappel' },
+      { valeur: '4 aides', libelle: 'vérifiées avec vous*' },
+      { valeur: 'Nord', libelle: 'notre secteur (59)' },
+    ];
+const o = site.offres_vraies;
+const badges = [
+  ...site.preuves.certifications,
+  ...(o.etude_gratuite_domicile ? ['Étude gratuite à domicile'] : []),
+  ...(o.prime_cee_deduite_du_devis ? ['Prime CEE déduite du devis'] : []),
+  'Gratuit et sans engagement',
+  'Rappel sur votre créneau',
+];
+---
+<section class="hero" aria-labelledby="hero-titre">
+  <picture class="hero__photo">
+    <source media="(min-width: 760px)" srcset={site.photo_hero.desktop} />
+    <img src={site.photo_hero.mobile} alt="" width="800" height="533" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="container hero__in">
+    <header class="entete">
+      <Logo />
+      <div class="entete__droite">
+        {tel ? (
+          <a class="entete__tel" href={tel} data-track="click_call"><Icon name="phone" size={18} /><span>{site.telephone_affiche}</span></a>
+        ) : <span class="entete__tel entete__tel--todo"><Todo label="téléphone" /></span>}
+        <a class="btn btn--primary entete__cta" href="#demande" data-track="click_cta"><Icon name="clock" size={16} /> Demande gratuite</a>
+      </div>
+    </header>
+
+    <div class="hero__grille">
+      <div class="hero__texte">
+        <p class="hero__badge">
+          {note ? <><span class="etoiles" aria-hidden="true">★★★★★</span> {note.note.toLocaleString('fr-FR')}/5 sur {note.nombre} avis {note.source}</> : <>Pompe à chaleur air/eau · Nord (59)</>}
+        </p>
+        <h1 id="hero-titre">
+          {parts.map((p) => {
+            const [avant, apres] = p.text.includes('{ville}') ? p.text.split('{ville}') : [p.text, null];
+            const inner = <>{avant}{apres !== null && <><span data-ville>{VILLE_DEFAUT}</span>{apres}</>}</>;
+            return p.accent ? <span class="hero__accent">{inner}</span> : inner;
+          })}
+        </h1>
+        <p class="hero__sous">{sousTitre}</p>
+      </div>
+
+      <div class="hero__form"><slot /></div>
+
+      <div class="hero__suite">
+        <ul class="hero__puces">{puces.map((p) => <li><Icon name="check" size={18} /> {p}</li>)}</ul>
+        <ul class="chiffres">
+          {chiffres.map((c) => <li><strong>{c.valeur}</strong><span>{c.libelle}</span></li>)}
+        </ul>
+        <ul class="badges">{badges.map((b) => <li><Icon name="shield" size={16} /> {b}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bande">
+  <div class="container bande__in">
+    <p>Votre demande en 45 secondes, sans engagement</p>
+    <a class="btn btn--blanc" href="#demande" data-track="click_cta">Commencer <Icon name="arrow" size={18} /></a>
+  </div>
+</div>
+
+<div class="aides-ruban">
+  <div class="container">
+    <p class="aides-ruban__titre">Les aides que nous vérifions avec vous</p>
+    <ul>
+      <li>MaPrimeRénov'</li>
+      <li>Prime CEE « Coup de pouce »</li>
+      <li>TVA à 5,5 %</li>
+      <li>Éco-prêt à taux zéro</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .hero { position: relative; color: #fff; background: var(--nuit); overflow: hidden; }
+  .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: 0.4; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 18 16 / 0.85) 0%, rgb(8 18 16 / 0.55) 60%, rgb(8 18 16 / 0.35) 100%), linear-gradient(0deg, rgb(8 18 16 / 0.6), transparent 45%); }
+  .hero__in { position: relative; z-index: 2; }
+  .entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+  .entete__droite { display: flex; align-items: center; gap: 16px; }
+  .entete__tel { display: none; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; min-height: 44px; }
+  .entete__cta { min-height: 44px; padding: 8px 16px; font-size: 0.9rem; white-space: nowrap; }
+  @media (max-width: 419px) { .entete__cta :global(svg) { display: none; } .entete__cta { padding: 8px 14px; } }
+  .hero__grille { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'texte' 'form' 'suite'; gap: 18px; padding: 6px 0 40px; }
+  .hero__texte { grid-area: texte; }
+  .hero__form { grid-area: form; }
+  .hero__suite { grid-area: suite; }
+  .hero__badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px; border-radius: 999px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.18); font-size: 0.85rem; font-weight: 600; }
+  .etoiles { color: var(--jaune); letter-spacing: 1px; }
+  h1 { color: #fff; font-size: clamp(1.75rem, 7vw, 3.1rem); margin: 0 0 10px; }
+  .hero__accent { color: var(--vert-vif); }
+  .hero__sous { display: none; color: #d5e4dd; font-size: 1.1rem; max-width: 560px; }
+  .hero__puces { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; gap: 10px; color: #e6f0eb; }
+  .hero__puces li { display: flex; gap: 10px; align-items: flex-start; }
+  .hero__puces :global(svg) { color: var(--vert-vif); flex: none; margin-top: 3px; }
+  .chiffres { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; max-width: 520px; }
+  .chiffres strong { display: block; font-size: 1.6rem; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
+  .chiffres span { font-size: 0.85rem; color: #b7cdc3; }
+  .badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.85rem; font-weight: 550; }
+  .badges :global(svg) { color: var(--vert-vif); }
+  @media (min-width: 760px) {
+    .entete { padding: 22px 0; }
+    .entete__tel { display: inline-flex; }
+    .hero__sous { display: block; }
+    .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1000px) {
+    .hero__grille { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: 'texte form' 'suite form'; gap: 8px 56px; padding: 40px 0 80px; align-items: start; }
+    .hero__form { align-self: center; }
+  }
+  .bande { background: var(--vert-fonce); color: #fff; }
+  .bande__in { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+  .bande p { margin: 0; font-weight: 650; }
+  .bande .btn { min-height: 46px; padding: 8px 20px; white-space: nowrap; }
+  .aides-ruban { background: var(--fond); border-bottom: 1px solid var(--bord); padding: 22px 0; text-align: center; }
+  .aides-ruban__titre { margin: 0 0 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); }
+  .aides-ruban ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .aides-ruban li { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--bord); font-weight: 650; color: var(--encre); font-size: 0.95rem; }
+</style>

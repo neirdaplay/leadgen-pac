@@ -1,0 +1,63 @@
+---
+/** Avant / après sur fond sombre : la chaudière d'aujourd'hui face à la pompe à chaleur de demain. */
+import type { CollectionEntry } from 'astro:content';
+import Tete from './Tete.astro';
+interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['avantApres']> }
+const { data } = Astro.props;
+---
+<section class="section section--nuit">
+  <div class="container">
+    <Tete pastille="Le changement" titre={data.titre} texte={data.note} />
+    <div class="aa">
+      <article class="aa__carte">
+        <div class="aa__visuel aa__visuel--avant">
+          <span class="aa__etiquette">Aujourd'hui</span>
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <rect x="120" y="22" width="80" height="126" rx="8" fill="#e9e4dc" stroke="#8a8f8c" stroke-width="3"/>
+            <rect x="136" y="44" width="48" height="16" rx="3" fill="#8a8f8c"/>
+            <circle cx="160" cy="98" r="18" fill="#f2a65a" opacity=".85"/><path d="M160 84c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z" fill="#e15d2b"/>
+            <path d="M150 22V6M170 22V10" stroke="#8a8f8c" stroke-width="4"/>
+            <ellipse cx="258" cy="128" rx="38" ry="14" fill="#6b6f6e"/><rect x="220" y="84" width="76" height="44" fill="#7e8382"/><ellipse cx="258" cy="84" rx="38" ry="14" fill="#9aa09e"/>
+            <text x="258" y="112" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="inherit">FIOUL</text>
+          </svg>
+        </div>
+        <div class="aa__corps">
+          <h3>{data.avant.titre}</h3>
+          <ul>{data.avant.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </article>
+      <article class="aa__carte aa__carte--apres">
+        <div class="aa__visuel aa__visuel--apres">
+          <span class="aa__etiquette aa__etiquette--apres">Demain</span>
+          <svg viewBox="0 0 320 170" aria-hidden="true">
+            <rect x="96" y="40" width="128" height="104" rx="8" fill="#fff" stroke="#0f1e2e" stroke-width="3"/>
+            <circle cx="160" cy="92" r="36" fill="none" stroke="#0f1e2e" stroke-width="3"/>
+            <path d="M160 56v72M124 92h72M135 67l50 50M185 67l-50 50" stroke="#0f1e2e" stroke-width="2" opacity=".5"/>
+            <rect x="96" y="144" width="128" height="10" fill="#0f1e2e"/>
+            <g stroke="#1fd27e" stroke-width="4" fill="none" stroke-linecap="round"><path d="M30 70h40M38 92h32M30 114h40"/></g>
+            <g stroke="#e15d2b" stroke-width="4" fill="none" stroke-linecap="round"><path d="M250 76c6-8 0-14 6-22M266 76c6-8 0-14 6-22M282 76c6-8 0-14 6-22"/></g>
+          </svg>
+        </div>
+        <div class="aa__corps">
+          <h3>{data.apres.titre}</h3>
+          <ul>{data.apres.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </article>
+    </div>
+    <p class="section__cta"><a class="btn btn--primary" href="#demande" data-track="click_cta">Faire ma demande gratuite</a></p>
+  </div>
+</section>
+<style>
+  .aa { display: grid; gap: 20px; }
+  .aa__carte { border-radius: var(--rayon); overflow: hidden; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.12); }
+  .aa__carte--apres { border-color: rgb(31 210 126 / 0.45); }
+  .aa__visuel { position: relative; padding: 20px; }
+  .aa__visuel--avant { background: #2a2620; }
+  .aa__visuel--apres { background: #10302a; }
+  .aa__visuel svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  .aa__etiquette { position: absolute; top: 14px; left: 14px; padding: 4px 12px; border-radius: 999px; background: rgb(0 0 0 / 0.45); color: #fff; font-size: 0.8rem; font-weight: 700; }
+  .aa__etiquette--apres { background: var(--vert-vif); color: var(--nuit); }
+  .aa__corps { padding: 20px 22px 24px; }
+  .aa__corps ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+  @media (min-width: 760px) { .aa { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,19 @@
+---
+import Icon from '../Icon.astro';
+interface Props { titre: string; texte: string }
+const { titre, texte } = Astro.props;
+---
+<section class="cta">
+  <div class="container">
+    <h2>{titre}</h2>
+    <p>{texte}</p>
+    <a class="btn btn--blanc" href="#demande" data-track="click_cta">Faire ma demande gratuite <Icon name="arrow" /></a>
+    <ul><li>✓ Gratuit</li><li>✓ 45 secondes</li><li>✓ Sans engagement</li></ul>
+  </div>
+</section>
+<style>
+  .cta { background: linear-gradient(135deg, var(--vert-fonce) 0%, var(--vert-tres-fonce) 100%); color: #fff; text-align: center; padding: 72px 0; }
+  .cta h2 { color: #fff; }
+  .cta p { color: #dcefe6; max-width: 620px; margin: 0 auto 24px; font-size: 1.1rem; }
+  .cta ul { list-style: none; padding: 0; margin: 18px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; color: #dcefe6; font-size: 0.95rem; }
+</style>

@@ -1,0 +1,23 @@
+---
+/** Photos réelles de chantiers (CONFIG). Aucune photo → section masquée. */
+import { site } from '../../config/site.ts';
+import Tete from './Tete.astro';
+const photos = site.preuves.photos_chantiers;
+---
+{photos.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <Tete pastille="Nos chantiers" titre="Des pompes à chaleur *posées dans le Nord*" />
+      <div class="grid grid--3">
+        {photos.map((p) => (
+          <figure class="real"><img src={p.src} alt={p.alt} width="600" height="400" loading="lazy" decoding="async" /><figcaption>{p.legende}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .real { margin: 0; border-radius: var(--rayon); overflow: hidden; background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); }
+  .real img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .real figcaption { padding: 10px 14px; font-size: 0.9rem; color: var(--gris); }
+</style>

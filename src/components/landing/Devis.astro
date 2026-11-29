@@ -1,0 +1,53 @@
+---
+/**
+ * Devis transparent, ligne par ligne. Les montants viennent de la CONFIG (exemple_devis) ;
+ * sans montant, la ligne dit honnêtement comment il est calculé.
+ */
+import { site } from '../../config/site.ts';
+import Tete from './Tete.astro';
+const d = site.exemple_devis;
+const o = site.offres_vraies;
+const eur = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const complet = d.fourniture_pose !== null && d.prime_cee !== null && d.maprimerenov !== null;
+const lignes = [
+  { l: 'Fourniture et pose', s: 'Pompe à chaleur, raccordement, mise en service', v: d.fourniture_pose !== null ? eur(d.fourniture_pose) : 'selon l’étude' },
+  { l: 'Prime CEE', s: 'Certificats d’économies d’énergie', v: d.prime_cee !== null ? `− ${eur(d.prime_cee)}` : o.prime_cee_deduite_du_devis ? 'déduite du devis' : 'selon votre situation' },
+  { l: "MaPrimeRénov'", s: 'Selon vos revenus et votre foyer', v: d.maprimerenov !== null ? `− ${eur(d.maprimerenov)}` : 'selon vos revenus' },
+  ...(o.visite_technique_offerte ? [{ l: 'Visite technique', s: 'Chez vous, avant le devis', v: 'offerte' }] : []),
+];
+const reste = complet ? eur(d.fourniture_pose! - d.prime_cee! - d.maprimerenov!) : 'calculé pour vous';
+---
+<section class="section">
+  <div class="container devis">
+    <div class="devis__texte">
+      <Tete pastille="Transparence" titre="Votre devis, *ligne par ligne*" />
+      <ul class="checks">
+        <li><strong>Le prix avant les aides</strong>, puis chaque aide déduite ou indiquée : vous voyez d'où vient votre reste à charge.</li>
+        <li><strong>Un devis après l'étude de votre maison</strong> : puissance, radiateurs, isolation, eau chaude.</li>
+        <li><strong>Aucun engagement avant signature</strong> : vous décidez une fois le devis en main.</li>
+      </ul>
+    </div>
+    <div class="devis__carte" role="table" aria-label="Exemple de devis de pompe à chaleur">
+      <p class="devis__titre">{complet ? `Exemple : ${d.libelle}` : 'Comment se construit votre devis'}</p>
+      {lignes.map((x) => (
+        <div class="devis__ligne" role="row"><div role="rowheader"><span>{x.l}</span><small>{x.s}</small></div><div role="cell" class="devis__val">{x.v}</div></div>
+      ))}
+      <div class="devis__ligne devis__ligne--total" role="row"><div role="rowheader"><span>Votre reste à charge</span></div><div role="cell" class="devis__val">{reste}</div></div>
+      <p class="devis__note">{complet ? 'Exemple indicatif TTC. Votre montant est calculé lors de l’étude.' : 'Les montants exacts sont calculés lors de l’étude, selon votre maison et votre situation.'}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .devis { display: grid; gap: 32px; align-items: center; }
+  .devis__texte :global(.section__tete) { text-align: left; margin: 0 0 20px; }
+  .devis__carte { background: #fff; border: 1px solid var(--bord); border-radius: 20px; box-shadow: var(--ombre-forte); padding: 22px; }
+  .devis__titre { margin: 0 0 8px; font-weight: 750; color: var(--encre); }
+  .devis__ligne { display: flex; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--bord); }
+  .devis__ligne span { display: block; font-weight: 600; color: var(--encre); }
+  .devis__ligne small { color: var(--gris); font-size: 0.82rem; }
+  .devis__val { font-weight: 700; color: var(--vert-fonce); text-align: right; white-space: nowrap; }
+  .devis__ligne--total { border-bottom: 0; background: var(--vert-clair); margin: 6px -22px 0; padding: 16px 22px; }
+  .devis__ligne--total span, .devis__ligne--total .devis__val { font-size: 1.1rem; color: var(--encre); }
+  .devis__note { margin: 12px 0 0; font-size: 0.82rem; color: var(--gris); }
+  @media (min-width: 900px) { .devis { grid-template-columns: 1fr 1fr; gap: 56px; } }
+</style>

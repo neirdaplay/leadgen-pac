@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tete from './Tete.astro';
+interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['solutions']> }
+const { data } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <Tete pastille="Un projet sur mesure" titre={data.titre} texte="Le bon équipement dépend de votre chauffage actuel, de la surface, de l'isolation et de vos besoins en eau chaude. L'étude à domicile permet de le dimensionner au plus juste." />
+    <div class="sol">
+      {data.cartes.map((c, i) => (
+        <article class={`sol__carte${i === 1 ? ' sol__carte--mise' : ''}`}>
+          {c.tag && <span class="sol__tag">{c.tag}</span>}
+          <h3>{c.titre}</h3>
+          <p>{c.texte}</p>
+        </article>
+      ))}
+    </div>
+    <p class="section__cta"><a class="btn btn--primary" href="#demande" data-track="click_cta">Savoir ce qui convient chez moi</a></p>
+  </div>
+</section>
+<style>
+  .sol { display: grid; gap: 16px; }
+  .sol__carte { padding: 24px 22px; border-radius: var(--rayon); background: #fff; border: 1px solid var(--bord); box-shadow: var(--ombre); text-align: center; }
+  .sol__carte h3 { margin: 10px 0 10px; }
+  .sol__carte p { margin: 0; color: var(--gris); }
+  .sol__carte--mise { background: var(--nuit); border-color: var(--nuit); }
+  .sol__carte--mise h3 { color: #fff; }
+  .sol__carte--mise p { color: #cfe3da; }
+  .sol__tag { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--vert-clair); color: var(--vert-fonce); font-size: 0.75rem; font-weight: 700; }
+  .sol__carte--mise .sol__tag { background: var(--vert-vif); color: var(--nuit); }
+  @media (min-width: 860px) { .sol { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; } .sol__carte--mise { padding: 34px 24px; } }
+</style>

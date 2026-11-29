@@ -1,17 +1,20 @@
 ---
+import Logo from './Logo.astro';
+import Text from './Text.astro';
 import { site } from '../config/site.ts';
 import { marque } from '../lib/config.ts';
-import Text from './Text.astro';
 const e = site.editeur;
 ---
 <footer class="ftr">
-  <div class="container">
+  <div class="container ftr__in">
+    <Logo />
     <p class="ftr__disclaimer"><strong>{marque}</strong> est une entreprise privée, sans lien avec l'administration.</p>
     <p class="small">
       Site édité par <Text value={e.raison_sociale} label="raison sociale" />,
       <Text value={e.forme_capital} label="forme et capital" />, SIRET <Text value={e.siret} label="SIRET" />,
       <Text value={e.adresse} label="adresse" />.
     </p>
+    <p class="small ftr__notes">* Les aides sont soumises à conditions (revenus du foyer, ancienneté et usage du logement, installateur RGE, nature des travaux). Leurs règles et montants évoluent. {site.photo_hero.credit}.</p>
     <nav aria-label="Liens légaux">
       <ul class="ftr__links">
         <li><a href="/mentions-legales">Mentions légales</a></li>
@@ -23,11 +26,12 @@ const e = site.editeur;
   </div>
 </footer>
 <style>
-  .ftr { background: var(--c-primary-strong); color: #e9efe9; padding: 32px 0 110px; font-size: 0.95rem; }
+  .ftr { background: var(--nuit); color: #b7cdc3; padding: 40px 0 120px; font-size: 0.95rem; text-align: center; }
+  .ftr__in { display: grid; justify-items: center; gap: 4px; }
   .ftr a { color: #fff; }
-  .ftr__disclaimer { font-size: 1rem; }
-  .ftr__links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .ftr__disclaimer { margin-top: 12px; font-size: 1rem; color: #e6f0eb; }
+  .ftr__notes { max-width: 760px; color: #8fb3a3; }
+  .ftr__links { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
   .ftr__links a { display: inline-block; padding: 10px 0; }
-  .ftr :global(.todo) { color: var(--c-warn-text); }
-  @media (min-width: 720px) { .ftr { padding-bottom: 32px; } }
+  @media (min-width: 720px) { .ftr { padding-bottom: 40px; } }
 </style>

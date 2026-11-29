@@ -1,0 +1,28 @@
+---
+/** FAQ en cartes dépliables (<details> natif : accessible au clavier, sans JavaScript). */
+import Tete from './Tete.astro';
+interface Props { items: { q: string; r: string }[] }
+const { items } = Astro.props;
+---
+<section class="section section--soft">
+  <div class="container faq">
+    <Tete pastille="FAQ" titre="Vos questions *fréquentes*" />
+    {items.map((f) => (
+      <details class="faq__item">
+        <summary>{f.q}<span class="faq__plus" aria-hidden="true"></span></summary>
+        <p>{f.r}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .faq { max-width: 800px; }
+  .faq__item { background: #fff; border: 1px solid var(--bord); border-radius: 14px; margin-bottom: 10px; }
+  .faq__item summary { cursor: pointer; list-style: none; padding: 16px 56px 16px 20px; font-weight: 650; color: var(--encre); position: relative; min-height: 44px; }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__plus { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 28px; height: 28px; border-radius: 50%; background: var(--vert-clair); }
+  .faq__plus::before, .faq__plus::after { content: ''; position: absolute; left: 8px; right: 8px; top: 13px; height: 2px; background: var(--vert-fonce); }
+  .faq__plus::after { transform: rotate(90deg); transition: transform 0.15s; }
+  .faq__item[open] .faq__plus::after { transform: rotate(0); }
+  .faq__item p { margin: 0; padding: 0 20px 18px; color: var(--gris); }
+</style>

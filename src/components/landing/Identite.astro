@@ -1,0 +1,56 @@
+---
+/**
+ * Confiance : carte d'identité de l'entreprise (CONFIG, « ⚠ À COMPLÉTER » si vide)
+ * et engagements tenus par le fonctionnement même du site.
+ */
+import { site } from '../../config/site.ts';
+import { marque, quiRappelle } from '../../lib/config.ts';
+import Text from '../Text.astro';
+import Todo from '../Todo.astro';
+import Icon from '../Icon.astro';
+const e = site.editeur;
+const p = site.partenaires_destinataires;
+const engagements = [
+  { icone: 'ban', t: 'Pas de démarchage', d: 'Nous rappelons uniquement les personnes qui en ont fait la demande, sur le créneau choisi.' },
+  { icone: 'users', t: 'Partenaires nommés', d: 'Votre demande va seulement aux entreprises listées sur la page Partenaires. Jamais revendue à d’autres.' },
+  { icone: 'lock', t: 'Données protégées', d: 'Votre adresse IP n’est jamais enregistrée en clair. Vous pouvez retirer votre demande en un clic.' },
+  { icone: 'shield', t: 'Sans engagement', d: 'La demande, le rappel et les conseils ne vous engagent à rien. Vous décidez devis en main.' },
+] as const;
+---
+<section class="section">
+  <div class="container">
+    <div class="ident">
+      <div>
+        <span class="pastille">Qui sommes-nous</span>
+        <h2>{marque}, <span class="accent">votre interlocuteur dans le Nord</span></h2>
+        <p class="muted">{marque} est une entreprise privée, sans lien avec l'administration. Vous êtes rappelé(e) par {quiRappelle}.</p>
+      </div>
+      <dl class="carte-id">
+        <p class="carte-id__titre">Carte d'identité</p>
+        <div><dt>Raison sociale</dt><dd><Text value={e.raison_sociale} label="raison sociale" /></dd></div>
+        <div><dt>SIRET</dt><dd><Text value={e.siret} label="SIRET" /></dd></div>
+        <div><dt>Adresse</dt><dd><Text value={e.adresse} label="adresse" /></dd></div>
+        <div><dt>Installateur</dt><dd>{p.length ? p.map((x) => <span class="carte-id__ligne">{x.nom}{x.rge && ` · RGE n° ${x.rge}`}</span>) : <Todo label="partenaire RGE" />}</dd></div>
+        <div><dt>Secteur</dt><dd>Nord (59)</dd></div>
+      </dl>
+    </div>
+    <div class="grid grid--4 eng">
+      {engagements.map((x) => (
+        <article class="card"><span class="icone"><Icon name={x.icone} /></span><h3>{x.t}</h3><p>{x.d}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .ident { display: grid; gap: 28px; align-items: center; margin-bottom: 40px; }
+  .ident h2 { margin: 14px 0 12px; }
+  .carte-id { margin: 0; padding: 22px; border-radius: 20px; background: var(--nuit); color: #cfe3da; box-shadow: var(--ombre-forte); }
+  .carte-id__titre { margin: 0 0 12px; color: #fff; font-weight: 750; font-size: 1.1rem; }
+  .carte-id div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.92rem; }
+  .carte-id dt { color: #8fb3a3; }
+  .carte-id dd { margin: 0; color: #fff; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .carte-id__ligne { display: block; }
+  .eng h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+  .eng p { margin: 0; color: var(--gris); font-size: 0.95rem; }
+  @media (min-width: 900px) { .ident { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
+</style>

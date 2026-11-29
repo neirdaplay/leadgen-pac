@@ -10,11 +10,12 @@ const { title, description, noindex = false } = Astro.props;
 ---
 <Base title={`${title} | ${marque}`} description={description} noindex={noindex}>
   <header class="phdr"><div class="container"><Logo /></div></header>
-  <main id="contenu" class="section"><div class="container prose"><slot /></div></main>
+  <main id="contenu" class="section page"><div class="container prose"><slot /></div></main>
   <FranceRenov />
   <Footer />
 </Base>
 <style>
-  .phdr { background: var(--c-surface); border-bottom: 1px solid var(--c-border); padding: 14px 0; }
-  main :global(.todo) { font-size: 0.95em; }
+  .phdr { background: var(--nuit); padding: 12px 0; }
+  .page { padding-top: 48px; }
+  .page :global(h1) { font-size: clamp(1.8rem, 5vw, 2.6rem); }
 </style>

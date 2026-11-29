@@ -1,0 +1,23 @@
+---
+/** « Est-ce pour vous ? » : les conditions, pour que seuls les bons profils remplissent le formulaire. */
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import Tete from './Tete.astro';
+interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['pourVous']> }
+const { data } = Astro.props;
+---
+<section class="section section--soft">
+  <div class="container">
+    <Tete pastille="Est-ce pour vous ?" titre={data.titre} texte={data.texte} />
+    <div class="grid grid--3">
+      {data.conditions.map((c) => (
+        <article class="pv"><span class="icone"><Icon name={c.icone} /></span><div><h3>{c.titre}</h3><p>{c.texte}</p></div></article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .pv { display: flex; gap: 14px; padding: 20px; border-radius: var(--rayon); background: var(--vert-clair); border: 1px solid var(--vert-trait); }
+  .pv h3 { margin: 6px 0 6px; font-size: 1.05rem; }
+  .pv p { margin: 0; color: var(--texte); font-size: 0.95rem; }
+</style>

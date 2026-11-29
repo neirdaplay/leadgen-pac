@@ -1,0 +1,11 @@
+---
+/** En-tête de section : pastille, titre (« *texte* » en vert), sous-titre. */
+interface Props { pastille: string; titre: string; texte?: string | undefined }
+const { pastille, titre, texte } = Astro.props;
+const parts = titre.split(/(\*[^*]+\*)/).filter(Boolean);
+---
+<div class="section__tete">
+  <span class="pastille">{pastille}</span>
+  <h2>{parts.map((p) => (p.startsWith('*') ? <span class="accent">{p.slice(1, -1)}</span> : p))}</h2>
+  {texte && <p>{texte}</p>}
+</div>

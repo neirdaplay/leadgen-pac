@@ -2,6 +2,24 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ContactStep, FormFlow, OptionalStep, PostalStep, Step } from '../forms/types.ts';
 import { track, trackingParams } from '../lib/client/track.ts';
+import { ICONS, OPTION_ICONS } from '../lib/icons.ts';
+
+function Ico({ name, size = 26 }: { name: keyof typeof ICONS; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: ICONS[name] }}
+    />
+  );
+}
 
 interface Props {
   flow: FormFlow;
@@ -135,12 +153,8 @@ export default function LeadForm(props: Props) {
 
   return (
     <div class="lf" id="demande">
-      <div class="lf__top">
-        {(index > 0 || exit) && (
-          <button type="button" class="lf__back" onClick={back}>
-            ← Retour
-          </button>
-        )}
+      <div class="lf__head">
+        <p class="lf__tag">Gratuit &amp; sans engagement</p>
         <div
           class="lf__bar"
           role="progressbar"
@@ -151,11 +165,16 @@ export default function LeadForm(props: Props) {
         >
           <span ref={barRef} />
         </div>
-        <span class="lf__count" aria-hidden="true">
-          {Math.min(index + 1, steps.length)}/{steps.length}
-        </span>
+        <p class="lf__count">
+          Étape {Math.min(index + 1, steps.length)} sur {steps.length}
+        </p>
       </div>
-
+      <div class="lf__body">
+      {(index > 0 || exit) && (
+        <button type="button" class="lf__back" onClick={back}>
+          ← Retour
+        </button>
+      )}
       {exit ? (
         <ExitScreen flow={flow} exitId={exit} headingRef={headingRef} />
       ) : step.type === 'choice' ? (
@@ -165,19 +184,28 @@ export default function LeadForm(props: Props) {
               {step.question}
             </h2>
           </legend>
-          <div class="lf__choices">
-            {step.options.map((o) => (
-              <button
-                type="button"
-                class={`lf__choice${answers[step.id] === o.value ? ' is-selected' : ''}`}
-                aria-pressed={answers[step.id] === o.value}
-                onClick={() => choose(step.id, o.value, o.exit)}
-              >
-                {o.label}
-              </button>
-            ))}
+          <div class={`lf__choices lf__choices--${step.options.length}`}>
+            {step.options.map((o) => {
+              const icon = OPTION_ICONS[o.value];
+              return (
+                <button
+                  type="button"
+                  class={`lf__choice${answers[step.id] === o.value ? ' is-selected' : ''}`}
+                  aria-pressed={answers[step.id] === o.value}
+                  onClick={() => choose(step.id, o.value, o.exit)}
+                >
+                  {icon && (
+                    <span class="lf__ico">
+                      <Ico name={icon} />
+                    </span>
+                  )}
+                  <span class="lf__label">{o.label}</span>
+                  <span class="lf__radio" aria-hidden="true" />
+                </button>
+              );
+            })}
           </div>
-          {index === 0 && <p class="lf__rassure">Gratuit · sans engagement · 45 secondes</p>}
+          {index === 0 && <p class="lf__rassure">45 secondes · Vos réponses servent uniquement à préparer le rappel</p>}
         </fieldset>
       ) : step.type === 'postal' ? (
         <PostalScreen
@@ -223,6 +251,7 @@ export default function LeadForm(props: Props) {
           record={record}
         />
       )}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,33 @@
+---
+/** Les aides, sans promesse : chaque carte dit « sous conditions ». */
+import Icon from '../Icon.astro';
+import Tete from './Tete.astro';
+const aides = [
+  { icone: 'house', titre: "MaPrimeRénov'", texte: 'Aide publique gérée par l’Anah. Son montant dépend des revenus et de la composition du foyer.' },
+  { icone: 'bolt', titre: 'Prime CEE « Coup de pouce »', texte: 'Versée par les fournisseurs d’énergie (certificats d’économies d’énergie), notamment pour remplacer une chaudière fioul ou gaz.' },
+  { icone: 'euro', titre: 'TVA à 5,5 %', texte: 'Taux réduit sur l’équipement et la pose, pour un logement achevé depuis plus de 2 ans.' },
+  { icone: 'file', titre: 'Éco-prêt à taux zéro', texte: 'Prêt sans intérêts pour financer le reste à charge, accordé par les banques partenaires.' },
+] as const;
+---
+<section class="section section--soft">
+  <div class="container">
+    <Tete pastille="Vos aides, sans mauvaise surprise" titre="On ne parle que des *aides réelles*" texte="Selon votre situation, plusieurs aides peuvent se cumuler. Nous vérifions avec vous celles auxquelles vous avez droit, sans rien promettre avant l'étude." />
+    <div class="grid grid--4">
+      {aides.map((a) => (
+        <article class="card aide">
+          <span class="icone"><Icon name={a.icone} /></span>
+          <h3>{a.titre}</h3>
+          <p>{a.texte}</p>
+          <p class="aide__cond">Sous conditions</p>
+        </article>
+      ))}
+    </div>
+    <p class="small muted aides__pied">Les règles et montants des aides évoluent. Informations officielles et gratuites : <a href="https://www.france-renov.gouv.fr" rel="noopener" target="_blank">france-renov.gouv.fr</a>.</p>
+  </div>
+</section>
+<style>
+  .aide h3 { margin: 14px 0 8px; }
+  .aide p { color: var(--gris); font-size: 0.95rem; }
+  .aide__cond { margin: 0; font-size: 0.78rem !important; font-weight: 750; color: var(--vert-fonce) !important; text-transform: uppercase; letter-spacing: 0.05em; }
+  .aides__pied { text-align: center; margin: 24px 0 0; }
+</style>

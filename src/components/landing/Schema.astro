@@ -1,0 +1,54 @@
+---
+/** Schéma « comment ça marche » : unité extérieure → module → vos radiateurs. */
+import Tete from './Tete.astro';
+---
+<section class="section">
+  <div class="container">
+    <Tete pastille="Comment ça marche" titre="La chaleur de l'air, *dans vos radiateurs*" texte="Une pompe à chaleur air/eau ne brûle rien : elle capte les calories de l'air extérieur et les transmet à l'eau de votre circuit de chauffage." />
+    <div class="schema">
+      <figure class="schema__fig">
+        <svg viewBox="0 0 520 300" role="img" aria-labelledby="schema-titre">
+          <title id="schema-titre">Schéma : l'unité extérieure capte l'air, le module chauffe l'eau, les radiateurs diffusent la chaleur</title>
+          <rect x="0" y="0" width="520" height="300" rx="18" fill="#e8f7ef"/>
+          <rect x="0" y="262" width="520" height="38" fill="#cfeadb"/>
+          <path d="M150 120 300 40l150 80" fill="#0f1e2e"/>
+          <rect x="170" y="118" width="260" height="144" fill="#fff" stroke="#0f1e2e" stroke-width="3"/>
+          <rect x="196" y="140" width="44" height="34" fill="#e2e8f0" stroke="#0f1e2e" stroke-width="2"/>
+          <g stroke="#e15d2b" stroke-width="3" fill="#fbe3d8">
+            <rect x="320" y="150" width="70" height="34" rx="4"/><rect x="320" y="206" width="70" height="34" rx="4"/>
+          </g>
+          <g stroke="#e15d2b" stroke-width="2"><path d="M332 150v34M344 150v34M356 150v34M368 150v34M380 150v34M332 206v34M344 206v34M356 206v34M368 206v34M380 206v34"/></g>
+          <rect x="230" y="200" width="40" height="56" rx="4" fill="#fff" stroke="#0f1e2e" stroke-width="2.5"/>
+          <rect x="240" y="212" width="20" height="10" rx="2" fill="#10b96a"/>
+          <rect x="40" y="196" width="80" height="60" rx="6" fill="#fff" stroke="#0f1e2e" stroke-width="2.5"/>
+          <circle cx="80" cy="226" r="20" fill="none" stroke="#0f1e2e" stroke-width="2.5"/>
+          <path d="M80 206v40M60 226h40" stroke="#0f1e2e" stroke-width="2"/>
+          <g stroke="#10b96a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M6 212h24M10 226h20M6 240h24"/></g>
+          <path d="M120 214h110" stroke="#e15d2b" stroke-width="4"/>
+          <path d="M120 238h110" stroke="#4a90c2" stroke-width="4" stroke-dasharray="7 6"/>
+          <path d="M270 214h30v-47h20M270 238h40v-15h10" stroke="#e15d2b" stroke-width="4" fill="none"/>
+          <g fill="#0b7a4b"><circle cx="80" cy="176" r="15"/><circle cx="250" cy="182" r="15"/><circle cx="410" cy="132" r="15"/></g>
+          <g fill="#fff" font-family="inherit" font-weight="700" font-size="16" text-anchor="middle"><text x="80" y="182">1</text><text x="250" y="188">2</text><text x="410" y="138">3</text></g>
+        </svg>
+        <figcaption class="small muted">Schéma simplifié. Trait plein : eau chaude ; pointillés : retour. L'installation réelle dépend de votre maison.</figcaption>
+      </figure>
+      <ol class="schema__etapes">
+        <li><span class="schema__n">1</span><div><h3>L'unité extérieure capte l'air</h3><p>Elle récupère les calories présentes dans l'air, même quand il fait froid.</p></div></li>
+        <li><span class="schema__n">2</span><div><h3>Le module chauffe l'eau</h3><p>Cette énergie est transmise à l'eau de votre circuit de chauffage, à la place de la chaudière.</p></div></li>
+        <li><span class="schema__n">3</span><div><h3>Vos radiateurs diffusent la chaleur</h3><p>L'eau circule dans les mêmes tuyaux et les mêmes radiateurs, puis revient se réchauffer.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .schema { display: grid; gap: 28px; align-items: center; }
+  .schema__fig { margin: 0; }
+  .schema__fig svg { width: 100%; height: auto; display: block; }
+  .schema__fig figcaption { margin-top: 8px; text-align: center; }
+  .schema__etapes { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .schema__etapes li { display: flex; gap: 14px; }
+  .schema__etapes h3 { margin: 4px 0 4px; }
+  .schema__etapes p { margin: 0; color: var(--gris); }
+  .schema__n { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--vert-fonce); color: #fff; font-weight: 750; }
+  @media (min-width: 900px) { .schema { grid-template-columns: 1.2fr 1fr; gap: 48px; } }
+</style>

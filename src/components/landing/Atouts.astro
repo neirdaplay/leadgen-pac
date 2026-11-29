@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import Tete from './Tete.astro';
+interface Props { data: NonNullable<CollectionEntry<'landings'>['data']['atouts']> }
+const { data } = Astro.props;
+---
+<section class="section">
+  <div class="container">
+    <Tete pastille="Pourquoi une pompe à chaleur" titre={data.titre} texte={data.texte} />
+    <div class="grid grid--2 atouts">
+      {data.cartes.map((c) => (
+        <article class="card atout">
+          <div class="atout__tete"><span class="icone"><Icon name={c.icone} /></span><h3>{c.titre}</h3>{c.badge && <span class="atout__badge">{c.badge}</span>}</div>
+          <p>{c.texte}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .atouts { max-width: 960px; margin: 0 auto; }
+  .atout__tete { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .atout__tete h3 { margin: 0; flex: 1; min-width: 140px; }
+  .atout__badge { padding: 3px 10px; border-radius: 999px; background: var(--vert-fonce); color: #fff; font-size: 0.75rem; font-weight: 700; }
+  .atout p { margin: 0; color: var(--gris); }
+</style>

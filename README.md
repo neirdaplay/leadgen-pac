@@ -19,7 +19,9 @@ Le cahier des charges complet est dans [`docs/BRIEF.md`](docs/BRIEF.md).
 
 Tout ce qui décrit l'entreprise est dans **`src/config/site.ts`** : marque, éditeur (mentions légales), qui rappelle le prospect, partenaires, téléphone, zone, offres, prix, preuves.
 
-Un champ vide s'affiche sur le site en **« ⚠ À COMPLÉTER »** : rien n'est inventé. Pour lister ce qui manque :
+Un champ vide s'affiche sur le site en **« ⚠ À COMPLÉTER »** : rien n'est inventé. Les blocs de preuves (note d'avis, chiffres clés, avis, photos de chantiers, certifications) restent masqués ou remplacés par des repères vrais par construction tant qu'ils ne sont pas remplis avec des données réelles et sourcées.
+
+La photo du haut de page (`public/img/hero-pac-*.webp`) est une photo libre d'Unsplash : remplacez-la de préférence par une vraie photo de chantier (champ `photo_hero`). Pour lister ce qui manque :
 
 ```bash
 npm run config:check
@@ -70,8 +72,8 @@ Sans la CLI, `npm run dev` lance Astro seul (la base locale de Netlify démarre 
 1. Dupliquer un fichier de `src/content/landings/pac/`, par exemple `radiateurs.json` → `fioul.json`.
 2. Changer `slug` (l'URL : `pac/fioul` → `/pac/fioul`), `nom`, `title`, `h1`, `sousTitre`, `puces`, `faq`…
 3. Le `h1`, la première puce et le `title` reprennent les mots des annonces du groupe (meilleur niveau de qualité Google, clic moins cher).
-4. `{ville}` dans le `h1` devient « dans le Nord » (puis le nom de la commune, à l'étape 2).
-5. `sections` choisit les blocs et leur ordre : `preuves`, `avantApres`, `solutions`, `aides`, `exempleDevis`, `prix`, `etapes`, `realisations`, `avis`, `faq`, `ctaFinal`.
+4. `{ville}` dans le `h1` devient « dans le Nord » (puis le nom de la commune, à l'étape 2). Le texte entre astérisques (`*sur vos radiateurs*`) s'affiche en vert.
+5. `sections` choisit les blocs et leur ordre : `schema`, `avantApres`, `atouts`, `pourVous`, `solutions`, `aides`, `exempleDevis`, `prix`, `etapes`, `realisations`, `avis`, `identite`, `faq`, `ctaFinal`. Dans les titres, `*texte*` s'affiche en vert.
 6. `enabled: false` désactive la page ; `noindex: true` (par défaut) la garde hors de Google.
 
 Aucun code à modifier : la page est générée au prochain build. Le schéma des champs est dans `src/content.config.ts`.

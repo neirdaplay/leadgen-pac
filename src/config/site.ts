@@ -108,6 +108,19 @@ export const site = {
     note_globale: null as { note: number; nombre: number; source: string } | null,
     /** Seulement celles du partenaire réel, avec son accord. ex. « RGE QualiPAC ». */
     certifications: [] as string[],
+    /**
+     * Chiffres clés réels de l'entreprise ou du partenaire, affichés dans le haut de page.
+     * ex. { valeur: '+250', libelle: 'pompes à chaleur posées dans le Nord', source: 'registre chantiers 2024-2026' }.
+     * Vide → on affiche à la place des repères vrais par construction (45 s, 0 €, etc.).
+     */
+    chiffres: [] as { valeur: string; libelle: string; source: string }[],
+  },
+
+  /** Photo d'ambiance du haut de page (remplaçable par une vraie photo de chantier). */
+  photo_hero: {
+    mobile: '/img/hero-pac-800.webp',
+    desktop: '/img/hero-pac-1600.webp',
+    credit: 'Photo : alpha innotec, Unsplash',
   },
 
   notifications: {

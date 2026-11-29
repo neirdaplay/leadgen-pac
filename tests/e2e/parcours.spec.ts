@@ -47,10 +47,10 @@ test('la première question est visible sans faire défiler', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Une pompe à chaleur sur vos radiateurs existants dans le Nord');
   const btn = page.getByRole('button', { name: 'Propriétaire' });
   await expect(btn).toBeInViewport();
-  await expect(page.getByText('Gratuit · sans engagement · 45 secondes').first()).toBeVisible();
+  await expect(page.locator('#demande').getByText('Gratuit & sans engagement')).toBeVisible();
   // Bloc France Rénov' obligatoire et mention « entreprise privée ».
   await expect(page.getByText('Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet')).toBeVisible();
-  await expect(page.getByText("est une entreprise privée, sans lien avec l'administration")).toBeVisible();
+  await expect(page.locator('.ftr').getByText("est une entreprise privée, sans lien avec l'administration")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
 });
 
