@@ -134,6 +134,22 @@ export const site = {
       hauteur: 585,
       autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si l'installateur partenaire détient cette qualification (n° à indiquer dans partenaires_destinataires).",
     },
+    {
+      type: 'certification',
+      nom: 'RGE Qualibat Efficacité énergétique ENR',
+      src: '/logos/rge-qualibat.webp',
+      largeur: 430,
+      hauteur: 625,
+      autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si l'installateur partenaire détient cette qualification.",
+    },
+    {
+      type: 'partenaire',
+      nom: "CEE – Les certificats d'économies d'énergie",
+      src: '/logos/cee.webp',
+      largeur: 518,
+      hauteur: 208,
+      autorisation: "Fourni par l'éditeur le 29/11/2026. À n'afficher que si le partenaire est signataire d'une offre CEE (convention avec un fournisseur d'énergie).",
+    },
   ] as {
     type: 'certification' | 'marque' | 'partenaire' | 'aide';
     nom: string;

@@ -19,6 +19,8 @@ Le cahier des charges complet est dans [`docs/BRIEF.md`](docs/BRIEF.md).
 
 Nom proposé : **Nord Devis Énergie** (nom neutre, sans « aides » ni code de l'État). Logo : `src/components/Logo.astro`, favicon : `public/favicon.svg`. Le nom se change dans `src/config/site.ts` (`marque`) ; vérifiez la disponibilité du nom (INPI) et du domaine avant de le déposer.
 
+**Mascotte** : Calo, une petite pompe à chaleur souriante (`src/components/Mascotte.astro`), dans le haut de page, la section « étude » et la page merci.
+
 ## 1. Remplir la CONFIG
 
 Tout ce qui décrit l'entreprise est dans **`src/config/site.ts`** : marque, éditeur (mentions légales), qui rappelle le prospect, partenaires, téléphone, zone, offres, prix, preuves.

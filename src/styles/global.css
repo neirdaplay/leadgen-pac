@@ -21,7 +21,14 @@
   --texte: #334155;
   --gris: #556275;
   --fond: #f5f8f6;
-  --nuit: #0a1512;
+  --nuit: #0d1a16;
+  /* Thème « à la Oméo », en vert */
+  --creme: #f3faf6;
+  --creme-2: #e9f6ef;
+  --grad: linear-gradient(135deg, #22c55e 0%, #0e9f5c 45%, #0b7a4b 100%);
+  --grad-fonce: linear-gradient(135deg, #12924f 0%, #0b7a4b 55%, #075f3c 100%);
+  --grad-texte: linear-gradient(100deg, #16a34a 0%, #0b7a4b 100%);
+  --ombre-douce: 0 1px 2px rgb(11 122 75 / 0.05), 0 14px 34px rgb(11 122 75 / 0.1);
   --blanc: #ffffff;
   --bord: #e2e8f0;
   --jaune: #fbbf24;
@@ -89,10 +96,10 @@ h1,
 h2,
 h3 {
   color: var(--encre);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   margin: 0 0 0.5em;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 h1 {
@@ -132,7 +139,11 @@ a {
 }
 
 .accent {
-  color: var(--vert-titre);
+  color: var(--vert-fonce);
+  background: var(--grad-texte);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ---------- Boutons ---------- */
@@ -160,13 +171,13 @@ a {
 }
 
 .btn--primary {
-  background: var(--vert-fonce);
+  background: var(--grad-fonce);
   color: #fff;
-  box-shadow: 0 8px 20px rgb(11 122 75 / 0.3);
+  box-shadow: 0 10px 24px rgb(11 122 75 / 0.32);
 }
 
 .btn--primary:hover {
-  background: var(--vert-tres-fonce);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -202,11 +213,43 @@ a {
 }
 
 .section--soft {
-  background: var(--fond);
+  position: relative;
+  background: var(--creme);
+  overflow: hidden;
+}
+
+/* Halos flous en fond de section, comme Oméo */
+.section--soft::before,
+.section--soft::after {
+  content: '';
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.section--soft::before {
+  background: #a7f3d0;
+  top: -160px;
+  left: -160px;
+}
+
+.section--soft::after {
+  background: #bbf7d0;
+  bottom: -200px;
+  right: -140px;
+}
+
+.section--soft > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section--nuit {
-  background: var(--nuit);
+  background: radial-gradient(circle at 85% 0%, #1b3a30 0%, var(--nuit) 55%);
   color: #cfe3da;
 }
 
@@ -223,9 +266,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 14px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--vert-clair);
+  background: #fff;
+  border: 1px solid var(--vert-trait);
   color: var(--vert-fonce);
   font-size: 0.8rem;
   font-weight: 700;
@@ -242,8 +286,15 @@ a {
 }
 
 .section--nuit .pastille {
-  background: rgb(31 210 126 / 0.14);
+  background: rgb(31 210 126 / 0.1);
+  border-color: rgb(31 210 126 / 0.4);
   color: var(--vert-vif);
+}
+
+.section--nuit .accent {
+  background: linear-gradient(100deg, #4ade80 0%, #1fd27e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .section__tete {
@@ -314,21 +365,22 @@ a {
 
 .card {
   background: var(--blanc);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon);
+  border: 1px solid #e3efe8;
+  border-radius: 20px;
   padding: 22px;
-  box-shadow: var(--ombre);
+  box-shadow: var(--ombre-douce);
 }
 
 .icone {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--vert-clair);
-  color: var(--vert-fonce);
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--grad);
+  color: #fff;
   flex: none;
+  box-shadow: 0 6px 14px rgb(11 122 75 / 0.25);
 }
 
 .icone svg {
