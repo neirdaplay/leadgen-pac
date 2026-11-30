@@ -49,7 +49,8 @@ test('le haut de page présente l’offre et le bouton mène au formulaire', asy
   await expect(cta).toBeInViewport();
   await cta.click();
   await expect(page.getByRole('button', { name: 'Propriétaire' })).toBeInViewport();
-  await expect(page.locator('#demande').getByText('Gratuit et sans engagement · environ 45 secondes')).toBeVisible();
+  await expect(page.locator('#demande').getByText('Gratuit et sans engagement · 4 étapes rapides')).toBeVisible();
+  await expect(page.locator('#demande .lf__count')).toHaveText('Étape 1 sur 4');
   // Bloc France Rénov' obligatoire et mention « entreprise privée ».
   await expect(page.getByText('Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet')).toBeVisible();
   await expect(page.locator('.ftr').getByText("est une entreprise privée, sans lien avec l'administration")).toBeVisible();
