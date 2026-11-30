@@ -173,20 +173,29 @@ export const site = {
    * ex. { valeur: '35 dB(A)', libelle: 'à 5 mètres, selon la fiche technique' }
    */
   produit_exemple: {
-    nom: null as string | null,
-    description: null as string | null,
+    nom: 'Panasonic Aquarea Haute Performance' as string | null,
+    description:
+      "pompe à chaleur air/eau bibloc (génération K, fluide R32) pour le chauffage et l'eau chaude sanitaire. Elle garde une eau à 60 °C même par −10 °C dehors : adaptée aux radiateurs des maisons du Nord." as
+        | string
+        | null,
     /*
-     * ATTENTION : valeurs fournies par l'éditeur le 29/11/2026 (reprises d'une fiche de modèle concurrent).
-     * Elles doivent correspondre au modèle réellement posé (`nom`) : à vérifier sur sa fiche technique.
+     * Source : fiche officielle Panasonic « Aquarea Haute Performance Bi-bloc Génération K · R32 »
+     * (A2W_LeafletAquareaHPKBB4P_FR_202307, panasonicproclub.com), lue le 30/11/2026.
+     * À revoir si le partenaire pose une autre génération ou la version monobloc / All in One.
      */
     caracteristiques: [
-      { valeur: '34 dB(A)', libelle: 'à 5 mètres, pour les modèles 9 et 12 kW. Le niveau sonore d’une chambre à coucher.' },
-      { valeur: '65 °C', libelle: 'maintenus dans les radiateurs par −15 °C extérieur, avec l’appoint électrique.' },
-      { valeur: 'A+++', libelle: 'classe énergétique à 35 °C. Fluide R32.' },
-      { valeur: 'Jusqu’à 10 ans', libelle: 'de garantie sous conditions, avec 5 ans sur le compresseur, l’échangeur et le ballon.' },
+      { valeur: '34 dB(A)', libelle: 'à 5 mètres pour le modèle 5 kW (pression sonore). Le calme d’une chambre à coucher.' },
+      { valeur: '60 °C', libelle: 'd’eau en sortie, maintenus même par −10 °C dehors : de quoi chauffer vos radiateurs.' },
+      { valeur: '−20 °C', libelle: 'chauffage assuré jusqu’à −20 °C extérieur (−25 °C selon la puissance du modèle).' },
+      { valeur: 'A++', libelle: 'classe énergétique pour les radiateurs (eau à 55 °C), A+++ en plancher chauffant (35 °C).' },
+      { valeur: '5 ans', libelle: 'de garantie Panasonic sur le compresseur.' },
     ] as { valeur: string; libelle: string }[],
-    /** Photo d'illustration (Unsplash) : à remplacer par la photo du modèle réellement posé. */
+    /**
+     * Photo tirée de la fiche Panasonic. Usage réservé aux revendeurs / installateurs Panasonic :
+     * le partenaire doit être installateur Panasonic (Pro Club). À remplacer par une photo de chantier réelle.
+     */
     photo: '/img/pac-produit.webp',
+    photo_credit: 'Photo : Panasonic',
   },
 
   /**

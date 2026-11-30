@@ -11,7 +11,7 @@ const eur = (n: number) => n.toLocaleString('fr-FR', { style: 'currency', curren
 const complet = d.fourniture_pose !== null && d.prime_cee !== null && d.maprimerenov !== null;
 const lignes = [
   { l: 'Fourniture et pose', s: 'Pompe à chaleur, raccordement, mise en service', v: d.fourniture_pose !== null ? eur(d.fourniture_pose) : 'selon l’étude' },
-  { l: 'Prime CEE', s: 'Certificats d’économies d’énergie', v: d.prime_cee !== null ? `− ${eur(d.prime_cee)}` : o.prime_cee_deduite_du_devis ? 'déduite du devis' : 'selon votre situation' },
+  { l: 'Prime CEE', s: 'Pour tous les foyers, quels que soient les revenus. Le montant dépend du chauffage remplacé et du logement.', v: d.prime_cee !== null ? `− ${eur(d.prime_cee)}` : o.prime_cee_deduite_du_devis ? 'déduite du devis' : 'ouverte à tous' },
   { l: "MaPrimeRénov'", s: 'Selon vos revenus et votre foyer', v: d.maprimerenov !== null ? `− ${eur(d.maprimerenov)}` : 'selon vos revenus' },
   ...(o.visite_technique_offerte ? [{ l: 'Visite technique', s: 'Chez vous, avant le devis', v: 'offerte' }] : []),
 ];
@@ -47,12 +47,19 @@ const reste = complet ? eur(d.fourniture_pose! - d.prime_cee! - d.maprimerenov!)
   .devis__photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .devis__carte { background: #fff; border: 1px solid var(--bord); border-radius: 20px; box-shadow: var(--ombre-forte); padding: 22px; }
   .devis__titre { margin: 0 0 8px; font-weight: 750; color: var(--encre); }
-  .devis__ligne { display: flex; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--bord); }
+  .devis__ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--bord); }
+  .devis__ligne > div:first-child { flex: 1 1 auto; min-width: 0; }
+  /* Montant en haut à droite, description sur toute la largeur en dessous */
+  .devis__ligne:not(.devis__ligne--total) { position: relative; display: block; }
+  .devis__ligne:not(.devis__ligne--total) span { padding-right: 46%; }
+  .devis__ligne:not(.devis__ligne--total) .devis__val { position: absolute; top: 14px; right: 0; max-width: 45%; }
+  .devis__ligne small { margin-top: 2px; }
   .devis__ligne span { display: block; font-weight: 600; color: var(--encre); }
-  .devis__ligne small { color: var(--gris); font-size: 0.82rem; }
-  .devis__val { font-weight: 700; color: var(--vert-fonce); text-align: right; white-space: nowrap; }
+  .devis__ligne small { display: block; color: var(--gris); font-size: 0.82rem; line-height: 1.45; }
+  .devis__val { flex: none; max-width: 48%; font-weight: 700; color: var(--vert-fonce); text-align: right; }
   .devis__ligne--total { border-bottom: 0; background: var(--vert-clair); margin: 6px -22px 0; padding: 16px 22px; }
   .devis__ligne--total span, .devis__ligne--total .devis__val { font-size: 1.1rem; color: var(--encre); }
+  .devis__ligne--total .devis__val { max-width: 52%; }
   .devis__note { margin: 12px 0 0; font-size: 0.82rem; color: var(--gris); }
   @media (min-width: 900px) { .devis { grid-template-columns: 1fr 1fr; gap: 56px; } }
 </style>
