@@ -19,7 +19,6 @@ const VILLE_DEFAUT = 'dans le Nord';
 const parts = h1.split(/(\*[^*]+\*)/).filter(Boolean).map((p) => ({ accent: p.startsWith('*'), text: p.replace(/^\*|\*$/g, '') }));
 const note = site.preuves.note_globale;
 const o = site.offres_vraies;
-const certif = site.logos.find((l) => l.type === 'certification');
 const badges = [
   ...(o.etude_gratuite_domicile ? ['Étude à domicile gratuite'] : []),
   'Sans engagement',
@@ -55,7 +54,7 @@ const badges = [
         </h1>
         <p class="hero__sous">{sousTitre}</p>
         <div class="hero__actions">
-          <a class="btn btn--primary hero__cta" href="#demande" data-track="click_cta">Je fais ma demande gratuite</a>
+          <a class="btn btn--primary hero__cta" href="#demande" data-track="click_cta">{o.etude_gratuite_domicile ? 'Je demande mon étude à domicile gratuite' : 'Je fais ma demande gratuite'}</a>
           {tel && <a class="hero__tel" href={tel} data-track="click_call"><Icon name="phone" size={18} /> J'appelle directement</a>}
         </div>
       </div>
@@ -73,10 +72,12 @@ const badges = [
         ) : (
           <figcaption class="sticker sticker--g"><span>{site.promo.label}</span><strong>{site.promo.valeur}</strong></figcaption>
         )}
-        {note ? (
-          <p class="sticker sticker--d"><span class="etoiles" aria-hidden="true">★★★★★</span><strong>{note.note.toLocaleString('fr-FR')}/5</strong><small>{note.nombre} avis {note.source}</small></p>
-        ) : certif && (
-          <p class="sticker sticker--d sticker--logo"><img src={certif.src} alt={certif.nom} width={certif.largeur} height={certif.hauteur} /></p>
+        {note && (
+          <p class="sticker sticker--d sticker--note">
+            <span class="etoiles" aria-hidden="true">★★★★★</span>
+            <strong>{note.note.toLocaleString('fr-FR')}/5</strong>
+            <small>{note.nombre ? `${note.nombre} avis ${note.source}` : `Avis ${note.source}`}</small>
+          </p>
         )}
       </figure>
     </div>
@@ -110,7 +111,7 @@ const badges = [
   h1 { font-size: clamp(2.2rem, 9vw, 4.2rem); line-height: 1; letter-spacing: -0.05em; margin: 0 0 16px; font-weight: 800; }
   .hero__sous { color: var(--gris); font-size: 1.12rem; max-width: 560px; margin: 0 0 24px; }
   .hero__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .hero__cta { min-height: 56px; padding: 14px 26px; }
+  .hero__cta { min-height: 56px; padding: 14px 26px; text-align: center; max-width: 100%; }
   .hero__tel { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; color: var(--encre); font-weight: 700; text-decoration: none; }
   .hero__visuel { position: relative; margin: 0 8px; padding: 30px 0 10px; order: -1; }
   .hero__cadre { position: relative; border-radius: 28px; padding: 12px; background: #fff; box-shadow: 0 30px 70px rgb(11 122 75 / 0.16); border: 1px dashed #cde8d9; }
@@ -121,9 +122,10 @@ const badges = [
   .sticker--g span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vert-fonce); }
   .sticker--g strong { font-size: clamp(1.15rem, 4.6vw, 1.5rem); letter-spacing: -0.02em; background: var(--grad-texte); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--vert-fonce); }
   .sticker--d { top: 8px; right: -6px; transform: rotate(3deg); padding: 10px 14px; display: grid; text-align: center; }
-  .sticker--d .etoiles { color: var(--jaune); font-size: 0.75rem; }
-  .sticker--d small { font-size: 0.7rem; color: var(--gris); }
-  .sticker--logo img { display: block; height: 52px; width: auto; }
+  .sticker--note { padding: 10px 16px 12px; gap: 2px; justify-items: center; line-height: 1.1; }
+  .sticker--note .etoiles { color: #f5b301; font-size: 0.95rem; letter-spacing: 1px; }
+  .sticker--note strong { font-size: 1.5rem; color: var(--encre); letter-spacing: -0.02em; }
+  .sticker--note small { font-size: 0.72rem; font-weight: 600; color: var(--gris); }
   .badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .badges li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #fff; border: 1px solid #dcefe4; font-size: 0.88rem; font-weight: 650; color: var(--encre); }
   .badges__coche { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--grad); color: #fff; }

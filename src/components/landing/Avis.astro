@@ -8,7 +8,7 @@ const note = site.preuves.note_globale;
 {avis.length > 0 && (
   <section class="section section--soft">
     <div class="container">
-      <Tete pastille={note ? `${note.note.toLocaleString('fr-FR')}/5 · ${note.nombre} avis ${note.source}` : 'Avis clients'} titre="Ce qu'en disent *nos clients*" />
+      <Tete pastille={note ? `${note.note.toLocaleString('fr-FR')}/5 · ${note.nombre ? `${note.nombre} avis` : 'avis'} ${note.source}` : 'Avis clients'} titre="Ce qu'en disent *nos clients*" />
       <div class="grid grid--3">
         {avis.map((a) => (
           <blockquote class="card avis">

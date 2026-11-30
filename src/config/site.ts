@@ -76,7 +76,8 @@ export const site = {
 
   /** N'affiche QUE ce qui est vrai. null = pas encore confirmé, donc non affiché. */
   offres_vraies: {
-    etude_gratuite_domicile: null as boolean | null,
+    /** Confirmé par l'éditeur le 30/11/2026 (bouton « Je demande mon étude à domicile gratuite »). */
+    etude_gratuite_domicile: true as boolean | null,
     visite_technique_offerte: null as boolean | null,
     prime_cee_deduite_du_devis: null as boolean | null,
     reprise_ancienne_chaudiere: null as string | null,
@@ -104,8 +105,13 @@ export const site = {
   preuves: {
     photos_chantiers: [] as Photo[],
     avis: [] as Avis[],
-    /** Note moyenne réelle et sa source, ex. { note: 4.8, nombre: 63, source: 'Google' }. */
-    note_globale: null as { note: number; nombre: number; source: string } | null,
+    /**
+     * Note moyenne RÉELLE, affichée en pastille sur la photo du haut de page (« 4,5/5 Avis Google »).
+     * ex. { note: 4.5, nombre: 37, source: 'Google', lien: 'https://g.page/r/…' } : la fiche Google de
+     * l'entreprise ou du partenaire qui rappelle. Une note inventée est une pratique commerciale trompeuse
+     * (amende DGCCRF, suspension Google Ads) : ne la remplir qu'avec la note visible sur la fiche.
+     */
+    note_globale: null as { note: number; nombre?: number; source: string; lien?: string } | null,
     /** Seulement celles du partenaire réel, avec son accord. ex. « RGE QualiPAC ». */
     certifications: [] as string[],
     /**
