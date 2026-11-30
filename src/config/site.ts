@@ -112,6 +112,12 @@ export const site = {
      * (amende DGCCRF, suspension Google Ads) : ne la remplir qu'avec la note visible sur la fiche.
      */
     note_globale: null as { note: number; nombre?: number; source: string; lien?: string } | null,
+    /**
+     * MAQUETTE DE PRÉSENTATION CLIENT (30/11/2026) : note d'exemple affichée tant que `demo` est vrai
+     * et qu'aucune vraie note n'est renseignée. Mettre `demo: false` AVANT toute campagne ou trafic réel.
+     */
+    demo: true,
+    note_demo: { note: 4.5, source: 'Google' } as { note: number; nombre?: number; source: string; lien?: string },
     /** Seulement celles du partenaire réel, avec son accord. ex. « RGE QualiPAC ». */
     certifications: [] as string[],
     /**

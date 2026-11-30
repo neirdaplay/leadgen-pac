@@ -17,7 +17,8 @@ const tel = telHref();
 // « *texte* » dans le H1 = partie en dégradé ; « {ville} » = « dans le Nord », remplacé côté navigateur (étape 2).
 const VILLE_DEFAUT = 'dans le Nord';
 const parts = h1.split(/(\*[^*]+\*)/).filter(Boolean).map((p) => ({ accent: p.startsWith('*'), text: p.replace(/^\*|\*$/g, '') }));
-const note = site.preuves.note_globale;
+// Vraie note si renseignée ; sinon, en mode maquette uniquement, la note d'exemple.
+const note = site.preuves.note_globale ?? (site.preuves.demo ? site.preuves.note_demo : null);
 const o = site.offres_vraies;
 const badges = [
   ...(o.etude_gratuite_domicile ? ['Étude à domicile gratuite'] : []),

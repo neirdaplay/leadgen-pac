@@ -42,6 +42,7 @@ export function manques(): Manque[] {
   const add = (champ: string, vide: boolean, legal = false) => {
     if (vide) out.push({ champ, legal });
   };
+  add("preuves.demo : MODE MAQUETTE, une note Google d'exemple est affichée (passer demo à false avant le trafic réel)", site.preuves.demo, true);
   add('marque', !site.marque, true);
   add('domaine', !site.domaine);
   for (const [k, v] of Object.entries(site.editeur)) add(`editeur.${k}`, !v, true);
