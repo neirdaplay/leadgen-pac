@@ -1,7 +1,6 @@
 ---
 /** Pied de page sombre en colonnes (à la manière d'Oméo). */
 import Logo from './Logo.astro';
-import Text from './Text.astro';
 import { site } from '../config/site.ts';
 import { marque, telHref } from '../lib/config.ts';
 const e = site.editeur;
@@ -14,7 +13,7 @@ const certifs = site.logos.filter((l) => l.type === 'certification' || l.type ==
       <div>
         <Logo />
         <p class="ftr__desc">Pompe à chaleur et isolation dans le Nord : demande de rappel gratuite, étude de votre maison et devis détaillé avec les aides possibles.</p>
-        {tel && <p><a href={tel}>{site.telephone_affiche}</a> · {site.horaires_rappel}</p>}
+        {tel && <p><a href={tel} data-track="click_call">J'appelle directement</a> · {site.horaires_rappel}</p>}
       </div>
       <div>
         <p class="ftr__titre">Nos partenaires</p>
@@ -34,11 +33,9 @@ const certifs = site.logos.filter((l) => l.type === 'certification' || l.type ==
     </div>
     <div class="ftr__legal">
       <p class="ftr__disclaimer"><strong>{marque}</strong> est une entreprise privée, sans lien avec l'administration.</p>
-      <p>
-        Site édité par <Text value={e.raison_sociale} label="raison sociale" />,
-        <Text value={e.forme_capital} label="forme et capital" />, SIRET <Text value={e.siret} label="SIRET" />,
-        <Text value={e.adresse} label="adresse" />.
-      </p>
+      {e.raison_sociale && (
+        <p>Site édité par {[e.raison_sociale, e.forme_capital, e.siret && `SIRET ${e.siret}`, e.adresse].filter(Boolean).join(', ')}.</p>
+      )}
       <p>* Les aides sont soumises à conditions (revenus du foyer, ancienneté et usage du logement, installateur RGE, nature des travaux). Leurs règles et montants évoluent. {site.photo_hero.credit}.</p>
     </div>
   </div>

@@ -1,16 +1,14 @@
 ---
 import Page from '../layouts/Page.astro';
-import Text from '../components/Text.astro';
 import Mascotte from '../components/Mascotte.astro';
 import { site } from '../config/site.ts';
-import { quiRappelle } from '../lib/config.ts';
+import { quiRappelle, majuscule } from '../lib/config.ts';
 ---
 <Page title="Demande reçue" noindex>
   <Mascotte taille={110} uid="calo-merci" />
   <h1>Merci<span id="merci-prenom"></span>, votre demande est bien reçue</h1>
   <p class="lead">
-    {quiRappelle} vous appelle <Text value={site.delai_rappel_promis} label="délai de rappel" />
-    depuis le <Text value={site.telephone_affiche} label="téléphone" />, sur le créneau que vous avez choisi.
+    {majuscule(quiRappelle)} vous appelle{site.delai_rappel_promis && ` ${site.delai_rappel_promis}`}{site.telephone_affiche && ` depuis le ${site.telephone_affiche}`}, sur le créneau que vous avez choisi.
   </p>
   <h2>La suite</h2>
   <ol>

@@ -1,7 +1,6 @@
 ---
-/** Affiche un texte de la CONFIG, ou « ⚠ À COMPLÉTER » s'il manque. */
-import Todo from './Todo.astro';
+/** Affiche un texte de la CONFIG ; rien s'il manque (la liste de ce qui manque est dans /admin). */
 interface Props { value: string | null | undefined; label: string }
-const { value, label } = Astro.props;
+const { value } = Astro.props;
 ---
-{value ? value : <Todo label={label} />}
+{value ? value : null}

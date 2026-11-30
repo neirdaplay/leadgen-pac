@@ -1,6 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Text from '../components/Text.astro';
 import { site } from '../config/site.ts';
 import { marque } from '../lib/config.ts';
 const e = site.editeur;
@@ -9,13 +8,14 @@ const e = site.editeur;
   <h1>Mentions légales</h1>
   <h2>Éditeur du site</h2>
   <p>
-    <Text value={e.raison_sociale} label="raison sociale" /><br />
-    <Text value={e.forme_capital} label="forme et capital" /><br />
-    SIRET : <Text value={e.siret} label="SIRET" /><br />
-    Adresse : <Text value={e.adresse} label="adresse" /><br />
-    Contact : <Text value={e.email_contact} label="email de contact" />
+    {e.raison_sociale ?? marque}
+    {e.forme_capital && <><br />{e.forme_capital}</>}
+    {e.siret && <><br />SIRET : {e.siret}</>}
+    {e.adresse && <><br />Adresse : {e.adresse}</>}
+    {e.email_contact && <><br />Contact : {e.email_contact}</>}
+    {site.telephone_affiche && <><br />Téléphone : {site.telephone_affiche}</>}
   </p>
-  <p>Directeur de la publication : <Text value={e.directeur_publication} label="directeur de la publication" /></p>
+  {e.directeur_publication && <p>Directeur de la publication : {e.directeur_publication}</p>}
   <h2>Hébergement</h2>
   <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. <a href="https://www.netlify.com" rel="noopener">netlify.com</a></p>
   <h2>Nature du service</h2>

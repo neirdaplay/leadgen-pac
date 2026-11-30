@@ -32,7 +32,7 @@ import StickyBar from '../components/StickyBar.astro';
 import LeadForm from '../islands/LeadForm.tsx';
 import { getFlow } from '../forms/index.ts';
 import { consentText } from '../lib/consent.ts';
-import { quiRappelle, marque } from '../lib/config.ts';
+import { quiRappelle, marque, majuscule } from '../lib/config.ts';
 import { zonePatterns } from '../lib/zone.ts';
 import { site } from '../config/site.ts';
 import '../styles/form.css';
@@ -53,7 +53,9 @@ if (!flow) throw new Error(`Formulaire inconnu « ${data.formFlow} » dans la la
 const consent = consentText(flow);
 const landingVersion = createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 10);
 const title = `${data.title} | ${marque}`;
-const tokens = (s: string) => s.replaceAll('{qui_rappelle}', quiRappelle).replaceAll('{marque}', marque);
+// « {qui_rappelle} » en début de réponse (FAQ) prend une majuscule.
+const tokens = (s: string) =>
+  s.replace(/^\{qui_rappelle\}/, majuscule(quiRappelle)).replaceAll('{qui_rappelle}', quiRappelle).replaceAll('{marque}', marque);
 const faq = data.faq.map((f) => ({ q: tokens(f.q), r: tokens(f.r) }));
 ---
 <Base title={title} description={data.metaDescription} noindex={data.noindex}>

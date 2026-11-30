@@ -1,7 +1,6 @@
 ---
 /** Grand appel final en dégradé (à la manière d'Oméo). */
 import Icon from '../Icon.astro';
-import { site } from '../../config/site.ts';
 import { telHref } from '../../lib/config.ts';
 interface Props { titre: string; texte: string }
 const { titre, texte } = Astro.props;
@@ -15,7 +14,7 @@ const parts = titre.split(/(\*[^*]+\*)/).filter(Boolean);
     <p class="cta__texte">{texte}</p>
     <div class="cta__actions">
       <a class="btn btn--blanc" href="#demande" data-track="click_cta">Je fais ma demande gratuite <Icon name="arrow" /></a>
-      {tel && <a class="cta__tel" href={tel} data-track="click_call">ou appelez le {site.telephone_affiche}</a>}
+      {tel && <a class="cta__tel" href={tel} data-track="click_call">ou j'appelle directement</a>}
     </div>
     <ul><li>✓ Gratuit</li><li>✓ 45 secondes</li><li>✓ Sans engagement</li></ul>
   </div>

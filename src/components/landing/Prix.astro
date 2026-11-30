@@ -1,7 +1,6 @@
 ---
 /** Fourchettes de prix indicatifs (CONFIG prix_indicatifs_pac_pose). */
 import { site } from '../../config/site.ts';
-import Todo from '../Todo.astro';
 import Tete from './Tete.astro';
 const labels = { lt80: 'Moins de 80 m²', '80_120': '80 à 120 m²', '120_160': '120 à 160 m²', gt160: 'Plus de 160 m²' } as const;
 const rows = (Object.keys(labels) as (keyof typeof labels)[]).map((k) => ({ label: labels[k], prix: site.prix_indicatifs_pac_pose[k] }));
@@ -10,7 +9,7 @@ const rows = (Object.keys(labels) as (keyof typeof labels)[]).map((k) => ({ labe
   <div class="container">
     <Tete pastille="Prix indicatifs" titre="Le prix d'une pompe à chaleur *posée*" texte="Fourchettes TTC avant aides, pose comprise. Le prix exact dépend de l'isolation, des radiateurs et des travaux : il est fixé après l'étude." />
     <div class="prix">
-      {rows.map((r) => <div class="prix__ligne"><span>{r.label}</span><strong>{r.prix ?? <Todo label="fourchette" />}</strong></div>)}
+      {rows.map((r) => <div class="prix__ligne"><span>{r.label}</span><strong>{r.prix ?? 'sur devis'}</strong></div>)}
     </div>
   </div>
 </section>

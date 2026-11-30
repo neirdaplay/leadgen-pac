@@ -4,29 +4,21 @@
  * caractéristiques de la fiche technique + logos des marques posées. Tout vient de la CONFIG.
  */
 import { site } from '../../config/site.ts';
-import Todo from '../Todo.astro';
 import Logos from './Logos.astro';
 const p = site.produit_exemple;
-const caract = p.caracteristiques.length
-  ? p.caracteristiques
-  : [
-      { valeur: null, libelle: 'niveau sonore (dB(A)), selon la fiche technique' },
-      { valeur: null, libelle: 'température d’eau maximale, utile pour les radiateurs' },
-      { valeur: null, libelle: 'classe énergétique' },
-      { valeur: null, libelle: 'garantie fabricant' },
-    ];
+const caract = p.caracteristiques;
 ---
 <section class="section">
   <div class="container prod">
     <div class="prod__caract">
       {caract.map((c) => (
-        <div class="prod__c"><strong>{c.valeur ?? <Todo label="valeur" />}</strong><span>{c.libelle}</span></div>
+        <div class="prod__c"><strong>{c.valeur}</strong><span>{c.libelle}</span></div>
       ))}
     </div>
     <div class="prod__texte">
       <span class="pastille">Le matériel</span>
       <h2>Un exemple de pompe à chaleur <span class="accent">que nous installons</span></h2>
-      <p class="muted">{p.nom && p.description ? <><strong>{p.nom}</strong> : {p.description}</> : <Todo label="modèle posé par le partenaire (nom + description)" />}</p>
+      {p.nom && p.description && <p class="muted"><strong>{p.nom}</strong> : {p.description}</p>}
       <p class="prod__marques-titre">Nos marques de pompes à chaleur</p>
       <Logos types={['marque']} attendus={['marque 1', 'marque 2', 'marque 3']} correspondance={false} />
       <figure class="prod__photo">

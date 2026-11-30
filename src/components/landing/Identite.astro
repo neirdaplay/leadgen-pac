@@ -5,8 +5,6 @@
  */
 import { site } from '../../config/site.ts';
 import { marque, quiRappelle } from '../../lib/config.ts';
-import Text from '../Text.astro';
-import Todo from '../Todo.astro';
 import Icon from '../Icon.astro';
 const e = site.editeur;
 const p = site.partenaires_destinataires;
@@ -28,11 +26,13 @@ const engagements = [
       </div>
       <dl class="carte-id">
         <p class="carte-id__titre">Carte d'identité</p>
-        <div><dt>Raison sociale</dt><dd><Text value={e.raison_sociale} label="raison sociale" /></dd></div>
-        <div><dt>SIRET</dt><dd><Text value={e.siret} label="SIRET" /></dd></div>
-        <div><dt>Adresse</dt><dd><Text value={e.adresse} label="adresse" /></dd></div>
-        <div><dt>Installateur</dt><dd>{p.length ? p.map((x) => <span class="carte-id__ligne">{x.nom}{x.rge && ` · RGE n° ${x.rge}`}</span>) : <Todo label="partenaire RGE" />}</dd></div>
+        <div><dt>Marque</dt><dd>{marque}</dd></div>
+        {e.raison_sociale && <div><dt>Raison sociale</dt><dd>{e.raison_sociale}</dd></div>}
+        {e.siret && <div><dt>SIRET</dt><dd>{e.siret}</dd></div>}
+        {e.adresse && <div><dt>Adresse</dt><dd>{e.adresse}</dd></div>}
+        {p.length > 0 && <div><dt>Installateur</dt><dd>{p.map((x) => <span class="carte-id__ligne">{x.nom}{x.rge && ` · RGE n° ${x.rge}`}</span>)}</dd></div>}
         <div><dt>Secteur</dt><dd>Nord (59)</dd></div>
+        <div><dt>Rappel</dt><dd>Sur le créneau que vous choisissez</dd></div>
       </dl>
     </div>
     <div class="grid grid--4 eng">

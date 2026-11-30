@@ -3,10 +3,10 @@
 import Icon from '../Icon.astro';
 import Tete from './Tete.astro';
 import { site } from '../../config/site.ts';
-import { quiRappelle } from '../../lib/config.ts';
+import { quiRappelle, majuscule } from '../../lib/config.ts';
 const o = site.offres_vraies;
 const etapes = [
-  { t: 'Un conseiller vous rappelle', d: `${quiRappelle} fait le point sur votre maison et votre chauffage, puis vous propose un rendez-vous.`, tag: site.horaires_rappel },
+  { t: 'Un conseiller vous rappelle', d: `${majuscule(quiRappelle)} fait le point sur votre maison et votre chauffage, puis vous propose un rendez-vous.`, tag: site.horaires_rappel },
   { t: o.etude_gratuite_domicile ? 'Étude gratuite chez vous' : 'Étude chez vous', d: 'Radiateurs, isolation, puissance nécessaire, emplacement de l’unité extérieure : tout est vérifié sur place.', tag: o.visite_technique_offerte ? 'Visite offerte' : 'Sur rendez-vous' },
   { t: 'Devis clair, aides vérifiées', d: 'Un devis ligne par ligne, avec les aides auxquelles vous avez droit. Vous décidez ensuite, sans pression.', tag: 'Avant toute signature' },
   { t: 'Pose et mise en service', d: 'Dépose de l’ancienne chaudière, pose par un installateur RGE, raccordement à vos radiateurs et réglages.', tag: 'Installateur RGE' },

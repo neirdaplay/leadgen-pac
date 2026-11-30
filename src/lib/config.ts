@@ -12,7 +12,14 @@ export function isTodo(text: string): boolean {
 }
 
 export const marque = orTodo(site.marque, 'marque');
-export const quiRappelle = orTodo(site.qui_rappelle_le_prospect, 'qui rappelle le prospect');
+/** Qui rappelle le prospect. Sans CONFIG : « un conseiller <marque> » (le texte du consentement en dépend). */
+export const quiRappelle =
+  site.qui_rappelle_le_prospect && site.qui_rappelle_le_prospect.trim() ? site.qui_rappelle_le_prospect : `un conseiller ${marque}`;
+
+/** Première lettre en majuscule, pour un début de phrase. */
+export function majuscule(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 
 /** Numéro au format E.164 pour les liens tel:, ou null. */
 export function telHref(): string | null {

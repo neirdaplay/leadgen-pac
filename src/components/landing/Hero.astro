@@ -6,7 +6,6 @@
  */
 import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
-import Todo from '../Todo.astro';
 import Mascotte from '../Mascotte.astro';
 import { site } from '../../config/site.ts';
 import { telHref } from '../../lib/config.ts';
@@ -36,8 +35,8 @@ const badges = [
       <Logo tone="sombre" />
       <div class="entete__droite">
         {tel ? (
-          <a class="entete__tel" href={tel} data-track="click_call" aria-label={`Appeler le ${site.telephone_affiche}`}><Icon name="phone" size={16} /> <span class="entete__num">{site.telephone_affiche}</span></a>
-        ) : <span class="entete__tel entete__tel--todo"><Todo label="téléphone" /></span>}
+          <a class="entete__tel" href={tel} data-track="click_call" aria-label="Appeler directement un conseiller"><Icon name="phone" size={16} /> <span class="entete__num"><span class="entete__court">Appeler</span><span class="entete__long">J'appelle directement</span></span></a>
+        ) : null}
         <a class="btn btn--primary entete__cta" href="#demande" data-track="click_cta">Demande gratuite</a>
       </div>
     </header>
@@ -57,7 +56,7 @@ const badges = [
         <p class="hero__sous">{sousTitre}</p>
         <div class="hero__actions">
           <a class="btn btn--primary hero__cta" href="#demande" data-track="click_cta">Je fais ma demande gratuite</a>
-          {tel && <a class="hero__tel" href={tel} data-track="click_call"><Icon name="phone" size={18} /> {site.telephone_affiche}</a>}
+          {tel && <a class="hero__tel" href={tel} data-track="click_call"><Icon name="phone" size={18} /> J'appelle directement</a>}
         </div>
       </div>
 
@@ -98,6 +97,8 @@ const badges = [
   .entete__tel { display: inline-flex; align-items: center; gap: 6px; color: var(--encre); text-decoration: none; font-family: var(--police-titre); font-weight: 700; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--bord); background: #fff; white-space: nowrap; font-size: 0.9rem; }
   .entete__tel :global(svg) { flex: none; width: 16px; height: 16px; }
   .entete__cta { display: none; }
+  .entete__long { display: none; }
+  @media (min-width: 480px) { .entete__court { display: none; } .entete__long { display: inline; } }
   .hero__note { margin: 14px 0 0; font-size: 0.78rem; color: var(--gris); }
   @media (max-width: 374px) { .entete__num { display: none; } .entete__tel { width: 44px; padding: 0; justify-content: center; } }
   .entete__cta { min-height: 44px; padding: 8px 16px; font-size: 0.9rem; white-space: nowrap; }

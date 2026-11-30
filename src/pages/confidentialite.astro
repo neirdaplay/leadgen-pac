@@ -1,7 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Text from '../components/Text.astro';
-import Todo from '../components/Todo.astro';
 import { site } from '../config/site.ts';
 import { marque, quiRappelle } from '../lib/config.ts';
 const e = site.editeur;
@@ -13,8 +11,8 @@ const p = site.partenaires_destinataires;
 
   <h2>Responsable du traitement</h2>
   <p>
-    <Text value={e.raison_sociale} label="raison sociale" />, SIRET <Text value={e.siret} label="SIRET" />,
-    <Text value={e.adresse} label="adresse" />. Contact : <Text value={e.email_contact} label="email de contact" />.
+    {[e.raison_sociale ?? marque, e.siret && `SIRET ${e.siret}`, e.adresse].filter(Boolean).join(', ')}.
+    {e.email_contact && <> Contact : {e.email_contact}.</>}
   </p>
 
   <h2>Les données recueillies</h2>
@@ -35,7 +33,7 @@ const p = site.partenaires_destinataires;
 
   <h2>Qui reçoit vos données</h2>
   <p>{marque}, et la ou les entreprises qui vous rappellent : {quiRappelle}.</p>
-  {p.length === 0 ? <p><Todo label="partenaires destinataires" /></p> : (
+  {p.length > 0 && (
     <ul>{p.map((x) => <li>{x.nom} (SIRET {x.siret})</li>)}</ul>
   )}
   <p>Prestataires techniques, qui traitent les données pour notre compte uniquement :</p>
@@ -58,7 +56,7 @@ const p = site.partenaires_destinataires;
   <p>
     Vous pouvez accéder à vos données, les faire corriger ou effacer, vous opposer à leur traitement, en demander la limitation
     ou la portabilité, et retirer votre demande de rappel à tout moment : par le lien présent dans l'email de confirmation,
-    ou en écrivant à <Text value={e.email_contact} label="email de contact" />.
+    ou en écrivant {e.email_contact ? <>à {e.email_contact}</> : 'via le formulaire de retrait de votre demande'}.
   </p>
   <p>Vous pouvez aussi adresser une réclamation à la CNIL : <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>.</p>
   <p>Vous pouvez vous inscrire gratuitement sur la liste d'opposition au démarchage téléphonique Bloctel : <a href="https://www.bloctel.gouv.fr" rel="noopener">bloctel.gouv.fr</a>.</p>

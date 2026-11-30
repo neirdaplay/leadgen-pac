@@ -1,7 +1,7 @@
 import { and, count, desc, eq, gt, ne, sql } from 'drizzle-orm';
 import type { FormFlow } from '../forms/types.ts';
 import { site } from '../config/site.ts';
-import { marque, quiRappelle } from './config.ts';
+import { majuscule, marque, quiRappelle } from './config.ts';
 import { consentText } from './consent.ts';
 import { hashIp, newToken, sha256 } from './crypto.ts';
 import type { DB } from './db/client.ts';
@@ -255,7 +255,7 @@ export async function notifyLead(
           `Bonjour ${input.prenom},`,
           '',
           `Nous avons bien reçu votre demande au sujet de votre projet de ${flow.projet}.`,
-          `${quiRappelle} vous rappelle${delai}${site.telephone_affiche ? ` depuis le ${site.telephone_affiche}` : ''}.`,
+          `${majuscule(quiRappelle)} vous rappelle${delai}${site.telephone_affiche ? ` depuis le ${site.telephone_affiche}` : ''}.`,
           '',
           'Avant de vous engager, le service public vous informe gratuitement pour préparer et sécuriser votre projet : www.france-renov.gouv.fr',
           '',

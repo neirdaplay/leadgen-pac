@@ -1,6 +1,7 @@
 ---
-/** Texte de remplacement visible pour un champ de CONFIG pas encore fourni. */
+/**
+ * Info de la CONFIG pas encore fournie : rien n'est affiché sur le site (choix de l'éditeur,
+ * pour un rendu propre en attendant). La liste de ce qui manque reste visible dans /admin.
+ */
 interface Props { label: string }
-const { label } = Astro.props;
 ---
-<span class="todo">⚠ À COMPLÉTER : {label}</span>
