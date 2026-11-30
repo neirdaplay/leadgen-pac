@@ -130,12 +130,14 @@ export default function LeadForm(props: Props) {
 
   const done = index + (exit ? 1 : 0);
   const progress = Math.round((done / steps.length) * 100);
-  const restantes = Math.max(steps.length - done, 0);
+  // Étapes vues par le visiteur (questions regroupées) : position de la question courante dans son étape.
+  const etapes = flow.etapes ?? steps.map((x) => ({ titre: '', steps: [x.id] }));
+  const etapeCourante = Math.max(0, etapes.findIndex((e) => e.steps.includes(step.id)));
 
   return (
     <div class="lf" id="demande">
       <p class="lf__tag">
-        <span aria-hidden="true">✓</span> Gratuit et sans engagement · environ 45 secondes
+        <span aria-hidden="true">✓</span> Gratuit et sans engagement · {etapes.length} étapes rapides
       </p>
       <div class="lf__top">
         {index > 0 || exit ? (
@@ -155,14 +157,21 @@ export default function LeadForm(props: Props) {
           aria-valuemax={100}
           aria-valuenow={progress}
         >
-          {steps.map((_, i) => (
-            <span class={i < done ? 'is-done' : i === done ? 'is-current' : ''} />
+          {etapes.map((e, n) => (
+            <span class={n < etapeCourante || (n === etapeCourante && exit) ? 'lf__etape is-done' : 'lf__etape'}>
+              {n === etapeCourante && !exit &&
+                e.steps.map((id) => {
+                  const k = steps.findIndex((x) => x.id === id);
+                  return <i class={k < index ? 'is-done' : k === index ? 'is-current' : ''} />;
+                })}
+            </span>
           ))}
         </div>
         <span class="lf__count">
-          {restantes > 1 ? `${restantes} étapes restantes` : restantes === 1 ? 'Dernière étape' : 'Terminé'}
+          Étape {Math.min(etapeCourante + 1, etapes.length)} sur {etapes.length}
         </span>
       </div>
+      {!exit && etapes[etapeCourante]?.titre && <p class="lf__phase">{etapes[etapeCourante]!.titre}</p>}
       <div class="lf__body">
       {exit ? (
         <ExitScreen flow={flow} exitId={exit} headingRef={headingRef} />

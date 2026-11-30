@@ -3,9 +3,10 @@
   background: var(--blanc);
   color: var(--texte);
   border-radius: 24px;
-  border: 1px solid #e3efe8;
-  box-shadow: 0 30px 70px rgb(11 122 75 / 0.16);
-  padding: 16px 16px 18px;
+  /* Contour vert foncé + halo : le formulaire ressort du reste de la page */
+  border: 2px solid var(--vert-fonce);
+  box-shadow: 0 0 0 6px rgb(16 185 106 / 0.14), 0 30px 70px rgb(11 122 75 / 0.26);
+  padding: 18px 16px 18px;
   scroll-margin-top: 12px;
   text-align: left;
 }
@@ -50,30 +51,52 @@
 .lf__seg {
   flex: 1;
   display: flex;
-  gap: 4px;
+  gap: 6px;
 }
 
-.lf__seg span {
+.lf__etape {
   flex: 1;
-  height: 5px;
+  display: flex;
+  height: 6px;
   border-radius: 999px;
+  overflow: hidden;
+  background: #e5eaf0;
+}
+
+.lf__etape.is-done {
+  background: var(--grad);
+}
+
+/* Étape en cours : elle se remplit question après question */
+.lf__etape i {
+  flex: 1;
   background: #e5eaf0;
   transition: background-color 0.2s;
 }
 
-.lf__seg span.is-done {
-  background: var(--grad);
+.lf__etape i.is-done {
+  background: var(--vert);
 }
 
-.lf__seg span.is-current {
+.lf__etape i.is-current {
   background: var(--vert-trait);
 }
 
 .lf__count {
   flex: none;
-  font-size: 0.75rem;
-  color: var(--gris);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vert-fonce);
   white-space: nowrap;
+}
+
+.lf__phase {
+  margin: -4px 0 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vert-fonce);
 }
 
 .lf__body {

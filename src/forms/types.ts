@@ -45,5 +45,11 @@ export interface FormFlow {
   /** Nom du projet repris dans le texte de consentement. */
   projet: string;
   steps: Step[];
+  /**
+   * Étapes affichées au visiteur : les questions sont regroupées pour que le parcours paraisse court
+   * (ex. 8 questions en 4 étapes). Chaque question appartient à une seule étape, dans l'ordre.
+   * Absent : une étape par question.
+   */
+  etapes?: { titre: string; steps: string[] }[];
   exits: Record<string, { titre: string; texte: string }>;
 }

@@ -2,6 +2,12 @@
   "id": "pac-v1",
   "niche": "pac",
   "projet": "pompe à chaleur",
+  "etapes": [
+    { "titre": "Votre logement", "steps": ["statut", "logement"] },
+    { "titre": "Votre chauffage", "steps": ["chauffage", "emetteurs", "surface"] },
+    { "titre": "Votre adresse", "steps": ["code_postal", "foyer"] },
+    { "titre": "Vos coordonnées", "steps": ["contact"] }
+  ],
   "steps": [
     {
       "id": "statut",
